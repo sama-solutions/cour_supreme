@@ -80,6 +80,10 @@ Sécurité :
         'views/etat_civil_delivrance_views.xml',
         'views/etat_civil_naissance_views.xml',
         'views/etat_civil_mariage_views.xml',
+        'views/etat_civil_deces_views.xml',
+        'views/etat_civil_mention_views.xml',
+        'views/etat_civil_publication_views.xml',
+        'views/etat_civil_recherche_views.xml',
     ],
     'demo': [],
     
