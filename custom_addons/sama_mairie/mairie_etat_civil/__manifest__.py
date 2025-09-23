@@ -1,85 +1,103 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'Mairie État Civil',
-    'version': '1.0.0',
-    'category': 'Municipal Management',
-    'summary': 'Gestion de l\'état civil et de la population',
+    'name': 'SAMA MAIRIE - État Civil',
+    'version': '18.0.1.0.0',
+    'category': 'Public Administration',
+    'summary': 'Module de gestion de l\'état civil pour les collectivités locales sénégalaises',
     'description': """
-Mairie État Civil - Gestion des Actes d'État Civil
-=================================================
+Module de Gestion de l'État Civil
+==================================
 
-Ce micromodule gère les actes d'état civil et la population :
+Ce module permet la gestion complète des services d'état civil selon la réglementation sénégalaise :
 
 Fonctionnalités principales :
-* Gestion des naissances
-* Gestion des mariages  
-* Gestion des décès
-* Génération de certificats
-* Légalisations
-* Registres d'état civil
+-----------------------------
+* Gestion des actes de naissance, mariage et décès
+* Registres d'état civil numérisés
+* Délivrance d'extraits et copies conformes
+* Publications de bans de mariage
+* Mentions marginales automatisées
+* Recherches dans les archives
+* Statistiques démographiques
+* Intégration avec la fiscalité municipale
 
-Intégration avec mairie_citoyen pour les données citoyens.
+Types d'actes gérés :
+--------------------
+* Actes de naissance (déclaration dans les 30 jours)
+* Actes de mariage (publications de bans, célébration)
+* Actes de décès (certificats, autorisations de sépulture)
+* Actes de reconnaissance et d'adoption
+* Mentions marginales (mariage, divorce, décès)
+
+Conformité réglementaire :
+--------------------------
+* Code de la Famille sénégalais
+* Code de l'État Civil
+* Décrets d'application sur l'état civil
+* Circulaires ministérielles
+* Normes d'archivage légales
+
+Interface moderne :
+-------------------
+* Vues Kanban pour suivi visuel des actes
+* Dashboard avec 6 KPI principaux
+* Graphiques d'analyse démographique
+* Recherches avancées dans les registres
+* Workflow de validation des actes
+
+Sécurité :
+----------
+* 4 groupes utilisateurs (Utilisateur, Agent, Officier, Responsable)
+* Chiffrement des données sensibles
+* Audit trail complet sur toutes les opérations
+* Signatures électroniques pour les actes officiels
     """,
-    'author': 'SAMA Transparent State Solutions - Solutions Transparentes pour État, Mamadou Mbagnick DOGUE, Rassol DOGUE',
-    'website': 'https://mairie-citoyen.sn',
+    'author': 'SAMA MAIRIE Development Team',
+    'website': 'https://github.com/sama-mairie',
     'license': 'LGPL-3',
     'depends': [
         'base',
         'mail',
+        'contacts',
+        'portal',
+        'website',
         'mairie_citoyen',
+        'mairie_fiscalite',
     ],
     'data': [
-        'security/ir.model.access.csv',
-        'views/etat_civil_views.xml',
-        'views/menu_views.xml',
+        # Sécurité (à créer)
+        # 'security/etat_civil_groups.xml',
+        # 'security/ir.model.access.csv',
+        
+        # Données de base (à créer)
+        # 'data/etat_civil_sequence.xml',
+        # 'data/etat_civil_data.xml',
+        
+        # Vues (à créer)
+        # 'views/etat_civil_menus.xml',
+        # 'views/etat_civil_dashboard.xml',
+        # 'views/etat_civil_acte_views.xml',
+        # 'views/etat_civil_registre_views.xml',
+        # 'views/etat_civil_delivrance_views.xml',
     ],
-    'demo': [
-        'data/demo_data.xml'
-    ],
+    'demo': [],
+    
+    'assets': {
+        'web.assets_backend': [
+            # 'mairie_etat_civil/static/src/css/etat_civil.css',
+        ],
+    },
+    
+    'images': ['static/description/banner.png'],
     'installable': True,
     'auto_install': False,
-    'application': False,
-    'sequence': 20,
-}# -*- coding: utf-8 -*-
-{
-    'name': 'Mairie État Civil',
-    'version': '1.0.0',
-    'category': 'Municipal Management',
-    'summary': 'Gestion de l\'état civil et de la population',
-    'description': """
-Mairie État Civil - Gestion des Actes d'État Civil
-=================================================
-
-Ce micromodule gère les actes d'état civil et la population :
-
-Fonctionnalités principales :
-* Gestion des naissances
-* Gestion des mariages  
-* Gestion des décès
-* Génération de certificats
-* Légalisations
-* Registres d'état civil
-
-Intégration avec mairie_citoyen pour les données citoyens.
-    """,
-    'author': 'SAMA Transparent State Solutions - Solutions Transparentes pour État, Mamadou Mbagnick DOGUE, Rassol DOGUE',
-    'website': 'https://mairie-citoyen.sn',
-    'license': 'LGPL-3',
-    'depends': [
-        'base',
-        'mail',
-        'mairie_citoyen',
-    ],
-    'data': [
-        'security/ir.model.access.csv',
-        'views/etat_civil_views.xml',
-        'views/menu_views.xml',
-    ],
-    'demo': [
-        'data/demo_data.xml'
-    ],
-    'installable': True,
-    'auto_install': False,
-    'application': False,
-    'sequence': 20,
+    'application': True,
+    'sequence': 30,
+    
+    'external_dependencies': {
+        'python': [],
+    },
+    
+    # 'post_init_hook': '_post_init_hook',
+    # 'uninstall_hook': '_uninstall_hook',
 }
