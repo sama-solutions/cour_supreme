@@ -65,15 +65,14 @@ Sécurité :
         'mairie_fiscalite',
     ],
     'data': [
-        # Sécurité (à créer)
-        # 'security/etat_civil_groups.xml',
-        # 'security/ir.model.access.csv',
+        # Sécurité
+        'security/etat_civil_groups.xml',
+        'security/ir.model.access.csv',
         
-        # Données de base (à créer)
-        # 'data/etat_civil_sequence.xml',
-        # 'data/etat_civil_data.xml',
+        # Données de base
+        'data/etat_civil_sequence.xml',
         
-        # Vues (à créer)
+        # Vues (à créer en Phase 3)
         # 'views/etat_civil_menus.xml',
         # 'views/etat_civil_dashboard.xml',
         # 'views/etat_civil_acte_views.xml',
