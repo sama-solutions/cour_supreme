@@ -72,12 +72,14 @@ Sécurité :
         # Données de base
         'data/etat_civil_sequence.xml',
         
-        # Vues (à créer en Phase 3)
-        # 'views/etat_civil_menus.xml',
-        # 'views/etat_civil_dashboard.xml',
-        # 'views/etat_civil_acte_views.xml',
-        # 'views/etat_civil_registre_views.xml',
-        # 'views/etat_civil_delivrance_views.xml',
+        # Vues
+        'views/etat_civil_menus.xml',
+        'views/etat_civil_dashboard.xml',
+        'views/etat_civil_acte_views.xml',
+        'views/etat_civil_registre_views.xml',
+        'views/etat_civil_delivrance_views.xml',
+        'views/etat_civil_naissance_views.xml',
+        'views/etat_civil_mariage_views.xml',
     ],
     'demo': [],
     
