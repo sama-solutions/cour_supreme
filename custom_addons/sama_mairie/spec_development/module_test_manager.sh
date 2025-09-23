@@ -7,8 +7,9 @@ set -e
 
 # Configuration
 ODOO_PORT=8084
-ODOO_PATH="/opt/odoo18"
+ODOO_PATH="/var/odoo/odoo18"
 ADDONS_PATH="/home/grand-as/psagsn/custom_addons"
+VENV_PATH="/home/grand-as/psagsn/odoo18-venv"
 DB_PREFIX="sama_test"
 LOG_DIR="/tmp/sama_mairie_logs"
 
@@ -91,8 +92,9 @@ start_odoo_with_module() {
     # Fichier de log spécifique au module
     local log_file="$LOG_DIR/${module_name}_$(date +%Y%m%d_%H%M%S).log"
     
-    # Démarrer Odoo en arrière-plan
+    # Activer le venv et démarrer Odoo en arrière-plan
     cd $ODOO_PATH
+    source $VENV_PATH/bin/activate
     python3 odoo-bin \
         --addons-path=$ADDONS_PATH \
         --database=$db_name \
@@ -122,6 +124,7 @@ start_odoo_with_module() {
     
     # Redémarrer Odoo en mode normal pour les tests
     log_info "Redémarrage d'Odoo en mode test..."
+    source $VENV_PATH/bin/activate
     python3 odoo-bin \
         --addons-path=$ADDONS_PATH \
         --database=$db_name \

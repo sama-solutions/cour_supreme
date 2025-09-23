@@ -1,0 +1,99 @@
+2025-08-18 13:32:33,735 141424 WARNING ? py.warnings: /var/odoo/odoo18/odoo/tools/config.py:618: DeprecationWarning: The 'osv_memory_age_limit' option found in the configuration file is a deprecated alias to 'transient_age_limit', please use the latter.
+  File "/var/odoo/odoo18/odoo-bin", line 8, in <module>
+    odoo.cli.main()
+  File "/var/odoo/odoo18/odoo/cli/command.py", line 66, in main
+    o.run(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 182, in run
+    main(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 137, in main
+    odoo.tools.config.parse_config(args, setup_logging=True)
+  File "/var/odoo/odoo18/odoo/tools/config.py", line 410, in parse_config
+    self._warn_deprecated_options()
+  File "/var/odoo/odoo18/odoo/tools/config.py", line 618, in _warn_deprecated_options
+    warnings.warn(
+ 
+2025-08-18 13:32:35,340 141424 WARNING mairie_production py.warnings: /var/odoo/odoo18/odoo/api.py:484: DeprecationWarning: The model odoo.addons.mairie_citoyen.models.mairie_citoyen is not overriding the create method in batch
+  File "/var/odoo/odoo18/odoo-bin", line 8, in <module>
+    odoo.cli.main()
+  File "/var/odoo/odoo18/odoo/cli/command.py", line 66, in main
+    o.run(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 182, in run
+    main(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 175, in main
+    rc = odoo.service.server.start(preload=preload, stop=stop)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 1457, in start
+    rc = server.run(preload, stop)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 622, in run
+    rc = preload_registries(preload)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 1361, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module)
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/decorator.py", line 232, in fun
+    return caller(func, *(extras + args), **kw)
+  File "/var/odoo/odoo18/odoo/tools/func.py", line 97, in locked
+    return func(inst, *args, **kwargs)
+  File "/var/odoo/odoo18/odoo/modules/registry.py", line 129, in new
+    odoo.modules.load_modules(registry, force_demo, status, update_module)
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 480, in load_modules
+    processed_modules += load_marked_modules(env, graph,
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 365, in load_marked_modules
+    loaded, processed = load_module_graph(
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 186, in load_module_graph
+    load_openerp_module(package.name)
+  File "/var/odoo/odoo18/odoo/modules/module.py", line 384, in load_openerp_module
+    __import__(qualname)
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/__init__.py", line 3, in <module>
+    from . import models
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/__init__.py", line 3, in <module>
+    from . import mairie_citoyen
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/mairie_citoyen.py", line 8, in <module>
+    class MairieCitoyen(models.Model):
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/mairie_citoyen.py", line 239, in MairieCitoyen
+    @api.model
+  File "/var/odoo/odoo18/odoo/api.py", line 431, in model
+    return model_create_single(method)
+  File "/var/odoo/odoo18/odoo/api.py", line 484, in model_create_single
+    warnings.warn(
+ 
+2025-08-18 13:32:35,345 141424 WARNING mairie_production py.warnings: /var/odoo/odoo18/odoo/api.py:484: DeprecationWarning: The model odoo.addons.mairie_citoyen.models.mairie_carte is not overriding the create method in batch
+  File "/var/odoo/odoo18/odoo-bin", line 8, in <module>
+    odoo.cli.main()
+  File "/var/odoo/odoo18/odoo/cli/command.py", line 66, in main
+    o.run(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 182, in run
+    main(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 175, in main
+    rc = odoo.service.server.start(preload=preload, stop=stop)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 1457, in start
+    rc = server.run(preload, stop)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 622, in run
+    rc = preload_registries(preload)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 1361, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module)
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/decorator.py", line 232, in fun
+    return caller(func, *(extras + args), **kw)
+  File "/var/odoo/odoo18/odoo/tools/func.py", line 97, in locked
+    return func(inst, *args, **kwargs)
+  File "/var/odoo/odoo18/odoo/modules/registry.py", line 129, in new
+    odoo.modules.load_modules(registry, force_demo, status, update_module)
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 480, in load_modules
+    processed_modules += load_marked_modules(env, graph,
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 365, in load_marked_modules
+    loaded, processed = load_module_graph(
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 186, in load_module_graph
+    load_openerp_module(package.name)
+  File "/var/odoo/odoo18/odoo/modules/module.py", line 384, in load_openerp_module
+    __import__(qualname)
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/__init__.py", line 3, in <module>
+    from . import models
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/__init__.py", line 4, in <module>
+    from . import mairie_carte
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/mairie_carte.py", line 11, in <module>
+    class MairieCarte(models.Model):
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/mairie_carte.py", line 291, in MairieCarte
+    @api.model
+  File "/var/odoo/odoo18/odoo/api.py", line 431, in model
+    return model_create_single(method)
+  File "/var/odoo/odoo18/odoo/api.py", line 484, in model_create_single
+    warnings.warn(
+ 
+2025-08-18 13:32:36,055 141424 WARNING ? odoo.http: Logged into database 'vaccec_lab_success', but dbfilter rejects it; logging session out. 

@@ -1,0 +1,1040 @@
+=== INSTALL mairie_urbanisme ===
+=== TEST mairie_urbanisme ===
+[TEST mairie_urbanisme] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:22:49,152 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Snailmail: process letters queue' (15) completed 
+2025-08-20 10:22:49,167 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) starting 
+2025-08-20 10:22:49,171 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) done in 0.004s 
+2025-08-20 10:22:49,183 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) processed 0 records, 0 records remaining 
+2025-08-20 10:22:49,186 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) completed 
+2025-08-20 10:22:49,201 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) starting 
+2025-08-20 10:22:49,205 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) done in 0.004s 
+2025-08-20 10:22:49,216 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) processed 0 records, 0 records remaining 
+2025-08-20 10:22:49,219 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) completed 
+2025-08-20 10:22:49,233 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) starting 
+2025-08-20 10:22:49,241 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) done in 0.007s 
+2025-08-20 10:22:49,250 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) processed 0 records, 0 records remaining 
+2025-08-20 10:22:49,253 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) completed 
+2025-08-20 10:22:49,321 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) starting 
+2025-08-20 10:22:49,330 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) done in 0.009s 
+2025-08-20 10:22:49,366 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) processed 0 records, 0 records remaining 
+2025-08-20 10:22:49,371 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) completed 
+2025-08-20 10:22:49,392 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) starting 
+2025-08-20 10:22:49,396 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) done in 0.003s 
+2025-08-20 10:22:49,409 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) processed 0 records, 0 records remaining 
+2025-08-20 10:22:49,418 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) completed 
+2025-08-20 10:22:49,433 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) starting 
+2025-08-20 10:22:49,446 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) done in 0.012s 
+2025-08-20 10:22:49,459 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) processed 0 records, 0 records remaining 
+2025-08-20 10:22:49,466 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) completed 
+2025-08-20 10:24:25,182 174403 INFO mairie_citoyen_test_8084 odoo.service.server: Initiating shutdown 
+2025-08-20 10:24:25,182 174403 INFO mairie_citoyen_test_8084 odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-08-20 10:24:25,321 174403 INFO mairie_citoyen_test_8084 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 6 connections  
+2025-08-20 10:34:36,993 177460 INFO ? odoo: Odoo version 18.0 
+2025-08-20 10:34:36,993 177460 INFO ? odoo: Using configuration file at /home/grand-as/.odoorc 
+2025-08-20 10:34:36,994 177460 INFO ? odoo: addons paths: ['/var/odoo/odoo18/odoo/addons', '/home/grand-as/.local/share/Odoo/addons/18.0', '/var/odoo/odoo18/addons', '/home/grand-as/psagsn/custom_addons/mairie_citoyen', '/home/grand-as/psagsn/custom_addons'] 
+2025-08-20 10:34:36,994 177460 INFO ? odoo: database: odoo@default:default 
+2025-08-20 10:34:37,170 177460 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/bin/wkhtmltopdf 
+2025-08-20 10:34:37,200 177460 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltoimage binary at /usr/bin/wkhtmltoimage 
+2025-08-20 10:34:37,477 177460 INFO ? odoo.service.server: HTTP service (werkzeug) running on grand-as-ThinkPad-T560:8084 
+2025-08-20 10:34:37,515 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:34:37,533 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: 1 modules loaded in 0.02s, 0 queries (+0 extra) 
+2025-08-20 10:34:37,555 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: loading 28 modules... 
+2025-08-20 10:34:38,012 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: 28 modules loaded in 0.46s, 0 queries (+0 extra) 
+2025-08-20 10:34:38,113 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: Modules loaded. 
+2025-08-20 10:34:38,116 177460 INFO mairie_citoyen_test_8084 odoo.modules.registry: Registry loaded in 0.635s 
+2025-08-20 10:34:38,129 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:34:38,164 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:38] "GET / HTTP/1.1" 303 - 5 0.003 0.065
+2025-08-20 10:34:46,723 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:34:46,744 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:34:46,756 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:34:46,762 177460 INFO ? odoo.modules.loading: loading 30 modules... 
+2025-08-20 10:34:46,806 177460 INFO ? odoo.modules.loading: 30 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:34:46,930 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:34:46,935 177460 INFO ? odoo.modules.registry: Registry loaded in 0.212s 
+2025-08-20 10:34:46,936 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:34:47,248 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login HTTP/1.1" 200 - 78 0.044 0.483
+2025-08-20 10:34:47,267 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:47,267 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:34:47,277 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:34:47,294 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:47,294 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.003
+2025-08-20 10:34:47,304 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.008
+2025-08-20 10:34:47,409 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.077
+2025-08-20 10:34:47,836 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/requests/new HTTP/1.1" 404 - 9 0.003 0.411
+=== OK: mairie_urbanisme ===
+=== INSTALL mairie_environnement ===
+=== TEST mairie_environnement ===
+[TEST mairie_environnement] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:22:49,392 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) starting 
+2025-08-20 10:22:49,396 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) done in 0.003s 
+2025-08-20 10:22:49,409 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) processed 0 records, 0 records remaining 
+2025-08-20 10:22:49,418 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) completed 
+2025-08-20 10:22:49,433 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) starting 
+2025-08-20 10:22:49,446 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) done in 0.012s 
+2025-08-20 10:22:49,459 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) processed 0 records, 0 records remaining 
+2025-08-20 10:22:49,466 174403 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) completed 
+2025-08-20 10:24:25,182 174403 INFO mairie_citoyen_test_8084 odoo.service.server: Initiating shutdown 
+2025-08-20 10:24:25,182 174403 INFO mairie_citoyen_test_8084 odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2025-08-20 10:24:25,321 174403 INFO mairie_citoyen_test_8084 odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 6 connections  
+2025-08-20 10:34:36,993 177460 INFO ? odoo: Odoo version 18.0 
+2025-08-20 10:34:36,993 177460 INFO ? odoo: Using configuration file at /home/grand-as/.odoorc 
+2025-08-20 10:34:36,994 177460 INFO ? odoo: addons paths: ['/var/odoo/odoo18/odoo/addons', '/home/grand-as/.local/share/Odoo/addons/18.0', '/var/odoo/odoo18/addons', '/home/grand-as/psagsn/custom_addons/mairie_citoyen', '/home/grand-as/psagsn/custom_addons'] 
+2025-08-20 10:34:36,994 177460 INFO ? odoo: database: odoo@default:default 
+2025-08-20 10:34:37,170 177460 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/bin/wkhtmltopdf 
+2025-08-20 10:34:37,200 177460 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltoimage binary at /usr/bin/wkhtmltoimage 
+2025-08-20 10:34:37,477 177460 INFO ? odoo.service.server: HTTP service (werkzeug) running on grand-as-ThinkPad-T560:8084 
+2025-08-20 10:34:37,515 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:34:37,533 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: 1 modules loaded in 0.02s, 0 queries (+0 extra) 
+2025-08-20 10:34:37,555 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: loading 28 modules... 
+2025-08-20 10:34:38,012 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: 28 modules loaded in 0.46s, 0 queries (+0 extra) 
+2025-08-20 10:34:38,113 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: Modules loaded. 
+2025-08-20 10:34:38,116 177460 INFO mairie_citoyen_test_8084 odoo.modules.registry: Registry loaded in 0.635s 
+2025-08-20 10:34:38,129 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:34:38,164 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:38] "GET / HTTP/1.1" 303 - 5 0.003 0.065
+2025-08-20 10:34:46,723 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:34:46,744 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:34:46,756 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:34:46,762 177460 INFO ? odoo.modules.loading: loading 30 modules... 
+2025-08-20 10:34:46,806 177460 INFO ? odoo.modules.loading: 30 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:34:46,930 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:34:46,935 177460 INFO ? odoo.modules.registry: Registry loaded in 0.212s 
+2025-08-20 10:34:46,936 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:34:47,248 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login HTTP/1.1" 200 - 78 0.044 0.483
+2025-08-20 10:34:47,267 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:47,267 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:34:47,277 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:34:47,294 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:47,294 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.003
+2025-08-20 10:34:47,304 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.008
+2025-08-20 10:34:47,409 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.077
+2025-08-20 10:34:47,836 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/requests/new HTTP/1.1" 404 - 9 0.003 0.411
+2025-08-20 10:34:56,255 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:34:56,261 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:34:56,272 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:34:56,277 177460 INFO ? odoo.modules.loading: loading 31 modules... 
+2025-08-20 10:34:56,315 177460 INFO ? odoo.modules.loading: 31 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:34:56,404 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:34:56,407 177460 INFO ? odoo.modules.registry: Registry loaded in 0.151s 
+2025-08-20 10:34:56,407 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:34:56,629 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.343
+2025-08-20 10:34:56,648 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:56,649 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my HTTP/1.1" 303 - 5 0.002 0.006
+2025-08-20 10:34:56,658 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:34:56,675 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:56,675 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/mairie HTTP/1.1" 303 - 4 0.001 0.003
+2025-08-20 10:34:56,686 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:34:56,789 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.074
+2025-08-20 10:34:56,816 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.011
+=== OK: mairie_environnement ===
+=== INSTALL mairie_sante_social ===
+=== TEST mairie_sante_social ===
+[TEST mairie_sante_social] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:34:37,477 177460 INFO ? odoo.service.server: HTTP service (werkzeug) running on grand-as-ThinkPad-T560:8084 
+2025-08-20 10:34:37,515 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:34:37,533 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: 1 modules loaded in 0.02s, 0 queries (+0 extra) 
+2025-08-20 10:34:37,555 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: loading 28 modules... 
+2025-08-20 10:34:38,012 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: 28 modules loaded in 0.46s, 0 queries (+0 extra) 
+2025-08-20 10:34:38,113 177460 INFO mairie_citoyen_test_8084 odoo.modules.loading: Modules loaded. 
+2025-08-20 10:34:38,116 177460 INFO mairie_citoyen_test_8084 odoo.modules.registry: Registry loaded in 0.635s 
+2025-08-20 10:34:38,129 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:34:38,164 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:38] "GET / HTTP/1.1" 303 - 5 0.003 0.065
+2025-08-20 10:34:46,723 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:34:46,744 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:34:46,756 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:34:46,762 177460 INFO ? odoo.modules.loading: loading 30 modules... 
+2025-08-20 10:34:46,806 177460 INFO ? odoo.modules.loading: 30 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:34:46,930 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:34:46,935 177460 INFO ? odoo.modules.registry: Registry loaded in 0.212s 
+2025-08-20 10:34:46,936 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:34:47,248 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login HTTP/1.1" 200 - 78 0.044 0.483
+2025-08-20 10:34:47,267 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:47,267 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:34:47,277 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:34:47,294 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:47,294 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.003
+2025-08-20 10:34:47,304 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.008
+2025-08-20 10:34:47,409 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.077
+2025-08-20 10:34:47,836 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/requests/new HTTP/1.1" 404 - 9 0.003 0.411
+2025-08-20 10:34:56,255 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:34:56,261 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:34:56,272 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:34:56,277 177460 INFO ? odoo.modules.loading: loading 31 modules... 
+2025-08-20 10:34:56,315 177460 INFO ? odoo.modules.loading: 31 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:34:56,404 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:34:56,407 177460 INFO ? odoo.modules.registry: Registry loaded in 0.151s 
+2025-08-20 10:34:56,407 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:34:56,629 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.343
+2025-08-20 10:34:56,648 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:56,649 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my HTTP/1.1" 303 - 5 0.002 0.006
+2025-08-20 10:34:56,658 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:34:56,675 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:56,675 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/mairie HTTP/1.1" 303 - 4 0.001 0.003
+2025-08-20 10:34:56,686 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:34:56,789 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.074
+2025-08-20 10:34:56,816 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.011
+2025-08-20 10:35:05,195 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:05,200 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:05,210 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:05,215 177460 INFO ? odoo.modules.loading: loading 32 modules... 
+2025-08-20 10:35:05,251 177460 INFO ? odoo.modules.loading: 32 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:35:05,339 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:05,344 177460 INFO ? odoo.modules.registry: Registry loaded in 0.148s 
+2025-08-20 10:35:05,344 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:05,589 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.364
+2025-08-20 10:35:05,607 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:05,608 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my HTTP/1.1" 303 - 5 0.001 0.004
+2025-08-20 10:35:05,618 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:35:05,637 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:05,637 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:35:05,647 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.008
+2025-08-20 10:35:05,748 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.073
+2025-08-20 10:35:05,772 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.010
+=== OK: mairie_sante_social ===
+=== INSTALL mairie_education_culture ===
+=== TEST mairie_education_culture ===
+[TEST mairie_education_culture] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:34:47,248 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login HTTP/1.1" 200 - 78 0.044 0.483
+2025-08-20 10:34:47,267 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:47,267 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:34:47,277 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:34:47,294 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:47,294 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.003
+2025-08-20 10:34:47,304 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.008
+2025-08-20 10:34:47,409 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.077
+2025-08-20 10:34:47,836 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:47] "GET /my/requests/new HTTP/1.1" 404 - 9 0.003 0.411
+2025-08-20 10:34:56,255 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:34:56,261 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:34:56,272 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:34:56,277 177460 INFO ? odoo.modules.loading: loading 31 modules... 
+2025-08-20 10:34:56,315 177460 INFO ? odoo.modules.loading: 31 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:34:56,404 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:34:56,407 177460 INFO ? odoo.modules.registry: Registry loaded in 0.151s 
+2025-08-20 10:34:56,407 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:34:56,629 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.343
+2025-08-20 10:34:56,648 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:56,649 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my HTTP/1.1" 303 - 5 0.002 0.006
+2025-08-20 10:34:56,658 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:34:56,675 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:56,675 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/mairie HTTP/1.1" 303 - 4 0.001 0.003
+2025-08-20 10:34:56,686 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:34:56,789 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.074
+2025-08-20 10:34:56,816 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.011
+2025-08-20 10:35:05,195 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:05,200 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:05,210 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:05,215 177460 INFO ? odoo.modules.loading: loading 32 modules... 
+2025-08-20 10:35:05,251 177460 INFO ? odoo.modules.loading: 32 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:35:05,339 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:05,344 177460 INFO ? odoo.modules.registry: Registry loaded in 0.148s 
+2025-08-20 10:35:05,344 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:05,589 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.364
+2025-08-20 10:35:05,607 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:05,608 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my HTTP/1.1" 303 - 5 0.001 0.004
+2025-08-20 10:35:05,618 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:35:05,637 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:05,637 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:35:05,647 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.008
+2025-08-20 10:35:05,748 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.073
+2025-08-20 10:35:05,772 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.010
+2025-08-20 10:35:14,214 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:14,219 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:14,315 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.10s, 0 queries (+0 extra) 
+2025-08-20 10:35:14,320 177460 INFO ? odoo.modules.loading: loading 33 modules... 
+2025-08-20 10:35:14,358 177460 INFO ? odoo.modules.loading: 33 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:35:14,455 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:14,459 177460 INFO ? odoo.modules.registry: Registry loaded in 0.245s 
+2025-08-20 10:35:14,460 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:14,687 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /web/login HTTP/1.1" 200 - 78 0.034 0.441
+2025-08-20 10:35:14,706 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:14,707 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:35:14,715 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:35:14,733 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:14,733 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my/mairie HTTP/1.1" 303 - 4 0.001 0.004
+2025-08-20 10:35:14,744 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:35:14,848 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.075
+2025-08-20 10:35:14,889 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.024
+=== OK: mairie_education_culture ===
+=== INSTALL mairie_dev_eco ===
+=== TEST mairie_dev_eco ===
+[TEST mairie_dev_eco] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:34:56,629 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.343
+2025-08-20 10:34:56,648 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:56,649 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my HTTP/1.1" 303 - 5 0.002 0.006
+2025-08-20 10:34:56,658 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:34:56,675 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:34:56,675 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/mairie HTTP/1.1" 303 - 4 0.001 0.003
+2025-08-20 10:34:56,686 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:34:56,789 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.074
+2025-08-20 10:34:56,816 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:34:56] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.011
+2025-08-20 10:35:05,195 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:05,200 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:05,210 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:05,215 177460 INFO ? odoo.modules.loading: loading 32 modules... 
+2025-08-20 10:35:05,251 177460 INFO ? odoo.modules.loading: 32 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:35:05,339 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:05,344 177460 INFO ? odoo.modules.registry: Registry loaded in 0.148s 
+2025-08-20 10:35:05,344 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:05,589 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.364
+2025-08-20 10:35:05,607 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:05,608 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my HTTP/1.1" 303 - 5 0.001 0.004
+2025-08-20 10:35:05,618 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:35:05,637 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:05,637 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:35:05,647 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.008
+2025-08-20 10:35:05,748 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.073
+2025-08-20 10:35:05,772 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.010
+2025-08-20 10:35:14,214 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:14,219 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:14,315 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.10s, 0 queries (+0 extra) 
+2025-08-20 10:35:14,320 177460 INFO ? odoo.modules.loading: loading 33 modules... 
+2025-08-20 10:35:14,358 177460 INFO ? odoo.modules.loading: 33 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:35:14,455 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:14,459 177460 INFO ? odoo.modules.registry: Registry loaded in 0.245s 
+2025-08-20 10:35:14,460 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:14,687 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /web/login HTTP/1.1" 200 - 78 0.034 0.441
+2025-08-20 10:35:14,706 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:14,707 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:35:14,715 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:35:14,733 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:14,733 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my/mairie HTTP/1.1" 303 - 4 0.001 0.004
+2025-08-20 10:35:14,744 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:35:14,848 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.075
+2025-08-20 10:35:14,889 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.024
+2025-08-20 10:35:23,823 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:23,830 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:23,842 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:23,847 177460 INFO ? odoo.modules.loading: loading 34 modules... 
+2025-08-20 10:35:23,893 177460 INFO ? odoo.modules.loading: 34 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:35:24,008 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:24,012 177460 INFO ? odoo.modules.registry: Registry loaded in 0.188s 
+2025-08-20 10:35:24,013 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:24,298 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /web/login HTTP/1.1" 200 - 78 0.036 0.441
+2025-08-20 10:35:24,322 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:24,323 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /my HTTP/1.1" 303 - 5 0.003 0.006
+2025-08-20 10:35:24,336 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:35:24,384 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:24,386 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /my/mairie HTTP/1.1" 303 - 4 0.004 0.011
+2025-08-20 10:35:24,412 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.004 0.020
+2025-08-20 10:35:24,528 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /my/requests HTTP/1.1" 404 - 35 0.016 0.079
+2025-08-20 10:35:24,558 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.015
+=== OK: mairie_dev_eco ===
+=== INSTALL mairie_domaine_forets ===
+=== TEST mairie_domaine_forets ===
+[TEST mairie_domaine_forets] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:35:05,589 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.364
+2025-08-20 10:35:05,607 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:05,608 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my HTTP/1.1" 303 - 5 0.001 0.004
+2025-08-20 10:35:05,618 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:35:05,637 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:05,637 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:35:05,647 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.008
+2025-08-20 10:35:05,748 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.073
+2025-08-20 10:35:05,772 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:05] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.010
+2025-08-20 10:35:14,214 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:14,219 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:14,315 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.10s, 0 queries (+0 extra) 
+2025-08-20 10:35:14,320 177460 INFO ? odoo.modules.loading: loading 33 modules... 
+2025-08-20 10:35:14,358 177460 INFO ? odoo.modules.loading: 33 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:35:14,455 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:14,459 177460 INFO ? odoo.modules.registry: Registry loaded in 0.245s 
+2025-08-20 10:35:14,460 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:14,687 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /web/login HTTP/1.1" 200 - 78 0.034 0.441
+2025-08-20 10:35:14,706 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:14,707 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:35:14,715 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:35:14,733 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:14,733 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my/mairie HTTP/1.1" 303 - 4 0.001 0.004
+2025-08-20 10:35:14,744 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:35:14,848 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.075
+2025-08-20 10:35:14,889 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:14] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.024
+2025-08-20 10:35:23,823 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:23,830 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:23,842 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:23,847 177460 INFO ? odoo.modules.loading: loading 34 modules... 
+2025-08-20 10:35:23,893 177460 INFO ? odoo.modules.loading: 34 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:35:24,008 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:24,012 177460 INFO ? odoo.modules.registry: Registry loaded in 0.188s 
+2025-08-20 10:35:24,013 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:24,298 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /web/login HTTP/1.1" 200 - 78 0.036 0.441
+2025-08-20 10:35:24,322 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:24,323 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /my HTTP/1.1" 303 - 5 0.003 0.006
+2025-08-20 10:35:24,336 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:35:24,384 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:24,386 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /my/mairie HTTP/1.1" 303 - 4 0.004 0.011
+2025-08-20 10:35:24,412 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.004 0.020
+2025-08-20 10:35:24,528 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /my/requests HTTP/1.1" 404 - 35 0.016 0.079
+2025-08-20 10:35:24,558 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:24] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.015
+2025-08-20 10:35:34,319 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:34,325 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:34,340 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:34,345 177460 INFO ? odoo.modules.loading: loading 35 modules... 
+2025-08-20 10:35:34,390 177460 INFO ? odoo.modules.loading: 35 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:35:34,569 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:34,575 177460 INFO ? odoo.modules.registry: Registry loaded in 0.256s 
+2025-08-20 10:35:34,575 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:34,840 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:34] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.492
+2025-08-20 10:35:34,860 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:34,860 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:34] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:35:34,872 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:34] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:35:34,890 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:34,890 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:34] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:35:34,901 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:34] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:35:35,019 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:35] "GET /my/requests HTTP/1.1" 404 - 35 0.025 0.082
+2025-08-20 10:35:35,051 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:35] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.013
+=== OK: mairie_domaine_forets ===
+=== INSTALL mairie_protection_civile ===
+=== TEST mairie_protection_civile ===
+[TEST mairie_protection_civile] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:35:39,108 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: send web push notification' (9) done in 0.005s 
+2025-08-20 10:35:39,119 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: send web push notification' (9) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,123 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: send web push notification' (9) completed 
+2025-08-20 10:35:39,153 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Discuss: channel member unmute' (10) starting 
+2025-08-20 10:35:39,157 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Discuss: channel member unmute' (10) done in 0.004s 
+2025-08-20 10:35:39,169 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Discuss: channel member unmute' (10) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,173 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Discuss: channel member unmute' (10) completed 
+2025-08-20 10:35:39,194 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Discuss: users settings unmute' (11) starting 
+2025-08-20 10:35:39,199 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Discuss: users settings unmute' (11) done in 0.005s 
+2025-08-20 10:35:39,210 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Discuss: users settings unmute' (11) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,218 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Discuss: users settings unmute' (11) completed 
+2025-08-20 10:35:39,310 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'SMS: SMS Queue Manager' (14) starting 
+2025-08-20 10:35:39,314 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Snailmail: process letters queue' (15) starting 
+2025-08-20 10:35:39,321 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'SMS: SMS Queue Manager' (14) done in 0.011s 
+2025-08-20 10:35:39,326 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Snailmail: process letters queue' (15) done in 0.012s 
+2025-08-20 10:35:39,337 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'SMS: SMS Queue Manager' (14) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,343 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'SMS: SMS Queue Manager' (14) completed 
+2025-08-20 10:35:39,349 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Snailmail: process letters queue' (15) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,362 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Snailmail: process letters queue' (15) completed 
+2025-08-20 10:35:39,375 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) starting 
+2025-08-20 10:35:39,398 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) done in 0.022s 
+2025-08-20 10:35:39,405 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) starting 
+2025-08-20 10:35:39,413 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,419 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) done in 0.014s 
+2025-08-20 10:35:39,425 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) completed 
+2025-08-20 10:35:39,437 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,441 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) completed 
+2025-08-20 10:35:39,464 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) starting 
+2025-08-20 10:35:39,472 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) starting 
+2025-08-20 10:35:39,475 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) done in 0.010s 
+2025-08-20 10:35:39,486 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) done in 0.014s 
+2025-08-20 10:35:39,487 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,492 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) completed 
+2025-08-20 10:35:39,503 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,506 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) completed 
+2025-08-20 10:35:39,528 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) starting 
+2025-08-20 10:35:39,534 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) done in 0.005s 
+2025-08-20 10:35:39,538 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) starting 
+2025-08-20 10:35:39,543 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) done in 0.005s 
+2025-08-20 10:35:39,544 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,550 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) completed 
+2025-08-20 10:35:39,554 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,559 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) completed 
+2025-08-20 10:35:44,632 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:44,639 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:44,651 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:44,656 177460 INFO ? odoo.modules.loading: loading 36 modules... 
+2025-08-20 10:35:44,810 177460 INFO ? odoo.modules.loading: 36 modules loaded in 0.15s, 0 queries (+0 extra) 
+2025-08-20 10:35:44,914 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:44,918 177460 INFO ? odoo.modules.registry: Registry loaded in 0.286s 
+2025-08-20 10:35:44,919 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:45,239 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login HTTP/1.1" 200 - 78 0.048 0.560
+2025-08-20 10:35:45,258 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:45,258 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:35:45,271 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.007
+2025-08-20 10:35:45,288 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:45,288 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:35:45,299 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:35:45,424 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/requests HTTP/1.1" 404 - 35 0.022 0.093
+2025-08-20 10:35:45,454 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.012
+=== OK: mairie_protection_civile ===
+=== INSTALL mairie_assainissement ===
+=== TEST mairie_assainissement ===
+[TEST mairie_assainissement] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:35:39,349 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Snailmail: process letters queue' (15) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,362 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Snailmail: process letters queue' (15) completed 
+2025-08-20 10:35:39,375 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) starting 
+2025-08-20 10:35:39,398 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) done in 0.022s 
+2025-08-20 10:35:39,405 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) starting 
+2025-08-20 10:35:39,413 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,419 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) done in 0.014s 
+2025-08-20 10:35:39,425 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Vérifier les cartes expirantes' (16) completed 
+2025-08-20 10:35:39,437 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,441 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Marquer les cartes expirées' (17) completed 
+2025-08-20 10:35:39,464 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) starting 
+2025-08-20 10:35:39,472 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) starting 
+2025-08-20 10:35:39,475 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) done in 0.010s 
+2025-08-20 10:35:39,486 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) done in 0.014s 
+2025-08-20 10:35:39,487 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,492 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Mail: Email Queue Manager' (3) completed 
+2025-08-20 10:35:39,503 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,506 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) completed 
+2025-08-20 10:35:39,528 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) starting 
+2025-08-20 10:35:39,534 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) done in 0.005s 
+2025-08-20 10:35:39,538 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) starting 
+2025-08-20 10:35:39,543 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) done in 0.005s 
+2025-08-20 10:35:39,544 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,550 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) completed 
+2025-08-20 10:35:39,554 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,559 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) completed 
+2025-08-20 10:35:44,632 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:44,639 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:44,651 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:44,656 177460 INFO ? odoo.modules.loading: loading 36 modules... 
+2025-08-20 10:35:44,810 177460 INFO ? odoo.modules.loading: 36 modules loaded in 0.15s, 0 queries (+0 extra) 
+2025-08-20 10:35:44,914 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:44,918 177460 INFO ? odoo.modules.registry: Registry loaded in 0.286s 
+2025-08-20 10:35:44,919 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:45,239 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login HTTP/1.1" 200 - 78 0.048 0.560
+2025-08-20 10:35:45,258 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:45,258 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:35:45,271 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.007
+2025-08-20 10:35:45,288 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:45,288 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:35:45,299 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:35:45,424 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/requests HTTP/1.1" 404 - 35 0.022 0.093
+2025-08-20 10:35:45,454 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.012
+2025-08-20 10:35:54,903 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:54,907 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:54,919 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:54,925 177460 INFO ? odoo.modules.loading: loading 37 modules... 
+2025-08-20 10:35:55,010 177460 INFO ? odoo.modules.loading: 37 modules loaded in 0.09s, 0 queries (+0 extra) 
+2025-08-20 10:35:55,136 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:55,139 177460 INFO ? odoo.modules.registry: Registry loaded in 0.236s 
+2025-08-20 10:35:55,139 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:55,487 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login HTTP/1.1" 200 - 78 0.044 0.543
+2025-08-20 10:35:55,514 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:55,514 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my HTTP/1.1" 303 - 5 0.002 0.006
+2025-08-20 10:35:55,528 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:35:55,552 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:55,553 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/mairie HTTP/1.1" 303 - 4 0.003 0.004
+2025-08-20 10:35:55,568 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.003 0.010
+2025-08-20 10:35:55,695 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/requests HTTP/1.1" 404 - 35 0.021 0.090
+2025-08-20 10:35:55,731 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.014
+=== OK: mairie_assainissement ===
+=== INSTALL mairie_equipements ===
+=== TEST mairie_equipements ===
+[TEST mairie_equipements] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:35:39,506 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Users: Notify About Unregistered Users' (12) completed 
+2025-08-20 10:35:39,528 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) starting 
+2025-08-20 10:35:39,534 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) done in 0.005s 
+2025-08-20 10:35:39,538 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) starting 
+2025-08-20 10:35:39,543 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) done in 0.005s 
+2025-08-20 10:35:39,544 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,550 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Partner Autocomplete: Sync with remote DB' (13) completed 
+2025-08-20 10:35:39,554 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) processed 0 records, 0 records remaining 
+2025-08-20 10:35:39,559 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) completed 
+2025-08-20 10:35:44,632 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:44,639 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:44,651 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:44,656 177460 INFO ? odoo.modules.loading: loading 36 modules... 
+2025-08-20 10:35:44,810 177460 INFO ? odoo.modules.loading: 36 modules loaded in 0.15s, 0 queries (+0 extra) 
+2025-08-20 10:35:44,914 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:44,918 177460 INFO ? odoo.modules.registry: Registry loaded in 0.286s 
+2025-08-20 10:35:44,919 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:45,239 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login HTTP/1.1" 200 - 78 0.048 0.560
+2025-08-20 10:35:45,258 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:45,258 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:35:45,271 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.007
+2025-08-20 10:35:45,288 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:45,288 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:35:45,299 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:35:45,424 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/requests HTTP/1.1" 404 - 35 0.022 0.093
+2025-08-20 10:35:45,454 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.012
+2025-08-20 10:35:54,903 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:54,907 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:54,919 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:54,925 177460 INFO ? odoo.modules.loading: loading 37 modules... 
+2025-08-20 10:35:55,010 177460 INFO ? odoo.modules.loading: 37 modules loaded in 0.09s, 0 queries (+0 extra) 
+2025-08-20 10:35:55,136 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:55,139 177460 INFO ? odoo.modules.registry: Registry loaded in 0.236s 
+2025-08-20 10:35:55,139 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:55,487 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login HTTP/1.1" 200 - 78 0.044 0.543
+2025-08-20 10:35:55,514 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:55,514 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my HTTP/1.1" 303 - 5 0.002 0.006
+2025-08-20 10:35:55,528 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:35:55,552 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:55,553 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/mairie HTTP/1.1" 303 - 4 0.003 0.004
+2025-08-20 10:35:55,568 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.003 0.010
+2025-08-20 10:35:55,695 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/requests HTTP/1.1" 404 - 35 0.021 0.090
+2025-08-20 10:35:55,731 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.014
+2025-08-20 10:36:06,053 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:06,059 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:06,074 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:06,081 177460 INFO ? odoo.modules.loading: loading 38 modules... 
+2025-08-20 10:36:06,131 177460 INFO ? odoo.modules.loading: 38 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:36:06,240 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:06,244 177460 INFO ? odoo.modules.registry: Registry loaded in 0.191s 
+2025-08-20 10:36:06,244 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:06,498 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login HTTP/1.1" 200 - 78 0.033 0.414
+2025-08-20 10:36:06,522 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:06,522 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:36:06,541 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:06,565 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:06,565 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:06,577 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:06,748 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/requests HTTP/1.1" 404 - 35 0.025 0.134
+2025-08-20 10:36:06,780 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.012
+=== OK: mairie_equipements ===
+=== INSTALL mairie_etat_civil ===
+=== TEST mairie_etat_civil ===
+[TEST mairie_etat_civil] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:35:45,239 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login HTTP/1.1" 200 - 78 0.048 0.560
+2025-08-20 10:35:45,258 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:45,258 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:35:45,271 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.001 0.007
+2025-08-20 10:35:45,288 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:45,288 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:35:45,299 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:35:45,424 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/requests HTTP/1.1" 404 - 35 0.022 0.093
+2025-08-20 10:35:45,454 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:45] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.012
+2025-08-20 10:35:54,903 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:35:54,907 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:35:54,919 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:35:54,925 177460 INFO ? odoo.modules.loading: loading 37 modules... 
+2025-08-20 10:35:55,010 177460 INFO ? odoo.modules.loading: 37 modules loaded in 0.09s, 0 queries (+0 extra) 
+2025-08-20 10:35:55,136 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:35:55,139 177460 INFO ? odoo.modules.registry: Registry loaded in 0.236s 
+2025-08-20 10:35:55,139 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:35:55,487 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login HTTP/1.1" 200 - 78 0.044 0.543
+2025-08-20 10:35:55,514 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:55,514 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my HTTP/1.1" 303 - 5 0.002 0.006
+2025-08-20 10:35:55,528 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:35:55,552 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:55,553 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/mairie HTTP/1.1" 303 - 4 0.003 0.004
+2025-08-20 10:35:55,568 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.003 0.010
+2025-08-20 10:35:55,695 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/requests HTTP/1.1" 404 - 35 0.021 0.090
+2025-08-20 10:35:55,731 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.014
+2025-08-20 10:36:06,053 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:06,059 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:06,074 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:06,081 177460 INFO ? odoo.modules.loading: loading 38 modules... 
+2025-08-20 10:36:06,131 177460 INFO ? odoo.modules.loading: 38 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:36:06,240 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:06,244 177460 INFO ? odoo.modules.registry: Registry loaded in 0.191s 
+2025-08-20 10:36:06,244 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:06,498 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login HTTP/1.1" 200 - 78 0.033 0.414
+2025-08-20 10:36:06,522 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:06,522 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:36:06,541 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:06,565 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:06,565 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:06,577 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:06,748 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/requests HTTP/1.1" 404 - 35 0.025 0.134
+2025-08-20 10:36:06,780 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.012
+2025-08-20 10:36:16,239 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:16,244 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:16,255 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:16,262 177460 INFO ? odoo.modules.loading: loading 39 modules... 
+2025-08-20 10:36:16,305 177460 INFO ? odoo.modules.loading: 39 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:36:16,448 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:16,462 177460 INFO ? odoo.modules.registry: Registry loaded in 0.223s 
+2025-08-20 10:36:16,463 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:16,882 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /web/login HTTP/1.1" 200 - 78 0.033 0.612
+2025-08-20 10:36:16,908 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:16,909 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /my HTTP/1.1" 303 - 5 0.003 0.007
+2025-08-20 10:36:16,922 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.010
+2025-08-20 10:36:16,945 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:16,946 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /my/mairie HTTP/1.1" 303 - 4 0.003 0.008
+2025-08-20 10:36:16,960 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:17,084 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:17] "GET /my/requests HTTP/1.1" 404 - 35 0.019 0.090
+2025-08-20 10:36:17,115 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:17] "GET /my/requests/new HTTP/1.1" 404 - 9 0.007 0.012
+=== OK: mairie_etat_civil ===
+=== INSTALL mairie_fiscalite ===
+=== TEST mairie_fiscalite ===
+[TEST mairie_fiscalite] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:35:55,487 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login HTTP/1.1" 200 - 78 0.044 0.543
+2025-08-20 10:35:55,514 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:55,514 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my HTTP/1.1" 303 - 5 0.002 0.006
+2025-08-20 10:35:55,528 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:35:55,552 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:35:55,553 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/mairie HTTP/1.1" 303 - 4 0.003 0.004
+2025-08-20 10:35:55,568 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.003 0.010
+2025-08-20 10:35:55,695 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/requests HTTP/1.1" 404 - 35 0.021 0.090
+2025-08-20 10:35:55,731 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:35:55] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.014
+2025-08-20 10:36:06,053 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:06,059 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:06,074 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:06,081 177460 INFO ? odoo.modules.loading: loading 38 modules... 
+2025-08-20 10:36:06,131 177460 INFO ? odoo.modules.loading: 38 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:36:06,240 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:06,244 177460 INFO ? odoo.modules.registry: Registry loaded in 0.191s 
+2025-08-20 10:36:06,244 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:06,498 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login HTTP/1.1" 200 - 78 0.033 0.414
+2025-08-20 10:36:06,522 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:06,522 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:36:06,541 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:06,565 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:06,565 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:06,577 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:06,748 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/requests HTTP/1.1" 404 - 35 0.025 0.134
+2025-08-20 10:36:06,780 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.012
+2025-08-20 10:36:16,239 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:16,244 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:16,255 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:16,262 177460 INFO ? odoo.modules.loading: loading 39 modules... 
+2025-08-20 10:36:16,305 177460 INFO ? odoo.modules.loading: 39 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:36:16,448 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:16,462 177460 INFO ? odoo.modules.registry: Registry loaded in 0.223s 
+2025-08-20 10:36:16,463 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:16,882 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /web/login HTTP/1.1" 200 - 78 0.033 0.612
+2025-08-20 10:36:16,908 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:16,909 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /my HTTP/1.1" 303 - 5 0.003 0.007
+2025-08-20 10:36:16,922 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.010
+2025-08-20 10:36:16,945 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:16,946 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /my/mairie HTTP/1.1" 303 - 4 0.003 0.008
+2025-08-20 10:36:16,960 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:17,084 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:17] "GET /my/requests HTTP/1.1" 404 - 35 0.019 0.090
+2025-08-20 10:36:17,115 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:17] "GET /my/requests/new HTTP/1.1" 404 - 9 0.007 0.012
+2025-08-20 10:36:26,724 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:26,731 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:26,741 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:26,747 177460 INFO ? odoo.modules.loading: loading 40 modules... 
+2025-08-20 10:36:26,796 177460 INFO ? odoo.modules.loading: 40 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:36:26,901 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:26,905 177460 INFO ? odoo.modules.registry: Registry loaded in 0.181s 
+2025-08-20 10:36:26,905 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:27,128 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.375
+2025-08-20 10:36:27,146 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:27,147 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my HTTP/1.1" 303 - 5 0.002 0.004
+2025-08-20 10:36:27,159 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:27,178 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:27,178 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:36:27,190 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:27,294 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.072
+2025-08-20 10:36:27,323 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.010
+=== OK: mairie_fiscalite ===
+=== INSTALL mairie_police ===
+=== TEST mairie_police ===
+[TEST mairie_police] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:36:06,498 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login HTTP/1.1" 200 - 78 0.033 0.414
+2025-08-20 10:36:06,522 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:06,522 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:36:06,541 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:06,565 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:06,565 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:06,577 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:06,748 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/requests HTTP/1.1" 404 - 35 0.025 0.134
+2025-08-20 10:36:06,780 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:06] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.012
+2025-08-20 10:36:16,239 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:16,244 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:16,255 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:16,262 177460 INFO ? odoo.modules.loading: loading 39 modules... 
+2025-08-20 10:36:16,305 177460 INFO ? odoo.modules.loading: 39 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:36:16,448 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:16,462 177460 INFO ? odoo.modules.registry: Registry loaded in 0.223s 
+2025-08-20 10:36:16,463 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:16,882 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /web/login HTTP/1.1" 200 - 78 0.033 0.612
+2025-08-20 10:36:16,908 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:16,909 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /my HTTP/1.1" 303 - 5 0.003 0.007
+2025-08-20 10:36:16,922 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.010
+2025-08-20 10:36:16,945 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:16,946 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /my/mairie HTTP/1.1" 303 - 4 0.003 0.008
+2025-08-20 10:36:16,960 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:16] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:17,084 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:17] "GET /my/requests HTTP/1.1" 404 - 35 0.019 0.090
+2025-08-20 10:36:17,115 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:17] "GET /my/requests/new HTTP/1.1" 404 - 9 0.007 0.012
+2025-08-20 10:36:26,724 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:26,731 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:26,741 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:26,747 177460 INFO ? odoo.modules.loading: loading 40 modules... 
+2025-08-20 10:36:26,796 177460 INFO ? odoo.modules.loading: 40 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:36:26,901 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:26,905 177460 INFO ? odoo.modules.registry: Registry loaded in 0.181s 
+2025-08-20 10:36:26,905 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:27,128 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.375
+2025-08-20 10:36:27,146 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:27,147 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my HTTP/1.1" 303 - 5 0.002 0.004
+2025-08-20 10:36:27,159 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:27,178 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:27,178 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:36:27,190 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:27,294 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.072
+2025-08-20 10:36:27,323 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.010
+2025-08-20 10:36:35,855 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:35,861 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:35,872 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:35,877 177460 INFO ? odoo.modules.loading: loading 41 modules... 
+2025-08-20 10:36:35,919 177460 INFO ? odoo.modules.loading: 41 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:36:36,056 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:36,061 177460 INFO ? odoo.modules.registry: Registry loaded in 0.206s 
+2025-08-20 10:36:36,062 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:36,286 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /web/login HTTP/1.1" 200 - 78 0.036 0.396
+2025-08-20 10:36:36,304 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:36,304 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my HTTP/1.1" 303 - 5 0.003 0.004
+2025-08-20 10:36:36,315 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:36:36,332 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:36,333 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:36,340 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.005
+2025-08-20 10:36:36,449 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.079
+2025-08-20 10:36:36,477 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.013
+=== OK: mairie_police ===
+=== INSTALL mairie_police_plainte ===
+=== TEST mairie_police_plainte ===
+[TEST mairie_police_plainte] LOGIN:200 MY:200 MAIRIE:200 REQS:404 NEW:404
+--- Last runtime logs ---
+2025-08-20 10:36:26,741 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:26,747 177460 INFO ? odoo.modules.loading: loading 40 modules... 
+2025-08-20 10:36:26,796 177460 INFO ? odoo.modules.loading: 40 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:36:26,901 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:26,905 177460 INFO ? odoo.modules.registry: Registry loaded in 0.181s 
+2025-08-20 10:36:26,905 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:27,128 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /web/login HTTP/1.1" 200 - 78 0.032 0.375
+2025-08-20 10:36:27,146 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:27,147 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my HTTP/1.1" 303 - 5 0.002 0.004
+2025-08-20 10:36:27,159 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:27,178 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:27,178 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:36:27,190 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.009
+2025-08-20 10:36:27,294 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my/requests HTTP/1.1" 404 - 35 0.018 0.072
+2025-08-20 10:36:27,323 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:27] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.010
+2025-08-20 10:36:35,855 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:35,861 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:35,872 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:35,877 177460 INFO ? odoo.modules.loading: loading 41 modules... 
+2025-08-20 10:36:35,919 177460 INFO ? odoo.modules.loading: 41 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:36:36,056 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:36,061 177460 INFO ? odoo.modules.registry: Registry loaded in 0.206s 
+2025-08-20 10:36:36,062 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:36,286 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /web/login HTTP/1.1" 200 - 78 0.036 0.396
+2025-08-20 10:36:36,304 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:36,304 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my HTTP/1.1" 303 - 5 0.003 0.004
+2025-08-20 10:36:36,315 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:36:36,332 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:36,333 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:36,340 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.005
+2025-08-20 10:36:36,449 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.079
+2025-08-20 10:36:36,477 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.013
+2025-08-20 10:36:39,662 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) starting 
+2025-08-20 10:36:39,702 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2025-08-20 10:36:39,890 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_users: GC'd 0 user log entries 
+2025-08-20 10:36:39,901 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_users: GC 'res.users.apikeys' delete 0 entries 
+2025-08-20 10:36:39,908 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_device: GC device logs delete 0 entries 
+2025-08-20 10:36:39,911 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_device: GC device logs delete 0 entries 
+2025-08-20 10:36:39,931 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_users: GC 'auth_totp.device' delete 0 entries 
+2025-08-20 10:36:40,065 177460 INFO mairie_citoyen_test_8084 odoo.addons.sms.models.sms_sms: GC'd 0 sms marked for deletion 
+2025-08-20 10:36:40,108 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) done in 0.445s 
+2025-08-20 10:36:40,120 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) processed 0 records, 0 records remaining 
+2025-08-20 10:36:40,124 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) completed 
+2025-08-20 10:36:45,128 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:45,134 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:45,145 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:45,151 177460 INFO ? odoo.modules.loading: loading 42 modules... 
+2025-08-20 10:36:45,193 177460 INFO ? odoo.modules.loading: 42 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:36:45,308 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:45,315 177460 INFO ? odoo.modules.registry: Registry loaded in 0.187s 
+2025-08-20 10:36:45,316 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:45,811 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /web/login HTTP/1.1" 200 - 78 0.039 0.645
+2025-08-20 10:36:45,837 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:45,837 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:36:45,851 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.010
+2025-08-20 10:36:45,880 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:45,880 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /my/mairie HTTP/1.1" 303 - 4 0.004 0.007
+2025-08-20 10:36:45,896 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:45,993 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /my/requests HTTP/1.1" 404 - 35 0.016 0.070
+2025-08-20 10:36:46,019 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:46] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.010
+=== OK: mairie_police_plainte ===
+=== INSTALL mairie_services_citoyens ===
+=== TEST mairie_services_citoyens ===
+[TEST mairie_services_citoyens] LOGIN:200 MY:200 MAIRIE:200 REQS:200 NEW:200
+--- Last runtime logs ---
+2025-08-20 10:36:36,061 177460 INFO ? odoo.modules.registry: Registry loaded in 0.206s 
+2025-08-20 10:36:36,062 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:36,286 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /web/login HTTP/1.1" 200 - 78 0.036 0.396
+2025-08-20 10:36:36,304 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:36,304 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my HTTP/1.1" 303 - 5 0.003 0.004
+2025-08-20 10:36:36,315 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:36:36,332 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:36,333 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:36,340 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.005
+2025-08-20 10:36:36,449 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my/requests HTTP/1.1" 404 - 35 0.017 0.079
+2025-08-20 10:36:36,477 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:36] "GET /my/requests/new HTTP/1.1" 404 - 9 0.005 0.013
+2025-08-20 10:36:39,662 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) starting 
+2025-08-20 10:36:39,702 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_attachment: filestore gc 0 checked, 0 removed 
+2025-08-20 10:36:39,890 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_users: GC'd 0 user log entries 
+2025-08-20 10:36:39,901 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_users: GC 'res.users.apikeys' delete 0 entries 
+2025-08-20 10:36:39,908 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_device: GC device logs delete 0 entries 
+2025-08-20 10:36:39,911 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_device: GC device logs delete 0 entries 
+2025-08-20 10:36:39,931 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.res_users: GC 'auth_totp.device' delete 0 entries 
+2025-08-20 10:36:40,065 177460 INFO mairie_citoyen_test_8084 odoo.addons.sms.models.sms_sms: GC'd 0 sms marked for deletion 
+2025-08-20 10:36:40,108 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) done in 0.445s 
+2025-08-20 10:36:40,120 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) processed 0 records, 0 records remaining 
+2025-08-20 10:36:40,124 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) completed 
+2025-08-20 10:36:45,128 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:45,134 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:45,145 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:45,151 177460 INFO ? odoo.modules.loading: loading 42 modules... 
+2025-08-20 10:36:45,193 177460 INFO ? odoo.modules.loading: 42 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:36:45,308 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:45,315 177460 INFO ? odoo.modules.registry: Registry loaded in 0.187s 
+2025-08-20 10:36:45,316 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:45,811 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /web/login HTTP/1.1" 200 - 78 0.039 0.645
+2025-08-20 10:36:45,837 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:45,837 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:36:45,851 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.010
+2025-08-20 10:36:45,880 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:45,880 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /my/mairie HTTP/1.1" 303 - 4 0.004 0.007
+2025-08-20 10:36:45,896 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:45,993 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /my/requests HTTP/1.1" 404 - 35 0.016 0.070
+2025-08-20 10:36:46,019 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:46] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.010
+2025-08-20 10:36:54,876 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:54,880 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:54,891 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:54,896 177460 INFO ? odoo.modules.loading: loading 43 modules... 
+2025-08-20 10:36:54,949 177460 INFO ? odoo.modules.loading: 43 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:36:55,048 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:55,051 177460 INFO ? odoo.modules.registry: Registry loaded in 0.174s 
+2025-08-20 10:36:55,051 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:55,267 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login HTTP/1.1" 200 - 78 0.031 0.362
+2025-08-20 10:36:55,285 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,285 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my HTTP/1.1" 303 - 5 0.002 0.004
+2025-08-20 10:36:55,295 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:36:55,311 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,312 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:36:55,320 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.005
+2025-08-20 10:36:55,339 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,339 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my/requests HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:55,348 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my/requests? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:36:55,365 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,365 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my/requests/new HTTP/1.1" 303 - 4 0.002 0.003
+2025-08-20 10:36:55,376 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my/requests/new? HTTP/1.1" 200 - 3 0.002 0.008
+=== OK: mairie_services_citoyens ===
+=== INSTALL mairie_gestion_interne ===
+=== TEST mairie_gestion_interne ===
+[TEST mairie_gestion_interne] LOGIN:200 MY:200 MAIRIE:200 REQS:200 NEW:200
+--- Last runtime logs ---
+2025-08-20 10:36:40,124 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) completed 
+2025-08-20 10:36:45,128 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:45,134 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:45,145 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:45,151 177460 INFO ? odoo.modules.loading: loading 42 modules... 
+2025-08-20 10:36:45,193 177460 INFO ? odoo.modules.loading: 42 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:36:45,308 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:45,315 177460 INFO ? odoo.modules.registry: Registry loaded in 0.187s 
+2025-08-20 10:36:45,316 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:45,811 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /web/login HTTP/1.1" 200 - 78 0.039 0.645
+2025-08-20 10:36:45,837 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:45,837 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /my HTTP/1.1" 303 - 5 0.002 0.005
+2025-08-20 10:36:45,851 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.010
+2025-08-20 10:36:45,880 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:45,880 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /my/mairie HTTP/1.1" 303 - 4 0.004 0.007
+2025-08-20 10:36:45,896 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.011
+2025-08-20 10:36:45,993 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:45] "GET /my/requests HTTP/1.1" 404 - 35 0.016 0.070
+2025-08-20 10:36:46,019 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:46] "GET /my/requests/new HTTP/1.1" 404 - 9 0.004 0.010
+2025-08-20 10:36:54,876 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:36:54,880 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:36:54,891 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:36:54,896 177460 INFO ? odoo.modules.loading: loading 43 modules... 
+2025-08-20 10:36:54,949 177460 INFO ? odoo.modules.loading: 43 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:36:55,048 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:55,051 177460 INFO ? odoo.modules.registry: Registry loaded in 0.174s 
+2025-08-20 10:36:55,051 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:55,267 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login HTTP/1.1" 200 - 78 0.031 0.362
+2025-08-20 10:36:55,285 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,285 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my HTTP/1.1" 303 - 5 0.002 0.004
+2025-08-20 10:36:55,295 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:36:55,311 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,312 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:36:55,320 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.005
+2025-08-20 10:36:55,339 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,339 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my/requests HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:55,348 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my/requests? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:36:55,365 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,365 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my/requests/new HTTP/1.1" 303 - 4 0.002 0.003
+2025-08-20 10:36:55,376 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my/requests/new? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:37:03,852 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:37:03,859 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:37:03,871 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:37:03,878 177460 INFO ? odoo.modules.loading: loading 44 modules... 
+2025-08-20 10:37:03,927 177460 INFO ? odoo.modules.loading: 44 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:37:04,063 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:37:04,066 177460 INFO ? odoo.modules.registry: Registry loaded in 0.213s 
+2025-08-20 10:37:04,066 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:37:04,294 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login HTTP/1.1" 200 - 78 0.033 0.410
+2025-08-20 10:37:04,312 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:04,313 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /my HTTP/1.1" 303 - 5 0.002 0.004
+2025-08-20 10:37:04,323 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:37:04,340 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:04,340 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:37:04,348 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.005
+2025-08-20 10:37:04,364 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:04,364 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /my/requests HTTP/1.1" 303 - 4 0.001 0.003
+2025-08-20 10:37:04,374 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login?redirect=/my/requests? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:37:04,391 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:04,391 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /my/requests/new HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:37:04,400 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login?redirect=/my/requests/new? HTTP/1.1" 200 - 3 0.002 0.006
+=== OK: mairie_gestion_interne ===
+=== INSTALL mairie_contrats ===
+=== TEST mairie_contrats ===
+[TEST mairie_contrats] LOGIN:200 MY:200 MAIRIE:200 REQS:200 NEW:200
+--- Last runtime logs ---
+2025-08-20 10:36:54,896 177460 INFO ? odoo.modules.loading: loading 43 modules... 
+2025-08-20 10:36:54,949 177460 INFO ? odoo.modules.loading: 43 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:36:55,048 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:36:55,051 177460 INFO ? odoo.modules.registry: Registry loaded in 0.174s 
+2025-08-20 10:36:55,051 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:36:55,267 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login HTTP/1.1" 200 - 78 0.031 0.362
+2025-08-20 10:36:55,285 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,285 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my HTTP/1.1" 303 - 5 0.002 0.004
+2025-08-20 10:36:55,295 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:36:55,311 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,312 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:36:55,320 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.005
+2025-08-20 10:36:55,339 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,339 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my/requests HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:36:55,348 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my/requests? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:36:55,365 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:36:55,365 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /my/requests/new HTTP/1.1" 303 - 4 0.002 0.003
+2025-08-20 10:36:55,376 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:36:55] "GET /web/login?redirect=/my/requests/new? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:37:03,852 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:37:03,859 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:37:03,871 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:37:03,878 177460 INFO ? odoo.modules.loading: loading 44 modules... 
+2025-08-20 10:37:03,927 177460 INFO ? odoo.modules.loading: 44 modules loaded in 0.05s, 0 queries (+0 extra) 
+2025-08-20 10:37:04,063 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:37:04,066 177460 INFO ? odoo.modules.registry: Registry loaded in 0.213s 
+2025-08-20 10:37:04,066 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:37:04,294 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login HTTP/1.1" 200 - 78 0.033 0.410
+2025-08-20 10:37:04,312 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:04,313 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /my HTTP/1.1" 303 - 5 0.002 0.004
+2025-08-20 10:37:04,323 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:37:04,340 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:04,340 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /my/mairie HTTP/1.1" 303 - 4 0.002 0.005
+2025-08-20 10:37:04,348 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.001 0.005
+2025-08-20 10:37:04,364 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:04,364 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /my/requests HTTP/1.1" 303 - 4 0.001 0.003
+2025-08-20 10:37:04,374 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login?redirect=/my/requests? HTTP/1.1" 200 - 3 0.002 0.007
+2025-08-20 10:37:04,391 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:04,391 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /my/requests/new HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:37:04,400 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:04] "GET /web/login?redirect=/my/requests/new? HTTP/1.1" 200 - 3 0.002 0.006
+2025-08-20 10:37:12,851 177460 INFO ? odoo.modules.registry: Reloading the model registry after database signaling. 
+2025-08-20 10:37:12,857 177460 INFO ? odoo.modules.loading: loading 1 modules... 
+2025-08-20 10:37:12,865 177460 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2025-08-20 10:37:12,872 177460 INFO ? odoo.modules.loading: loading 45 modules... 
+2025-08-20 10:37:12,915 177460 INFO ? odoo.modules.loading: 45 modules loaded in 0.04s, 0 queries (+0 extra) 
+2025-08-20 10:37:13,008 177460 INFO ? odoo.modules.loading: Modules loaded. 
+2025-08-20 10:37:13,011 177460 INFO ? odoo.modules.registry: Registry loaded in 0.160s 
+2025-08-20 10:37:13,011 177460 INFO mairie_citoyen_test_8084 odoo.addons.base.models.ir_http: Generating routing map for key None 
+2025-08-20 10:37:13,367 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:13] "GET /web/login HTTP/1.1" 200 - 78 0.038 0.480
+2025-08-20 10:37:13,385 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:13,386 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:13] "GET /my HTTP/1.1" 303 - 5 0.003 0.005
+2025-08-20 10:37:13,395 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:13] "GET /web/login?redirect=/my? HTTP/1.1" 200 - 3 0.002 0.006
+2025-08-20 10:37:13,411 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:13,411 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:13] "GET /my/mairie HTTP/1.1" 303 - 4 0.001 0.003
+2025-08-20 10:37:13,421 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:13] "GET /web/login?redirect=/my/mairie? HTTP/1.1" 200 - 3 0.002 0.008
+2025-08-20 10:37:13,438 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:13,439 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:13] "GET /my/requests HTTP/1.1" 303 - 4 0.002 0.004
+2025-08-20 10:37:13,447 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:13] "GET /web/login?redirect=/my/requests? HTTP/1.1" 200 - 3 0.001 0.006
+2025-08-20 10:37:13,463 177460 INFO mairie_citoyen_test_8084 odoo.http: Session expired 
+2025-08-20 10:37:13,464 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:13] "GET /my/requests/new HTTP/1.1" 303 - 4 0.001 0.004
+2025-08-20 10:37:13,476 177460 INFO mairie_citoyen_test_8084 werkzeug: 127.0.0.1 - - [20/Aug/2025 10:37:13] "GET /web/login?redirect=/my/requests/new? HTTP/1.1" 200 - 3 0.002 0.008
+=== OK: mairie_contrats ===

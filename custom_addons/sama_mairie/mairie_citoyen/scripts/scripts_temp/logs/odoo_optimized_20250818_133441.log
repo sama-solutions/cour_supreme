@@ -1,0 +1,159 @@
+2025-08-18 13:34:44,531 141873 WARNING mairie_production py.warnings: /var/odoo/odoo18/odoo/api.py:484: DeprecationWarning: The model odoo.addons.mairie_citoyen.models.mairie_citoyen is not overriding the create method in batch
+  File "/var/odoo/odoo18/odoo-bin", line 8, in <module>
+    odoo.cli.main()
+  File "/var/odoo/odoo18/odoo/cli/command.py", line 66, in main
+    o.run(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 182, in run
+    main(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 175, in main
+    rc = odoo.service.server.start(preload=preload, stop=stop)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 1457, in start
+    rc = server.run(preload, stop)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 622, in run
+    rc = preload_registries(preload)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 1361, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module)
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/decorator.py", line 232, in fun
+    return caller(func, *(extras + args), **kw)
+  File "/var/odoo/odoo18/odoo/tools/func.py", line 97, in locked
+    return func(inst, *args, **kwargs)
+  File "/var/odoo/odoo18/odoo/modules/registry.py", line 129, in new
+    odoo.modules.load_modules(registry, force_demo, status, update_module)
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 480, in load_modules
+    processed_modules += load_marked_modules(env, graph,
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 365, in load_marked_modules
+    loaded, processed = load_module_graph(
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 186, in load_module_graph
+    load_openerp_module(package.name)
+  File "/var/odoo/odoo18/odoo/modules/module.py", line 384, in load_openerp_module
+    __import__(qualname)
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/__init__.py", line 3, in <module>
+    from . import models
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/__init__.py", line 3, in <module>
+    from . import mairie_citoyen
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/mairie_citoyen.py", line 8, in <module>
+    class MairieCitoyen(models.Model):
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/mairie_citoyen.py", line 239, in MairieCitoyen
+    @api.model
+  File "/var/odoo/odoo18/odoo/api.py", line 431, in model
+    return model_create_single(method)
+  File "/var/odoo/odoo18/odoo/api.py", line 484, in model_create_single
+    warnings.warn(
+ 
+2025-08-18 13:34:44,535 141873 WARNING mairie_production py.warnings: /var/odoo/odoo18/odoo/api.py:484: DeprecationWarning: The model odoo.addons.mairie_citoyen.models.mairie_carte is not overriding the create method in batch
+  File "/var/odoo/odoo18/odoo-bin", line 8, in <module>
+    odoo.cli.main()
+  File "/var/odoo/odoo18/odoo/cli/command.py", line 66, in main
+    o.run(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 182, in run
+    main(args)
+  File "/var/odoo/odoo18/odoo/cli/server.py", line 175, in main
+    rc = odoo.service.server.start(preload=preload, stop=stop)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 1457, in start
+    rc = server.run(preload, stop)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 622, in run
+    rc = preload_registries(preload)
+  File "/var/odoo/odoo18/odoo/service/server.py", line 1361, in preload_registries
+    registry = Registry.new(dbname, update_module=update_module)
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/decorator.py", line 232, in fun
+    return caller(func, *(extras + args), **kw)
+  File "/var/odoo/odoo18/odoo/tools/func.py", line 97, in locked
+    return func(inst, *args, **kwargs)
+  File "/var/odoo/odoo18/odoo/modules/registry.py", line 129, in new
+    odoo.modules.load_modules(registry, force_demo, status, update_module)
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 480, in load_modules
+    processed_modules += load_marked_modules(env, graph,
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 365, in load_marked_modules
+    loaded, processed = load_module_graph(
+  File "/var/odoo/odoo18/odoo/modules/loading.py", line 186, in load_module_graph
+    load_openerp_module(package.name)
+  File "/var/odoo/odoo18/odoo/modules/module.py", line 384, in load_openerp_module
+    __import__(qualname)
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/__init__.py", line 3, in <module>
+    from . import models
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/__init__.py", line 4, in <module>
+    from . import mairie_carte
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/mairie_carte.py", line 11, in <module>
+    class MairieCarte(models.Model):
+  File "/home/grand-as/psagsn/custom_addons/mairie_citoyen/models/mairie_carte.py", line 291, in MairieCarte
+    @api.model
+  File "/var/odoo/odoo18/odoo/api.py", line 431, in model
+    return model_create_single(method)
+  File "/var/odoo/odoo18/odoo/api.py", line 484, in model_create_single
+    warnings.warn(
+ 
+2025-08-18 14:26:47,671 141873 ERROR ? odoo.addons.bus.models.bus: Bus.loop error, sleep and retry 
+Traceback (most recent call last):
+  File "/var/odoo/odoo18/addons/bus/models/bus.py", line 257, in run
+    self.loop()
+  File "/var/odoo/odoo18/addons/bus/models/bus.py", line 242, in loop
+    conn.poll()
+psycopg2.OperationalError: server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+
+2025-08-18 14:26:48,389 141873 ERROR mairie_production werkzeug: Error on request:
+Traceback (most recent call last):
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 318, in get_messages
+    message = self._process_next_message()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 462, in _process_next_message
+    frame = self._get_next_frame()
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 423, in _get_next_frame
+    first_byte, second_byte = recv_bytes(2)
+                              ^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 402, in recv_bytes
+    raise ConnectionClosed()
+odoo.addons.bus.websocket.ConnectionClosed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/werkzeug/serving.py", line 362, in run_wsgi
+    execute(self.server.app)
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/werkzeug/serving.py", line 359, in execute
+    application_iter.close()
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/werkzeug/wsgi.py", line 260, in close
+    callback()
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/werkzeug/wrappers/response.py", line 407, in close
+    func()
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 916, in <lambda>
+    response.call_on_close(lambda: cls._serve_forever(
+                                   ^^^^^^^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 1030, in _serve_forever
+    for message in websocket.get_messages():
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 322, in get_messages
+    self._handle_transport_error(exc)
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 632, in _handle_transport_error
+    self.disconnect(code, reason)
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 336, in disconnect
+    self._terminate()
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 583, in _terminate
+    with acquire_cursor(self._db) as cr:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/addons/bus/websocket.py", line 47, in acquire_cursor
+    return Registry(db).cursor()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/odoo/modules/registry.py", line 1013, in cursor
+    return self._db.cursor()
+           ^^^^^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/odoo/sql_db.py", line 796, in cursor
+    return Cursor(self.__pool, self.__dbname, self.__dsn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/odoo/sql_db.py", line 288, in __init__
+    self._cnx = pool.borrow(dsn)
+                ^^^^^^^^^^^^^^^^
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/decorator.py", line 232, in fun
+    return caller(func, *(extras + args), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/odoo/tools/func.py", line 97, in locked
+    return func(inst, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/odoo/odoo18/odoo/sql_db.py", line 723, in borrow
+    result = psycopg2.connect(
+             ^^^^^^^^^^^^^^^^^
+  File "/home/grand-as/odoo-venv/lib/python3.12/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  the database system is shutting down 27 0.085 3120.745
