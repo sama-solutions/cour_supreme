@@ -55,11 +55,11 @@ Sécurité :
         'mairie_urbanisme',
     ],
     'data': [
-        # Sécurité
+        # Securite
         'security/fiscalite_groups.xml',
         'security/ir.model.access.csv',
         
-        # Données de base
+        # Donnees de base
         'data/fiscalite_sequence.xml',
         'data/fiscalite_types_taxes.xml',
         'data/fiscalite_baremes.xml',
@@ -80,6 +80,11 @@ Sécurité :
         'views/fiscalite_exoneration_views.xml',
         'views/fiscalite_relance_views.xml',
         'views/fiscalite_reports.xml',
+        
+        # Wizards
+        'wizard/wizard_generation_avis_views.xml',
+        'wizard/wizard_envoi_relances_views.xml',
+        'wizard/wizard_export_donnees_views.xml',
     ],
     'demo': [],
     

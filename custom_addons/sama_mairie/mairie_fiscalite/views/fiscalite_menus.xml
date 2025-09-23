@@ -105,23 +105,29 @@
                   sequence="2"
                   action="action_fiscalite_relance_a_envoyer"/>
         
-        <!-- Sous-menu Rapports -->
-        <menuitem id="menu_fiscalite_rapports"
-                  name="Rapports"
-                  parent="menu_fiscalite_root"
-                  sequence="50"/>
+        <!-- Menu Rapports -->
+        <menuitem id="menu_fiscalite_rapports" name="Rapports" parent="menu_fiscalite_root" sequence="60"/>
         
-        <menuitem id="menu_fiscalite_rapport_recouvrement"
-                  name="Rapport de Recouvrement"
-                  parent="menu_fiscalite_rapports"
-                  sequence="1"
-                  action="action_fiscalite_rapport_recouvrement"/>
+        <menuitem id="menu_fiscalite_rapport_recouvrement" name="Rapport de Recouvrement" 
+                  parent="menu_fiscalite_rapports" sequence="10"/>
         
-        <menuitem id="menu_fiscalite_rapport_encaissements"
-                  name="Rapport d'Encaissements"
-                  parent="menu_fiscalite_rapports"
-                  sequence="2"
-                  action="action_fiscalite_rapport_encaissements"/>
+        <menuitem id="menu_fiscalite_rapport_encaissements" name="Rapport d'Encaissements" 
+                  parent="menu_fiscalite_rapports" sequence="20"/>
+        
+        <!-- Menu Assistants -->
+        <menuitem id="menu_fiscalite_assistants" name="Assistants" parent="menu_fiscalite_root" sequence="70"/>
+        
+        <menuitem id="menu_wizard_generation_avis" name="Generer des Avis" 
+                  parent="menu_fiscalite_assistants" sequence="10"
+                  action="action_wizard_generation_avis"/>
+        
+        <menuitem id="menu_wizard_envoi_relances" name="Envoyer des Relances" 
+                  parent="menu_fiscalite_assistants" sequence="20"
+                  action="action_wizard_envoi_relances"/>
+        
+        <menuitem id="menu_wizard_export_donnees" name="Exporter des Donnees" 
+                  parent="menu_fiscalite_assistants" sequence="30"
+                  action="action_wizard_export_donnees"/>
         
         <!-- Sous-menu Configuration -->
         <menuitem id="menu_fiscalite_configuration"
