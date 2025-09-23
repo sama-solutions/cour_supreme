@@ -85,6 +85,11 @@ Sécurité :
         'wizard/wizard_generation_avis_views.xml',
         'wizard/wizard_envoi_relances_views.xml',
         'wizard/wizard_export_donnees_views.xml',
+        
+        # Rapports
+        'report/fiscalite_reports.xml',
+        'report/report_quittance_paiement_template.xml',
+        'report/report_avis_imposition_template.xml',
     ],
     'demo': [],
     
@@ -101,7 +106,7 @@ Sécurité :
     'sequence': 20,
     
     'external_dependencies': {
-        'python': [],
+        'python': ['xlsxwriter'],
     },
     
     'post_init_hook': '_post_init_hook',
