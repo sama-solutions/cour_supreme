@@ -84,6 +84,13 @@ Sécurité :
         'views/etat_civil_mention_views.xml',
         'views/etat_civil_publication_views.xml',
         'views/etat_civil_recherche_views.xml',
+        
+        # Wizards
+        'views/wizard_views.xml',
+        
+        # Rapports
+        'report/rapport_acte_naissance.xml',
+        'report/rapport_statistiques.xml',
     ],
     'demo': [],
     

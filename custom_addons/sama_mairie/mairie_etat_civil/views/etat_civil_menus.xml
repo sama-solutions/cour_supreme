@@ -152,19 +152,56 @@
                   action="action_etat_civil_statistique_tree"
                   groups="group_etat_civil_officier"/>
         
-        <menuitem id="menu_etat_civil_statistiques_dashboard"
+        <menuitem id="menu_etat_civil_analyses"
                   name="Analyses Démographiques"
                   parent="menu_etat_civil_statistiques"
-                  sequence="2"
                   action="action_etat_civil_statistique_dashboard"
-                  groups="group_etat_civil_officier"/>
+                  sequence="20"/>
+        
+        <menuitem id="menu_etat_civil_generer_stats"
+                  name="Générer Statistiques"
+                  parent="menu_etat_civil_statistiques"
+                  action="action_wizard_statistiques"
+                  sequence="30"/>
+        
+        <!-- Sous-menu Assistants -->
+        <menuitem id="menu_etat_civil_assistants"
+                  name="Assistants"
+                  parent="menu_etat_civil_root"
+                  sequence="85"
+                  groups="mairie_etat_civil.group_etat_civil_agent"/>
+        
+        <menuitem id="menu_etat_civil_assistant_creation"
+                  name="Création d'Acte"
+                  parent="menu_etat_civil_assistants"
+                  action="action_wizard_creation_acte"
+                  sequence="10"/>
+        
+        <menuitem id="menu_etat_civil_delivrance_rapide"
+                  name="Délivrance Rapide"
+                  parent="menu_etat_civil_assistants"
+                  action="action_wizard_delivrance_rapide"
+                  sequence="20"/>
+        
+        <menuitem id="menu_etat_civil_recherche_avancee"
+                  name="Recherche Avancée"
+                  parent="menu_etat_civil_assistants"
+                  action="action_wizard_recherche_avancee"
+                  sequence="30"/>
+        
+        <menuitem id="menu_etat_civil_import_registre"
+                  name="Import de Registre"
+                  parent="menu_etat_civil_assistants"
+                  action="action_wizard_import_registre"
+                  sequence="40"
+                  groups="mairie_etat_civil.group_etat_civil_manager"/>
         
         <!-- Sous-menu Configuration -->
         <menuitem id="menu_etat_civil_configuration"
                   name="Configuration"
                   parent="menu_etat_civil_root"
                   sequence="90"
-                  groups="group_etat_civil_manager"/>
+                  groups="mairie_etat_civil.group_etat_civil_manager"/>
         
         <menuitem id="menu_etat_civil_config_sequences"
                   name="Séquences"
