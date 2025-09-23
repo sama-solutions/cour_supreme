@@ -1,0 +1,41 @@
+{
+  "timestamp": "2025-09-23T15:24:37.066206",
+  "module": "mairie_fiscalite",
+  "tests": {
+    "syntax_check": {
+      "status": "PASSED",
+      "files_checked": 23,
+      "errors": []
+    },
+    "xml_validation": {
+      "status": "PASSED",
+      "files_checked": 19,
+      "errors": []
+    },
+    "manifest_check": {
+      "status": "PASSED"
+    },
+    "file_structure": {
+      "status": "PASSED"
+    },
+    "dependencies": {
+      "status": "PASSED"
+    },
+    "data_files": {
+      "status": "PASSED"
+    },
+    "views_check": {
+      "status": "PASSED",
+      "kanban_views": 3,
+      "dashboard_views": 3,
+      "chart_views": 7
+    }
+  },
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "errors": 0,
+    "success_rate": 100.0
+  }
+}

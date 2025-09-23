@@ -49,7 +49,7 @@
                                         <div class="row mt-2">
                                             <div class="col-6">
                                                 <strong><field name="nb_proprietes"/></strong><br/>
-                                                <small class="text-muted">Propriétés</small>
+                                                <small class="text-muted">Proprietes</small>
                                             </div>
                                             <div class="col-6">
                                                 <strong><field name="nb_contribuables"/></strong><br/>
@@ -77,7 +77,7 @@
                                         <div class="oe_kanban_bottom_right">
                                             <div class="btn-group" role="group">
                                                 <button type="button" class="btn btn-sm btn-outline-primary" 
-                                                        name="action_voir_proprietes" string="Propriétés"/>
+                                                        name="action_voir_proprietes" string="Proprietes"/>
                                                 <button type="button" class="btn btn-sm btn-outline-success" 
                                                         name="action_voir_contribuables" string="Contribuables"/>
                                             </div>
@@ -121,7 +121,7 @@
                     <sheet>
                         <div class="oe_button_box" name="button_box">
                             <button name="action_voir_proprietes" type="object" class="oe_stat_button" icon="fa-home">
-                                <field name="nb_proprietes" widget="statinfo" string="Propriétés"/>
+                                <field name="nb_proprietes" widget="statinfo" string="Proprietes"/>
                             </button>
                             <button name="action_voir_contribuables" type="object" class="oe_stat_button" icon="fa-users">
                                 <field name="nb_contribuables" widget="statinfo" string="Contribuables"/>
@@ -160,7 +160,7 @@
                                     <group string="Quartiers et Secteurs">
                                         <field name="quartiers" nolabel="1" placeholder="Liste des quartiers inclus..."/>
                                     </group>
-                                    <group string="Limites Géographiques">
+                                    <group string="Limites Geographiques">
                                         <field name="limites_geographiques" nolabel="1" placeholder="Description des limites..."/>
                                     </group>
                                 </group>
@@ -176,7 +176,7 @@
                                 </group>
                             </page>
                             
-                            <page string="Barèmes Applicables" name="baremes">
+                            <page string="Baremes Applicables" name="baremes">
                                 <field name="bareme_ids">
                                     <tree>
                                         <field name="type_taxe_id"/>
@@ -190,7 +190,7 @@
                                 </field>
                             </page>
                             
-                            <page string="Propriétés" name="proprietes">
+                            <page string="Proprietes" name="proprietes">
                                 <field name="propriete_ids">
                                     <tree limit="20">
                                         <field name="numero_propriete"/>
@@ -222,18 +222,18 @@
                     
                     <separator/>
                     <filter string="Centre-ville" name="centre" domain="[('type_zone', '=', 'centre')]"/>
-                    <filter string="Résidentiel" name="residentiel" domain="[('type_zone', '=', 'residentiel')]"/>
+                    <filter string="Residentiel" name="residentiel" domain="[('type_zone', '=', 'residentiel')]"/>
                     <filter string="Commercial" name="commercial" domain="[('type_zone', '=', 'commercial')]"/>
                     <filter string="Industriel" name="industriel" domain="[('type_zone', '=', 'industriel')]"/>
                     
                     <separator/>
-                    <filter string="Développement Élevé" name="dev_eleve" domain="[('niveau_developpement', 'in', ['eleve', 'tres_eleve'])]"/>
-                    <filter string="Développement Moyen" name="dev_moyen" domain="[('niveau_developpement', '=', 'moyen')]"/>
-                    <filter string="Développement Faible" name="dev_faible" domain="[('niveau_developpement', 'in', ['faible', 'tres_faible'])]"/>
+                    <filter string="Developpement Eleve" name="dev_eleve" domain="[('niveau_developpement', 'in', ['eleve', 'tres_eleve'])]"/>
+                    <filter string="Developpement Moyen" name="dev_moyen" domain="[('niveau_developpement', '=', 'moyen')]"/>
+                    <filter string="Developpement Faible" name="dev_faible" domain="[('niveau_developpement', 'in', ['faible', 'tres_faible'])]"/>
                     
                     <group expand="0" string="Grouper par">
                         <filter string="Type de Zone" name="group_type" context="{'group_by': 'type_zone'}"/>
-                        <filter string="Niveau de Développement" name="group_niveau" context="{'group_by': 'niveau_developpement'}"/>
+                        <filter string="Niveau de Developpement" name="group_niveau" context="{'group_by': 'niveau_developpement'}"/>
                     </group>
                 </search>
             </field>
@@ -247,11 +247,11 @@
             <field name="context">{'search_default_actives': 1}</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
-                    Créer votre première zone fiscale !
+                    Creer votre premiere zone fiscale !
                 </p>
                 <p>
-                    Les zones fiscales permettent de différencier les taux et coefficients 
-                    selon les secteurs géographiques de la municipalité.
+                    Les zones fiscales permettent de differencier les taux et coefficients 
+                    selon les secteurs geographiques de la municipalite.
                 </p>
             </field>
         </record>

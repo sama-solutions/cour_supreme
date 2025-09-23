@@ -2,12 +2,12 @@
 <odoo>
     <data>
         
-        <!-- Vue Liste Activités -->
+        <!-- Vue Liste Activites -->
         <record id="fiscalite_activite_tree" model="ir.ui.view">
-            <field name="name">Activités Liste</field>
+            <field name="name">Activites Liste</field>
             <field name="model">fiscalite.activite</field>
             <field name="arch" type="xml">
-                <tree string="Activités Professionnelles" multi_edit="1">
+                <tree string="Activites Professionnelles" multi_edit="1">
                     <field name="numero_activite"/>
                     <field name="name"/>
                     <field name="contribuable_id"/>
@@ -22,12 +22,12 @@
             </field>
         </record>
         
-        <!-- Vue Formulaire Activités -->
+        <!-- Vue Formulaire Activites -->
         <record id="fiscalite_activite_form" model="ir.ui.view">
-            <field name="name">Activité Formulaire</field>
+            <field name="name">Activite Formulaire</field>
             <field name="model">fiscalite.activite</field>
             <field name="arch" type="xml">
-                <form string="Activité Professionnelle">
+                <form string="Activite Professionnelle">
                     <header>
                         <button name="action_calculer_taxes" type="object" string="Calculer Taxes" 
                                 class="btn-primary"/>
@@ -70,14 +70,14 @@
                                         <field name="surface_locale"/>
                                         <field name="nombre_employes"/>
                                     </group>
-                                    <group string="Période">
+                                    <group string="Periode">
                                         <field name="date_debut"/>
                                         <field name="date_fin"/>
                                     </group>
                                 </group>
                             </page>
                             
-                            <page string="Données Financières" name="financieres">
+                            <page string="Donnees Financieres" name="financieres">
                                 <group>
                                     <group string="Chiffres">
                                         <field name="chiffre_affaires" widget="monetary"/>
@@ -93,7 +93,7 @@
                             
                             <page string="Licences et Autorisations" name="licences">
                                 <group>
-                                    <group string="Numéros Officiels">
+                                    <group string="Numeros Officiels">
                                         <field name="numero_patente"/>
                                         <field name="numero_licence"/>
                                         <field name="numero_rccm"/>
@@ -107,18 +107,18 @@
             </field>
         </record>
         
-        <!-- Action Activités -->
+        <!-- Action Activites -->
         <record id="action_fiscalite_activite" model="ir.actions.act_window">
-            <field name="name">Activités Professionnelles</field>
+            <field name="name">Activites Professionnelles</field>
             <field name="res_model">fiscalite.activite</field>
             <field name="view_mode">tree,form</field>
             <field name="context">{'search_default_actives': 1}</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
-                    Enregistrer votre première activité professionnelle !
+                    Enregistrer votre premiere activite professionnelle !
                 </p>
                 <p>
-                    Les activités professionnelles sont soumises aux taxes professionnelles
+                    Les activites professionnelles sont soumises aux taxes professionnelles
                     selon leur type, secteur et chiffre d'affaires.
                 </p>
             </field>

@@ -2,7 +2,7 @@
 <odoo>
     <data>
         
-        <!-- Modèle Dashboard Fiscal -->
+        <!-- Modele Dashboard Fiscal -->
         <record id="fiscalite_dashboard_model" model="ir.ui.view">
             <field name="name">Dashboard Fiscal</field>
             <field name="model">fiscalite.avis.imposition</field>
@@ -12,27 +12,27 @@
                     <view type="graph" ref="fiscalite_recouvrement_evolution_graph"/>
                     <view type="pivot" ref="fiscalite_taxes_pivot"/>
                     
-                    <!-- Indicateurs Clés -->
+                    <!-- Indicateurs Cles -->
                     <group>
                         <aggregate name="total_emis" field="montant_total" widget="monetary" 
-                                   string="Total Émis" help="Montant total des avis émis"/>
+                                   string="Total Emis" help="Montant total des avis emis"/>
                         <aggregate name="total_recouvre" field="montant_paye" widget="monetary" 
-                                   string="Total Recouvré" help="Montant total recouvré"/>
+                                   string="Total Recouvre" help="Montant total recouvre"/>
                         <aggregate name="nb_contribuables" field="contribuable_id" widget="integer" 
                                    string="Contribuables" help="Nombre de contribuables actifs"/>
                         <aggregate name="nb_avis_emis" field="id" widget="integer" 
-                                   string="Avis Émis" help="Nombre d'avis d'imposition émis"/>
+                                   string="Avis Emis" help="Nombre d'avis d'imposition emis"/>
                         <aggregate name="nb_impayes" field="id" widget="integer" 
-                                   string="Impayés" help="Nombre d'avis impayés" 
+                                   string="Impayes" help="Nombre d'avis impayes" 
                                    domain="[('state', '=', 'impaye')]"/>
                         <aggregate name="montant_impayes" field="solde_du" widget="monetary" 
-                                   string="Montant Impayés" help="Montant total des impayés"
+                                   string="Montant Impayes" help="Montant total des impayes"
                                    domain="[('solde_du', '>', 0)]"/>
                     </group>
                     
                     <!-- Filtres Rapides -->
                     <group>
-                        <filter name="filter_cette_annee" string="Cette Année" 
+                        <filter name="filter_cette_annee" string="Cette Annee" 
                                 domain="[('annee_fiscale', '=', context_today().year)]"/>
                         <filter name="filter_ce_mois" string="Ce Mois" 
                                 domain="[('date_emission', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
@@ -45,37 +45,37 @@
             </field>
         </record>
         
-        <!-- Graphique d'évolution du recouvrement (OBLIGATOIRE) -->
+        <!-- Graphique d'evolution du recouvrement (OBLIGATOIRE) -->
         <record id="fiscalite_recouvrement_evolution_graph" model="ir.ui.view">
-            <field name="name">Évolution du Recouvrement</field>
+            <field name="name">Evolution du Recouvrement</field>
             <field name="model">fiscalite.avis.imposition</field>
             <field name="arch" type="xml">
-                <graph string="Évolution du Recouvrement" type="line" stacked="False">
+                <graph string="Evolution du Recouvrement" type="line" stacked="False">
                     <field name="date_emission" type="row" interval="month"/>
-                    <field name="montant_total" type="measure" string="Montant Émis"/>
-                    <field name="montant_paye" type="measure" string="Montant Recouvré"/>
+                    <field name="montant_total" type="measure" string="Montant Emis"/>
+                    <field name="montant_paye" type="measure" string="Montant Recouvre"/>
                 </graph>
             </field>
         </record>
         
-        <!-- Graphique de répartition par type de taxe (OBLIGATOIRE) -->
+        <!-- Graphique de repartition par type de taxe (OBLIGATOIRE) -->
         <record id="fiscalite_repartition_taxes_graph" model="ir.ui.view">
-            <field name="name">Répartition par Type de Taxe</field>
+            <field name="name">Repartition par Type de Taxe</field>
             <field name="model">fiscalite.avis.imposition</field>
             <field name="arch" type="xml">
-                <graph string="Répartition par Type de Taxe" type="pie">
+                <graph string="Repartition par Type de Taxe" type="pie">
                     <field name="type_taxe_id" type="row"/>
                     <field name="montant_total" type="measure"/>
                 </graph>
             </field>
         </record>
         
-        <!-- Graphique des délais de paiement (OBLIGATOIRE) -->
+        <!-- Graphique des delais de paiement (OBLIGATOIRE) -->
         <record id="fiscalite_delais_paiement_graph" model="ir.ui.view">
-            <field name="name">Délais de Paiement</field>
+            <field name="name">Delais de Paiement</field>
             <field name="model">fiscalite.paiement</field>
             <field name="arch" type="xml">
-                <graph string="Délais de Paiement" type="bar">
+                <graph string="Delais de Paiement" type="bar">
                     <field name="date_paiement" type="row" interval="week"/>
                     <field name="montant" type="measure"/>
                     <field name="mode_paiement" type="col"/>
@@ -83,7 +83,7 @@
             </field>
         </record>
         
-        <!-- Vue Pivot pour analyses détaillées (OBLIGATOIRE) -->
+        <!-- Vue Pivot pour analyses detaillees (OBLIGATOIRE) -->
         <record id="fiscalite_taxes_pivot" model="ir.ui.view">
             <field name="name">Analyse des Taxes</field>
             <field name="model">fiscalite.avis.imposition</field>
@@ -152,8 +152,8 @@
                     Bienvenue sur le tableau de bord fiscal !
                 </p>
                 <p>
-                    Ce tableau de bord vous donne une vue d'ensemble de l'activité fiscale municipale :
-                    recouvrement, impayés, performance par type de taxe, etc.
+                    Ce tableau de bord vous donne une vue d'ensemble de l'activite fiscale municipale :
+                    recouvrement, impayes, performance par type de taxe, etc.
                 </p>
             </field>
         </record>
@@ -203,18 +203,18 @@
                         <aggregate name="moyenne_solde" field="solde" widget="monetary" 
                                    string="Solde Moyen"/>
                         <aggregate name="nb_proprietes_total" field="nb_proprietes" widget="integer" 
-                                   string="Total Propriétés"/>
+                                   string="Total Proprietes"/>
                     </group>
                 </dashboard>
             </field>
         </record>
         
-        <!-- Graphique évolution contribuables -->
+        <!-- Graphique evolution contribuables -->
         <record id="fiscalite_contribuables_evolution_graph" model="ir.ui.view">
-            <field name="name">Évolution des Contribuables</field>
+            <field name="name">Evolution des Contribuables</field>
             <field name="model">fiscalite.contribuable</field>
             <field name="arch" type="xml">
-                <graph string="Évolution des Contribuables" type="line">
+                <graph string="Evolution des Contribuables" type="line">
                     <field name="date_inscription" type="row" interval="month"/>
                     <field name="id" type="measure" string="Nombre"/>
                     <field name="categorie_contribuable" type="col"/>
@@ -251,7 +251,7 @@
                         <aggregate name="zones_actives" field="id" widget="integer" 
                                    string="Zones Actives" domain="[('active', '=', True)]"/>
                         <aggregate name="total_proprietes" field="nb_proprietes" widget="integer" 
-                                   string="Total Propriétés"/>
+                                   string="Total Proprietes"/>
                         <aggregate name="total_contribuables" field="nb_contribuables" widget="integer" 
                                    string="Total Contribuables"/>
                         <aggregate name="montant_total_taxes" field="montant_total_taxes" widget="monetary" 

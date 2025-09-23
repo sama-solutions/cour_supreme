@@ -49,7 +49,7 @@
                                                 </span>
                                             </div>
                                             <div class="col-6 text-right">
-                                                <t t-if="record.nb_avis_en_retard.raw_value > 0">
+                                                <t t-if="record.nb_avis_en_retard.raw_value &gt; 0">
                                                     <span class="badge badge-danger">
                                                         <i class="fa fa-exclamation-triangle"/> 
                                                         <field name="nb_avis_en_retard"/> en retard
@@ -62,7 +62,7 @@
                                             <div class="row">
                                                 <div class="col-12">
                                                     <strong>Solde: </strong>
-                                                    <span t-attf-class="#{record.solde.raw_value > 0 ? 'text-danger' : 'text-success'}">
+                                                    <span t-attf-class="#{record.solde.raw_value &gt; 0 ? 'text-danger' : 'text-success'}">
                                                         <field name="solde" widget="monetary"/>
                                                     </span>
                                                 </div>
@@ -75,7 +75,7 @@
                                                 </div>
                                                 <div class="col-6">
                                                     <small class="text-muted">
-                                                        Payé: <field name="total_paye" widget="monetary"/>
+                                                        Paye: <field name="total_paye" widget="monetary"/>
                                                     </small>
                                                 </div>
                                             </div>
@@ -94,7 +94,7 @@
                                         
                                         <div class="mt-2">
                                             <small class="text-muted">
-                                                Dernière activité: 
+                                                Derniere activite: 
                                                 <field name="derniere_activite" widget="date"/>
                                             </small>
                                         </div>
@@ -102,7 +102,7 @@
                                     
                                     <div class="o_kanban_record_bottom">
                                         <div class="oe_kanban_bottom_left">
-                                            <t t-if="record.nb_avis_en_cours.raw_value > 0">
+                                            <t t-if="record.nb_avis_en_cours.raw_value &gt; 0">
                                                 <span class="badge badge-info">
                                                     <field name="nb_avis_en_cours"/> avis en cours
                                                 </span>
@@ -122,10 +122,10 @@
                                 <div class="o_kanban_manage_button_section">
                                     <div class="o_kanban_manage_buttons">
                                         <button type="button" class="btn btn-sm btn-link" name="action_voir_proprietes">
-                                            <i class="fa fa-home"/> Propriétés
+                                            <i class="fa fa-home"/> Proprietes
                                         </button>
                                         <button type="button" class="btn btn-sm btn-link" name="action_voir_activites">
-                                            <i class="fa fa-briefcase"/> Activités
+                                            <i class="fa fa-briefcase"/> Activites
                                         </button>
                                         <button type="button" class="btn btn-sm btn-link" name="action_emettre_avis">
                                             <i class="fa fa-file-text"/> Nouvel Avis
@@ -153,12 +153,12 @@
                            decoration-warning="statut_fiscal == 'suspendu'"
                            decoration-danger="statut_fiscal == 'radie'"/>
                     <field name="total_du" widget="monetary" sum="Total Dû"/>
-                    <field name="total_paye" widget="monetary" sum="Total Payé"/>
+                    <field name="total_paye" widget="monetary" sum="Total Paye"/>
                     <field name="solde" widget="monetary" sum="Solde Total"
-                           decoration-danger="solde > 0"
-                           decoration-success="solde <= 0"/>
+                           decoration-danger="solde &gt; 0"
+                           decoration-success="solde &lt;= 0"/>
                     <field name="nb_avis_en_cours"/>
-                    <field name="nb_avis_en_retard" decoration-danger="nb_avis_en_retard > 0"/>
+                    <field name="nb_avis_en_retard" decoration-danger="nb_avis_en_retard &gt; 0"/>
                     <field name="derniere_activite"/>
                     <field name="email" optional="hide"/>
                     <field name="phone" optional="hide"/>
@@ -173,13 +173,13 @@
             <field name="arch" type="xml">
                 <form string="Contribuable">
                     <header>
-                        <button name="action_emettre_avis" type="object" string="Émettre un Avis" 
+                        <button name="action_emettre_avis" type="object" string="Emettre un Avis" 
                                 class="btn-primary" attrs="{'invisible': [('statut_fiscal', '!=', 'actif')]}"/>
                         <button name="action_enregistrer_paiement" type="object" string="Enregistrer un Paiement" 
-                                class="btn-success" attrs="{'invisible': [('solde', '<=', 0)]}"/>
+                                class="btn-success" attrs="{'invisible': [('solde', '&lt;=', 0)]}"/>
                         <button name="action_suspendre" type="object" string="Suspendre" 
                                 attrs="{'invisible': [('statut_fiscal', '!=', 'actif')]}"/>
-                        <button name="action_reactiver" type="object" string="Réactiver" 
+                        <button name="action_reactiver" type="object" string="Reactiver" 
                                 attrs="{'invisible': [('statut_fiscal', '!=', 'suspendu')]}"/>
                         <field name="statut_fiscal" widget="statusbar" statusbar_visible="actif,suspendu,radie"/>
                     </header>
@@ -187,16 +187,16 @@
                     <sheet>
                         <div class="oe_button_box" name="button_box">
                             <button name="action_voir_avis_imposition" type="object" class="oe_stat_button" icon="fa-file-text">
-                                <field name="nb_avis_emis" widget="statinfo" string="Avis Émis"/>
+                                <field name="nb_avis_emis" widget="statinfo" string="Avis Emis"/>
                             </button>
                             <button name="action_voir_paiements" type="object" class="oe_stat_button" icon="fa-money">
                                 <field name="nb_paiements" widget="statinfo" string="Paiements"/>
                             </button>
                             <button name="action_voir_proprietes" type="object" class="oe_stat_button" icon="fa-home">
-                                <field name="nb_proprietes" widget="statinfo" string="Propriétés"/>
+                                <field name="nb_proprietes" widget="statinfo" string="Proprietes"/>
                             </button>
                             <button name="action_voir_activites" type="object" class="oe_stat_button" icon="fa-briefcase">
-                                <field name="nb_activites" widget="statinfo" string="Activités"/>
+                                <field name="nb_activites" widget="statinfo" string="Activites"/>
                             </button>
                         </div>
                         
@@ -218,14 +218,14 @@
                                 <field name="total_du" widget="monetary"/>
                                 <field name="total_paye" widget="monetary"/>
                                 <field name="solde" widget="monetary" 
-                                       decoration-danger="solde > 0"
-                                       decoration-success="solde <= 0"/>
+                                       decoration-danger="solde &gt; 0"
+                                       decoration-success="solde &lt;= 0"/>
                                 <field name="derniere_activite"/>
                             </group>
                         </group>
                         
                         <notebook>
-                            <page string="Informations Générales" name="general">
+                            <page string="Informations Generales" name="general">
                                 <group>
                                     <group string="Contact">
                                         <field name="email"/>
@@ -245,7 +245,7 @@
                                 </group>
                             </page>
                             
-                            <page string="Propriétés" name="proprietes">
+                            <page string="Proprietes" name="proprietes">
                                 <field name="propriete_ids">
                                     <tree editable="bottom">
                                         <field name="numero_propriete"/>
@@ -259,7 +259,7 @@
                                 </field>
                             </page>
                             
-                            <page string="Activités" name="activites">
+                            <page string="Activites" name="activites">
                                 <field name="activite_ids">
                                     <tree editable="bottom">
                                         <field name="numero_activite"/>
@@ -272,7 +272,7 @@
                                 </field>
                             </page>
                             
-                            <page string="Exonérations" name="exonerations">
+                            <page string="Exonerations" name="exonerations">
                                 <field name="exoneration_ids">
                                     <tree>
                                         <field name="numero_exoneration"/>
@@ -325,22 +325,22 @@
                     <field name="phone"/>
                     
                     <filter string="Actifs" name="actifs" domain="[('statut_fiscal', '=', 'actif')]"/>
-                    <filter string="En Retard" name="en_retard" domain="[('nb_avis_en_retard', '>', 0)]"/>
-                    <filter string="Avec Solde Dû" name="solde_du" domain="[('solde', '>', 0)]"/>
-                    <filter string="À Jour" name="a_jour" domain="[('solde', '<=', 0)]"/>
+                    <filter string="En Retard" name="en_retard" domain="[('nb_avis_en_retard', '&gt;', 0)]"/>
+                    <filter string="Avec Solde Du" name="solde_du" domain="[('solde', '&gt;', 0)]"/>
+                    <filter string="A Jour" name="a_jour" domain="[('solde', '&lt;=', 0)]"/>
                     
                     <separator/>
                     <filter string="Particuliers" name="particuliers" domain="[('categorie_contribuable', '=', 'particulier')]"/>
                     <filter string="Professionnels" name="professionnels" domain="[('categorie_contribuable', '=', 'professionnel')]"/>
-                    <filter string="Collectivités" name="collectivites" domain="[('categorie_contribuable', '=', 'collectivite')]"/>
-                    <filter string="Exonérés" name="exoneres" domain="[('categorie_contribuable', '=', 'exonere')]"/>
+                    <filter string="Collectivites" name="collectivites" domain="[('categorie_contribuable', '=', 'collectivite')]"/>
+                    <filter string="Exoneres" name="exoneres" domain="[('categorie_contribuable', '=', 'exonere')]"/>
                     
                     <separator/>
-                    <filter string="Activité Récente" name="activite_recente" 
+                    <filter string="Activite Recente" name="activite_recente" 
                             domain="[('derniere_activite', '>=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
                     
                     <group expand="0" string="Grouper par">
-                        <filter string="Catégorie" name="group_categorie" context="{'group_by': 'categorie_contribuable'}"/>
+                        <filter string="Categorie" name="group_categorie" context="{'group_by': 'categorie_contribuable'}"/>
                         <filter string="Statut Fiscal" name="group_statut" context="{'group_by': 'statut_fiscal'}"/>
                         <filter string="Mois d'Inscription" name="group_mois" context="{'group_by': 'date_inscription:month'}"/>
                     </group>
@@ -356,11 +356,11 @@
             <field name="context">{'search_default_actifs': 1}</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
-                    Créer votre premier contribuable !
+                    Creer votre premier contribuable !
                 </p>
                 <p>
                     Les contribuables sont les personnes physiques ou morales soumises aux taxes municipales.
-                    Vous pouvez gérer leurs propriétés, activités professionnelles et historique fiscal.
+                    Vous pouvez gerer leurs proprietes, activites professionnelles et historique fiscal.
                 </p>
             </field>
         </record>

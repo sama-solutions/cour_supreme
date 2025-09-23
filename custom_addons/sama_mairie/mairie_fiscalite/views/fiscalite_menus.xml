@@ -2,9 +2,9 @@
 <odoo>
     <data>
         
-        <!-- Menu principal Fiscalité -->
+        <!-- Menu principal Fiscalite -->
         <menuitem id="menu_fiscalite_root"
-                  name="Fiscalité"
+                  name="Fiscalite"
                   sequence="20"
                   web_icon="mairie_fiscalite,static/description/icon.png"/>
         
@@ -28,19 +28,19 @@
                   action="action_fiscalite_contribuable"/>
         
         <menuitem id="menu_fiscalite_propriete_list"
-                  name="Propriétés"
+                  name="Proprietes"
                   parent="menu_fiscalite_contribuables"
                   sequence="2"
                   action="action_fiscalite_propriete"/>
         
         <menuitem id="menu_fiscalite_activite_list"
-                  name="Activités Professionnelles"
+                  name="Activites Professionnelles"
                   parent="menu_fiscalite_contribuables"
                   sequence="3"
                   action="action_fiscalite_activite"/>
         
         <menuitem id="menu_fiscalite_exoneration_list"
-                  name="Exonérations"
+                  name="Exonerations"
                   parent="menu_fiscalite_contribuables"
                   sequence="4"
                   action="action_fiscalite_exoneration"/>
@@ -64,7 +64,7 @@
                   action="action_fiscalite_type_taxe"/>
         
         <menuitem id="menu_fiscalite_bareme_list"
-                  name="Barèmes"
+                  name="Baremes"
                   parent="menu_fiscalite_taxes"
                   sequence="3"
                   action="action_fiscalite_bareme"/>
@@ -100,7 +100,7 @@
                   action="action_fiscalite_relance"/>
         
         <menuitem id="menu_fiscalite_relance_a_envoyer"
-                  name="Relances à Envoyer"
+                  name="Relances a Envoyer"
                   parent="menu_fiscalite_relances"
                   sequence="2"
                   action="action_fiscalite_relance_a_envoyer"/>
@@ -136,7 +136,7 @@
                   action="action_fiscalite_zone"/>
         
         <menuitem id="menu_fiscalite_settings"
-                  name="Paramètres"
+                  name="Parametres"
                   parent="menu_fiscalite_configuration"
                   sequence="10"
                   action="action_fiscalite_config_settings"/>

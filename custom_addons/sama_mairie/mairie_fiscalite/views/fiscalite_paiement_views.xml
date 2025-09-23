@@ -80,7 +80,7 @@
                                             <div class="row mt-1">
                                                 <div class="col-12">
                                                     <small class="text-muted">
-                                                        Réf: <field name="reference_paiement"/>
+                                                        Ref: <field name="reference_paiement"/>
                                                     </small>
                                                 </div>
                                             </div>
@@ -107,7 +107,7 @@
                                     
                                     <div class="o_kanban_record_bottom">
                                         <div class="oe_kanban_bottom_left">
-                                            <!-- Espace pour informations supplémentaires -->
+                                            <!-- Espace pour informations supplementaires -->
                                         </div>
                                         <div class="oe_kanban_bottom_right">
                                             <div class="btn-group" role="group">
@@ -284,20 +284,20 @@
             <field name="model">fiscalite.paiement</field>
             <field name="arch" type="xml">
                 <search string="Rechercher Paiements">
-                    <field name="name" string="Numéro"/>
+                    <field name="name" string="Numero"/>
                     <field name="contribuable_id" string="Contribuable"/>
-                    <field name="numero_avis" string="Numéro Avis"/>
-                    <field name="reference_paiement" string="Référence"/>
+                    <field name="numero_avis" string="Numero Avis"/>
+                    <field name="reference_paiement" string="Reference"/>
                     <field name="caissier_id" string="Caissier"/>
                     
                     <filter string="Brouillons" name="brouillons" domain="[('state', '=', 'brouillon')]"/>
-                    <filter string="Validés" name="valides" domain="[('state', '=', 'valide')]"/>
-                    <filter string="Rapprochés" name="rapproches" domain="[('state', '=', 'rapproche')]"/>
-                    <filter string="Annulés" name="annules" domain="[('state', '=', 'annule')]"/>
+                    <filter string="Valides" name="valides" domain="[('state', '=', 'valide')]"/>
+                    <filter string="Rapproches" name="rapproches" domain="[('state', '=', 'rapproche')]"/>
+                    <filter string="Annules" name="annules" domain="[('state', '=', 'annule')]"/>
                     
                     <separator/>
-                    <filter string="Espèces" name="especes" domain="[('mode_paiement', '=', 'especes')]"/>
-                    <filter string="Chèques" name="cheques" domain="[('mode_paiement', '=', 'cheque')]"/>
+                    <filter string="Especes" name="especes" domain="[('mode_paiement', '=', 'especes')]"/>
+                    <filter string="Cheques" name="cheques" domain="[('mode_paiement', '=', 'cheque')]"/>
                     <filter string="Virements" name="virements" domain="[('mode_paiement', '=', 'virement')]"/>
                     <filter string="Mobile Money" name="mobile_money" domain="[('mode_paiement', '=', 'mobile_money')]"/>
                     
@@ -314,7 +314,7 @@
                             domain="[('date_paiement', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
                     
                     <group expand="0" string="Grouper par">
-                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Etat" name="group_state" context="{'group_by': 'state'}"/>
                         <filter string="Mode de Paiement" name="group_mode" context="{'group_by': 'mode_paiement'}"/>
                         <filter string="Caissier" name="group_caissier" context="{'group_by': 'caissier_id'}"/>
                         <filter string="Type de Taxe" name="group_type_taxe" context="{'group_by': 'type_taxe_id'}"/>
@@ -336,7 +336,7 @@
                 </p>
                 <p>
                     Les paiements permettent de suivre les encaissements des taxes municipales.
-                    Vous pouvez enregistrer différents modes de paiement et générer automatiquement 
+                    Vous pouvez enregistrer differents modes de paiement et generer automatiquement 
                     les quittances pour les contribuables.
                 </p>
             </field>

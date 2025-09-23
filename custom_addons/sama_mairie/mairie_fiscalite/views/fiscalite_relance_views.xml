@@ -40,9 +40,9 @@
                     <header>
                         <button name="action_envoyer" type="object" string="Envoyer" 
                                 class="btn-primary" attrs="{'invisible': [('state', '!=', 'brouillon')]}"/>
-                        <button name="action_accuse_reception" type="object" string="Accusé de Réception" 
+                        <button name="action_accuse_reception" type="object" string="Accuse de Reception" 
                                 class="btn-info" attrs="{'invisible': [('state', '!=', 'envoye')]}"/>
-                        <button name="action_reponse_recue" type="object" string="Réponse Reçue" 
+                        <button name="action_reponse_recue" type="object" string="Reponse Recue" 
                                 class="btn-success" attrs="{'invisible': [('state', 'not in', ['envoye', 'accuse_reception'])]}"/>
                         <button name="action_sans_suite" type="object" string="Sans Suite" 
                                 attrs="{'invisible': [('state', 'in', ['sans_suite', 'annule'])]}"/>
@@ -112,10 +112,10 @@
                                 </group>
                             </page>
                             
-                            <page string="Réponse du Contribuable" name="reponse" 
+                            <page string="Reponse du Contribuable" name="reponse" 
                                   attrs="{'invisible': [('state', 'not in', ['reponse_recue', 'sans_suite'])]}">
                                 <group>
-                                    <field name="reponse_contribuable" nolabel="1" placeholder="Réponse ou justification du contribuable..."/>
+                                    <field name="reponse_contribuable" nolabel="1" placeholder="Reponse ou justification du contribuable..."/>
                                 </group>
                             </page>
                             
@@ -157,9 +157,9 @@
                     <field name="avis_imposition_id"/>
                     
                     <filter string="Brouillons" name="brouillons" domain="[('state', '=', 'brouillon')]"/>
-                    <filter string="Envoyées" name="envoyees" domain="[('state', '=', 'envoye')]"/>
-                    <filter string="Réponses Reçues" name="reponses" domain="[('state', '=', 'reponse_recue')]"/>
-                    <filter string="En Retard de Réponse" name="retard_reponse" domain="[('est_en_retard_reponse', '=', True)]"/>
+                    <filter string="Envoyees" name="envoyees" domain="[('state', '=', 'envoye')]"/>
+                    <filter string="Reponses Recues" name="reponses" domain="[('state', '=', 'reponse_recue')]"/>
+                    <filter string="En Retard de Reponse" name="retard_reponse" domain="[('est_en_retard_reponse', '=', True)]"/>
                     
                     <separator/>
                     <filter string="Amiables" name="amiables" domain="[('type_relance', '=', 'amiable')]"/>
@@ -178,7 +178,7 @@
                             domain="[('date_relance', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
                     
                     <group expand="0" string="Grouper par">
-                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Etat" name="group_state" context="{'group_by': 'state'}"/>
                         <filter string="Type de Relance" name="group_type" context="{'group_by': 'type_relance'}"/>
                         <filter string="Mode d'Envoi" name="group_mode" context="{'group_by': 'mode_envoi'}"/>
                         <filter string="Contribuable" name="group_contribuable" context="{'group_by': 'contribuable_id'}"/>
@@ -196,21 +196,21 @@
             <field name="context">{'search_default_ce_mois': 1}</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
-                    Créer votre première relance !
+                    Creer votre premiere relance !
                 </p>
                 <p>
                     Les relances permettent de rappeler aux contribuables leurs obligations
-                    de paiement et de suivre les procédures de recouvrement.
+                    de paiement et de suivre les procedures de recouvrement.
                 </p>
             </field>
         </record>
         
-        <!-- Action Relances à Envoyer -->
+        <!-- Action Relances a Envoyer -->
         <record id="action_fiscalite_relance_a_envoyer" model="ir.actions.act_window">
-            <field name="name">Relances à Envoyer</field>
+            <field name="name">Relances a Envoyer</field>
             <field name="res_model">fiscalite.relance</field>
             <field name="view_mode">tree,form</field>
-            <field name="domain">[('state', '=', 'brouillon'), ('date_relance', '<=', context_today())]</field>
+            <field name="domain">[('state', '=', 'brouillon'), ('date_relance', '&lt;=', context_today())]</field>
         </record>
         
     </data>

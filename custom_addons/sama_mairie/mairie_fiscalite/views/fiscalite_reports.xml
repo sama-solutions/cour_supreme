@@ -2,18 +2,18 @@
 <odoo>
     <data>
         
-        <!-- Vue Configuration Fiscalité -->
+        <!-- Vue Configuration Fiscalite -->
         <record id="fiscalite_config_settings_view" model="ir.ui.view">
-            <field name="name">Configuration Fiscalité</field>
+            <field name="name">Configuration Fiscalite</field>
             <field name="model">res.config.settings</field>
             <field name="priority" eval="20"/>
             <field name="inherit_id" ref="base.res_config_settings_view_form"/>
             <field name="arch" type="xml">
                 <xpath expr="//div[hasclass('settings')]" position="inside">
-                    <div class="app_settings_block" data-string="Fiscalité" string="Fiscalité" data-key="fiscalite">
-                        <h2>Fiscalité Municipale</h2>
+                    <div class="app_settings_block" data-string="Fiscalite" string="Fiscalite" data-key="fiscalite">
+                        <h2>Fiscalite Municipale</h2>
                         
-                        <!-- Paramètres Généraux -->
+                        <!-- Parametres Generaux -->
                         <div class="row mt16 o_settings_container">
                             <div class="col-12 col-lg-6 o_setting_box">
                                 <div class="o_setting_left_pane">
@@ -22,30 +22,30 @@
                                 <div class="o_setting_right_pane">
                                     <label for="fiscalite_active"/>
                                     <div class="text-muted">
-                                        Active ou désactive le module de fiscalité
+                                        Active ou desactive le module de fiscalite
                                     </div>
                                 </div>
                             </div>
                         </div>
                         
-                        <!-- Paramètres de Calcul -->
-                        <h3>Paramètres de Calcul</h3>
+                        <!-- Parametres de Calcul -->
+                        <h3>Parametres de Calcul</h3>
                         <div class="row mt16 o_settings_container">
                             <div class="col-12 col-lg-6 o_setting_box">
                                 <div class="o_setting_right_pane">
-                                    <label for="fiscalite_taux_majoration_defaut" string="Taux de Majoration par Défaut"/>
+                                    <label for="fiscalite_taux_majoration_defaut" string="Taux de Majoration par Defaut"/>
                                     <field name="fiscalite_taux_majoration_defaut" class="o_light_label"/>
                                     <div class="text-muted">
-                                        Taux de majoration par défaut pour les retards (%)
+                                        Taux de majoration par defaut pour les retards (%)
                                     </div>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6 o_setting_box">
                                 <div class="o_setting_right_pane">
-                                    <label for="fiscalite_delai_majoration_defaut" string="Délai de Majoration par Défaut"/>
+                                    <label for="fiscalite_delai_majoration_defaut" string="Delai de Majoration par Defaut"/>
                                     <field name="fiscalite_delai_majoration_defaut" class="o_light_label"/>
                                     <div class="text-muted">
-                                        Délai par défaut avant application des majorations (jours)
+                                        Delai par defaut avant application des majorations (jours)
                                     </div>
                                 </div>
                             </div>
@@ -54,16 +54,16 @@
                         <div class="row mt16 o_settings_container">
                             <div class="col-12 col-lg-6 o_setting_box">
                                 <div class="o_setting_right_pane">
-                                    <label for="fiscalite_delai_echeance_defaut" string="Délai d'Échéance par Défaut"/>
+                                    <label for="fiscalite_delai_echeance_defaut" string="Delai d'Echeance par Defaut"/>
                                     <field name="fiscalite_delai_echeance_defaut" class="o_light_label"/>
                                     <div class="text-muted">
-                                        Délai par défaut pour le paiement des taxes (jours)
+                                        Delai par defaut pour le paiement des taxes (jours)
                                     </div>
                                 </div>
                             </div>
                         </div>
                         
-                        <!-- Paramètres de Notification -->
+                        <!-- Parametres de Notification -->
                         <h3>Notifications</h3>
                         <div class="row mt16 o_settings_container">
                             <div class="col-12 col-lg-6 o_setting_box">
@@ -77,7 +77,7 @@
                                     </div>
                                     <div class="content-group" attrs="{'invisible': [('fiscalite_notification_email', '=', False)]}">
                                         <div class="mt16">
-                                            <label for="fiscalite_email_expediteur" string="Email Expéditeur"/>
+                                            <label for="fiscalite_email_expediteur" string="Email Expediteur"/>
                                             <field name="fiscalite_email_expediteur" placeholder="fiscalite@mairie.sn"/>
                                         </div>
                                         <div class="mt8">
@@ -100,7 +100,7 @@
                             </div>
                         </div>
                         
-                        <!-- Paramètres de Relance -->
+                        <!-- Parametres de Relance -->
                         <h3>Relances Automatiques</h3>
                         <div class="row mt16 o_settings_container">
                             <div class="col-12 col-lg-6 o_setting_box">
@@ -115,12 +115,12 @@
                                     <div class="content-group" attrs="{'invisible': [('fiscalite_relance_automatique', '=', False)]}">
                                         <div class="row mt16">
                                             <div class="col-lg-6">
-                                                <label for="fiscalite_delai_premiere_relance" string="1ère Relance"/>
+                                                <label for="fiscalite_delai_premiere_relance" string="1ere Relance"/>
                                                 <field name="fiscalite_delai_premiere_relance"/>
                                                 <span> jours</span>
                                             </div>
                                             <div class="col-lg-6">
-                                                <label for="fiscalite_delai_deuxieme_relance" string="2ème Relance"/>
+                                                <label for="fiscalite_delai_deuxieme_relance" string="2eme Relance"/>
                                                 <field name="fiscalite_delai_deuxieme_relance"/>
                                                 <span> jours</span>
                                             </div>
@@ -137,8 +137,8 @@
                             </div>
                         </div>
                         
-                        <!-- Paramètres d'Intégration -->
-                        <h3>Intégrations</h3>
+                        <!-- Parametres d'Integration -->
+                        <h3>Integrations</h3>
                         <div class="row mt16 o_settings_container">
                             <div class="col-12 col-lg-6 o_setting_box">
                                 <div class="o_setting_left_pane">
@@ -147,7 +147,7 @@
                                 <div class="o_setting_right_pane">
                                     <label for="fiscalite_integration_urbanisme"/>
                                     <div class="text-muted">
-                                        Activer l'intégration avec le module urbanisme
+                                        Activer l'integration avec le module urbanisme
                                     </div>
                                     <div class="content-group" attrs="{'invisible': [('fiscalite_integration_urbanisme', '=', False)]}">
                                         <div class="mt16">
@@ -159,8 +159,8 @@
                             </div>
                         </div>
                         
-                        <!-- Paramètres de Sécurité -->
-                        <h3>Sécurité et Validation</h3>
+                        <!-- Parametres de Securite -->
+                        <h3>Securite et Validation</h3>
                         <div class="row mt16 o_settings_container">
                             <div class="col-12 col-lg-6 o_setting_box">
                                 <div class="o_setting_left_pane">
@@ -181,18 +181,18 @@
                             </div>
                         </div>
                         
-                        <!-- Informations Municipalité -->
-                        <h3>Informations de la Municipalité</h3>
+                        <!-- Informations Municipalite -->
+                        <h3>Informations de la Municipalite</h3>
                         <div class="row mt16 o_settings_container">
                             <div class="col-12 col-lg-6 o_setting_box">
                                 <div class="o_setting_right_pane">
-                                    <label for="municipalite_nom" string="Nom de la Municipalité"/>
+                                    <label for="municipalite_nom" string="Nom de la Municipalite"/>
                                     <field name="municipalite_nom" placeholder="Commune de..."/>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6 o_setting_box">
                                 <div class="o_setting_right_pane">
-                                    <label for="municipalite_telephone" string="Téléphone"/>
+                                    <label for="municipalite_telephone" string="Telephone"/>
                                     <field name="municipalite_telephone" placeholder="+221 XX XXX XX XX"/>
                                 </div>
                             </div>
@@ -210,8 +210,8 @@
                         <div class="row mt16 o_settings_container">
                             <div class="col-12 o_setting_box">
                                 <div class="o_setting_right_pane">
-                                    <label for="municipalite_adresse" string="Adresse Complète"/>
-                                    <field name="municipalite_adresse" placeholder="Adresse complète de la municipalité..."/>
+                                    <label for="municipalite_adresse" string="Adresse Complete"/>
+                                    <field name="municipalite_adresse" placeholder="Adresse complete de la municipalite..."/>
                                 </div>
                             </div>
                         </div>
@@ -220,9 +220,9 @@
                         <div class="row mt32">
                             <div class="col-12">
                                 <button name="action_reinitialiser_parametres" type="object" 
-                                        string="Réinitialiser aux Valeurs par Défaut" 
+                                        string="Reinitialiser aux Valeurs par Defaut" 
                                         class="btn-link" 
-                                        confirm="Êtes-vous sûr de vouloir réinitialiser tous les paramètres ?"/>
+                                        confirm="Êtes-vous sûr de vouloir reinitialiser tous les parametres ?"/>
                             </div>
                         </div>
                     </div>
@@ -232,7 +232,7 @@
         
         <!-- Action Configuration -->
         <record id="action_fiscalite_config_settings" model="ir.actions.act_window">
-            <field name="name">Configuration Fiscalité</field>
+            <field name="name">Configuration Fiscalite</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">res.config.settings</field>
             <field name="view_mode">form</field>

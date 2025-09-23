@@ -51,11 +51,11 @@
                                         
                                         <div class="row mt-2">
                                             <div class="col-6">
-                                                <small class="text-muted">Émission:</small><br/>
+                                                <small class="text-muted">Emission:</small><br/>
                                                 <field name="date_emission" widget="date"/>
                                             </div>
                                             <div class="col-6">
-                                                <small class="text-muted">Échéance:</small><br/>
+                                                <small class="text-muted">Echeance:</small><br/>
                                                 <field name="date_echeance" widget="date"
                                                        t-attf-class="#{record.est_en_retard.raw_value ? 'text-danger' : ''}"/>
                                             </div>
@@ -68,7 +68,7 @@
                                             </div>
                                         </div>
                                         
-                                        <t t-if="record.solde_du.raw_value > 0">
+                                        <t t-if="record.solde_du.raw_value &gt; 0">
                                             <div class="row mt-1">
                                                 <div class="col-12">
                                                     <span class="text-danger">
@@ -100,7 +100,7 @@
                                             </div>
                                         </t>
                                         
-                                        <t t-if="record.nb_relances.raw_value > 0">
+                                        <t t-if="record.nb_relances.raw_value &gt; 0">
                                             <div class="row mt-1">
                                                 <div class="col-12">
                                                     <span class="badge badge-warning">
@@ -114,9 +114,9 @@
                                     
                                     <div class="o_kanban_record_bottom">
                                         <div class="oe_kanban_bottom_left">
-                                            <t t-if="record.montant_paye.raw_value > 0">
+                                            <t t-if="record.montant_paye.raw_value &gt; 0">
                                                 <small class="text-success">
-                                                    Payé: <field name="montant_paye" widget="monetary"/>
+                                                    Paye: <field name="montant_paye" widget="monetary"/>
                                                 </small>
                                             </t>
                                         </div>
@@ -124,9 +124,9 @@
                                             <div class="btn-group" role="group">
                                                 <t t-if="record.state.raw_value == 'brouillon'">
                                                     <button type="button" class="btn btn-sm btn-primary" 
-                                                            name="action_emettre" string="Émettre"/>
+                                                            name="action_emettre" string="Emettre"/>
                                                 </t>
-                                                <t t-if="record.state.raw_value in ['emis', 'impaye'] and record.solde_du.raw_value > 0">
+                                                <t t-if="record.state.raw_value in ['emis', 'impaye'] and record.solde_du.raw_value &gt; 0">
                                                     <button type="button" class="btn btn-sm btn-success" 
                                                             name="action_enregistrer_paiement" string="Paiement"/>
                                                 </t>
@@ -173,7 +173,7 @@
                     <field name="date_emission"/>
                     <field name="date_echeance"/>
                     <field name="montant_total" widget="monetary" sum="Total"/>
-                    <field name="montant_paye" widget="monetary" sum="Payé"/>
+                    <field name="montant_paye" widget="monetary" sum="Paye"/>
                     <field name="solde_du" widget="monetary" sum="Solde Dû"/>
                     <field name="state" widget="badge" 
                            decoration-success="state == 'paye'"
@@ -196,10 +196,10 @@
             <field name="arch" type="xml">
                 <form string="Avis d'Imposition">
                     <header>
-                        <button name="action_emettre" type="object" string="Émettre" 
+                        <button name="action_emettre" type="object" string="Emettre" 
                                 class="btn-primary" attrs="{'invisible': [('state', '!=', 'brouillon')]}"/>
                         <button name="action_enregistrer_paiement" type="object" string="Enregistrer Paiement" 
-                                class="btn-success" attrs="{'invisible': ['|', ('state', 'not in', ['emis', 'impaye']), ('solde_du', '<=', 0)]}"/>
+                                class="btn-success" attrs="{'invisible': ['|', ('state', 'not in', ['emis', 'impaye']), ('solde_du', '&lt;=', 0)]}"/>
                         <button name="action_envoyer_relance" type="object" string="Envoyer Relance" 
                                 class="btn-warning" attrs="{'invisible': [('state', 'not in', ['emis', 'impaye'])]}"/>
                         <button name="action_contentieux" type="object" string="Contentieux" 
@@ -213,7 +213,7 @@
                         <div class="oe_button_box" name="button_box">
                             <button name="action_voir_paiements" type="object" class="oe_stat_button" icon="fa-money"
                                     attrs="{'invisible': [('montant_paye', '=', 0)]}">
-                                <field name="montant_paye" widget="statinfo" string="Montant Payé"/>
+                                <field name="montant_paye" widget="statinfo" string="Montant Paye"/>
                             </button>
                             <button name="action_voir_relances" type="object" class="oe_stat_button" icon="fa-bell"
                                     attrs="{'invisible': [('nb_relances', '=', 0)]}">
@@ -261,8 +261,8 @@
                             <group name="paiement_info">
                                 <field name="montant_paye" readonly="1"/>
                                 <field name="solde_du" readonly="1" 
-                                       decoration-danger="solde_du > 0"
-                                       decoration-success="solde_du <= 0"/>
+                                       decoration-danger="solde_du &gt; 0"
+                                       decoration-success="solde_du &lt;= 0"/>
                             </group>
                             <group name="suivi">
                                 <field name="date_emission_effective" readonly="1"/>
@@ -325,14 +325,14 @@
             <field name="model">fiscalite.avis.imposition</field>
             <field name="arch" type="xml">
                 <search string="Rechercher Avis d'Imposition">
-                    <field name="name" string="Numéro"/>
+                    <field name="name" string="Numero"/>
                     <field name="contribuable_id" string="Contribuable"/>
                     <field name="type_taxe_id" string="Type de Taxe"/>
                     
                     <filter string="Brouillons" name="brouillons" domain="[('state', '=', 'brouillon')]"/>
-                    <filter string="Émis" name="emis" domain="[('state', '=', 'emis')]"/>
-                    <filter string="Payés" name="payes" domain="[('state', '=', 'paye')]"/>
-                    <filter string="Impayés" name="impayes" domain="[('state', '=', 'impaye')]"/>
+                    <filter string="Emis" name="emis" domain="[('state', '=', 'emis')]"/>
+                    <filter string="Payes" name="payes" domain="[('state', '=', 'paye')]"/>
+                    <filter string="Impayes" name="impayes" domain="[('state', '=', 'impaye')]"/>
                     <filter string="Contentieux" name="contentieux" domain="[('state', '=', 'contentieux')]"/>
                     
                     <separator/>
@@ -341,7 +341,7 @@
                     <filter string="Urbanisme" name="urbanisme" domain="[('dossier_urbanisme_id', '!=', False)]"/>
                     
                     <separator/>
-                    <filter string="Cette Année" name="cette_annee" 
+                    <filter string="Cette Annee" name="cette_annee" 
                             domain="[('annee_fiscale', '=', context_today().year)]"/>
                     <filter string="Ce Mois" name="ce_mois" 
                             domain="[('date_emission', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
@@ -349,11 +349,11 @@
                             domain="[('date_emission', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
                     
                     <group expand="0" string="Grouper par">
-                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Etat" name="group_state" context="{'group_by': 'state'}"/>
                         <filter string="Type de Taxe" name="group_type_taxe" context="{'group_by': 'type_taxe_id'}"/>
                         <filter string="Contribuable" name="group_contribuable" context="{'group_by': 'contribuable_id'}"/>
-                        <filter string="Mois d'Émission" name="group_mois" context="{'group_by': 'date_emission:month'}"/>
-                        <filter string="Année Fiscale" name="group_annee" context="{'group_by': 'annee_fiscale'}"/>
+                        <filter string="Mois d'Emission" name="group_mois" context="{'group_by': 'date_emission:month'}"/>
+                        <filter string="Annee Fiscale" name="group_annee" context="{'group_by': 'annee_fiscale'}"/>
                     </group>
                 </search>
             </field>
@@ -367,12 +367,12 @@
             <field name="context">{'search_default_cette_annee': 1}</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
-                    Créer votre premier avis d'imposition !
+                    Creer votre premier avis d'imposition !
                 </p>
                 <p>
                     Les avis d'imposition sont les documents officiels notifiant aux contribuables 
-                    le montant des taxes à payer. Vous pouvez les émettre, suivre les paiements 
-                    et gérer les relances automatiquement.
+                    le montant des taxes a payer. Vous pouvez les emettre, suivre les paiements 
+                    et gerer les relances automatiquement.
                 </p>
             </field>
         </record>
