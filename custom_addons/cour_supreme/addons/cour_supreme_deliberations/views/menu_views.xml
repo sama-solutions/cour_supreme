@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Menu principal Délibérations -->
+        <menuitem id="menu_cour_supreme_deliberations"
+                  name="Délibérations"
+                  parent="cour_supreme_base.menu_cour_supreme_root"
+                  sequence="30"
+                  web_icon="cour_supreme_deliberations,static/description/icon.png"/>
+
+        <!-- Sous-menus -->
+        <menuitem id="menu_deliberations_en_cours"
+                  name="Délibérations en Cours"
+                  parent="menu_cour_supreme_deliberations"
+                  sequence="10"/>
+
+        <menuitem id="menu_deliberations_programmees"
+                  name="Délibérations Programmées"
+                  parent="menu_cour_supreme_deliberations"
+                  sequence="20"/>
+
+        <menuitem id="menu_deliberations_terminees"
+                  name="Délibérations Terminées"
+                  parent="menu_cour_supreme_deliberations"
+                  sequence="30"/>
+
+        <!-- Menu Votes -->
+        <menuitem id="menu_votes"
+                  name="Votes et Scrutins"
+                  parent="menu_cour_supreme_deliberations"
+                  sequence="40"/>
+
+        <!-- Menu Opinions -->
+        <menuitem id="menu_opinions"
+                  name="Opinions et Motivations"
+                  parent="menu_cour_supreme_deliberations"
+                  sequence="50"/>
+
+        <!-- Menu Procès-verbaux -->
+        <menuitem id="menu_pv_deliberations"
+                  name="Procès-verbaux"
+                  parent="menu_cour_supreme_deliberations"
+                  sequence="60"/>
+
+        <!-- Menu Rapports -->
+        <menuitem id="menu_deliberations_rapports"
+                  name="Rapports et Statistiques"
+                  parent="menu_cour_supreme_deliberations"
+                  sequence="90"/>
+
+    </data>
+</odoo>

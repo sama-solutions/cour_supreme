@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Spécialités Chambre Civile -->
+        <record id="specialite_droit_civil" model="cour.supreme.specialite">
+            <field name="name">Droit Civil</field>
+            <field name="code">CIV</field>
+            <field name="chambre">civile</field>
+            <field name="sequence">10</field>
+            <field name="description">Droit civil général, obligations, contrats, responsabilité civile</field>
+        </record>
+
+        <record id="specialite_droit_famille" model="cour.supreme.specialite">
+            <field name="name">Droit de la Famille</field>
+            <field name="code">FAM</field>
+            <field name="chambre">civile</field>
+            <field name="sequence">20</field>
+            <field name="description">Mariage, divorce, filiation, succession, tutelle</field>
+        </record>
+
+        <record id="specialite_droit_commercial" model="cour.supreme.specialite">
+            <field name="name">Droit Commercial</field>
+            <field name="code">COM</field>
+            <field name="chambre">civile</field>
+            <field name="sequence">30</field>
+            <field name="description">Droit des affaires, sociétés commerciales, faillite</field>
+        </record>
+
+        <record id="specialite_droit_immobilier" model="cour.supreme.specialite">
+            <field name="name">Droit Immobilier</field>
+            <field name="code">IMM</field>
+            <field name="chambre">civile</field>
+            <field name="sequence">40</field>
+            <field name="description">Propriété foncière, baux, copropriété, urbanisme</field>
+        </record>
+
+        <record id="specialite_droit_travail" model="cour.supreme.specialite">
+            <field name="name">Droit du Travail</field>
+            <field name="code">TRAV</field>
+            <field name="chambre">civile</field>
+            <field name="sequence">50</field>
+            <field name="description">Relations de travail, sécurité sociale, conflits collectifs</field>
+        </record>
+
+        <!-- Spécialités Chambre Pénale -->
+        <record id="specialite_droit_penal_general" model="cour.supreme.specialite">
+            <field name="name">Droit Pénal Général</field>
+            <field name="code">PEN</field>
+            <field name="chambre">penale</field>
+            <field name="sequence">10</field>
+            <field name="description">Infractions de droit commun, procédure pénale</field>
+        </record>
+
+        <record id="specialite_crimes_delits" model="cour.supreme.specialite">
+            <field name="name">Crimes et Délits</field>
+            <field name="code">CRIM</field>
+            <field name="chambre">penale</field>
+            <field name="sequence">20</field>
+            <field name="description">Crimes contre les personnes et les biens</field>
+        </record>
+
+        <record id="specialite_droit_penal_economique" model="cour.supreme.specialite">
+            <field name="name">Droit Pénal Économique</field>
+            <field name="code">PENECO</field>
+            <field name="chambre">penale</field>
+            <field name="sequence">30</field>
+            <field name="description">Infractions économiques et financières</field>
+        </record>
+
+        <record id="specialite_terrorisme" model="cour.supreme.specialite">
+            <field name="name">Terrorisme et Sécurité</field>
+            <field name="code">TERROR</field>
+            <field name="chambre">penale</field>
+            <field name="sequence">40</field>
+            <field name="description">Infractions terroristes et atteintes à la sécurité de l'État</field>
+        </record>
+
+        <!-- Spécialités Chambre Administrative -->
+        <record id="specialite_droit_administratif" model="cour.supreme.specialite">
+            <field name="name">Droit Administratif</field>
+            <field name="code">ADM</field>
+            <field name="chambre">administrative</field>
+            <field name="sequence">10</field>
+            <field name="description">Contentieux administratif général</field>
+        </record>
+
+        <record id="specialite_fonction_publique" model="cour.supreme.specialite">
+            <field name="name">Fonction Publique</field>
+            <field name="code">FONC</field>
+            <field name="chambre">administrative</field>
+            <field name="sequence">20</field>
+            <field name="description">Statut des fonctionnaires, carrière, discipline</field>
+        </record>
+
+        <record id="specialite_marches_publics" model="cour.supreme.specialite">
+            <field name="name">Marchés Publics</field>
+            <field name="code">MARCH</field>
+            <field name="chambre">administrative</field>
+            <field name="sequence">30</field>
+            <field name="description">Passation et exécution des marchés publics</field>
+        </record>
+
+        <record id="specialite_fiscalite" model="cour.supreme.specialite">
+            <field name="name">Droit Fiscal</field>
+            <field name="code">FISC</field>
+            <field name="chambre">administrative</field>
+            <field name="sequence">40</field>
+            <field name="description">Contentieux fiscal, impôts et taxes</field>
+        </record>
+
+        <record id="specialite_urbanisme" model="cour.supreme.specialite">
+            <field name="name">Urbanisme et Environnement</field>
+            <field name="code">URB</field>
+            <field name="chambre">administrative</field>
+            <field name="sequence">50</field>
+            <field name="description">Droit de l'urbanisme et de l'environnement</field>
+        </record>
+
+        <!-- Spécialités Chambre Constitutionnelle -->
+        <record id="specialite_controle_constitutionnalite" model="cour.supreme.specialite">
+            <field name="name">Contrôle de Constitutionnalité</field>
+            <field name="code">CONST</field>
+            <field name="chambre">constitutionnelle</field>
+            <field name="sequence">10</field>
+            <field name="description">Contrôle de la conformité des lois à la Constitution</field>
+        </record>
+
+        <record id="specialite_droits_fondamentaux" model="cour.supreme.specialite">
+            <field name="name">Droits Fondamentaux</field>
+            <field name="code">DROITS</field>
+            <field name="chambre">constitutionnelle</field>
+            <field name="sequence">20</field>
+            <field name="description">Protection des droits et libertés fondamentaux</field>
+        </record>
+
+        <!-- Spécialités Chambre Électorale -->
+        <record id="specialite_contentieux_electoral" model="cour.supreme.specialite">
+            <field name="name">Contentieux Électoral</field>
+            <field name="code">ELECT</field>
+            <field name="chambre">electorale</field>
+            <field name="sequence">10</field>
+            <field name="description">Contentieux des élections présidentielles, législatives et locales</field>
+        </record>
+
+        <record id="specialite_partis_politiques" model="cour.supreme.specialite">
+            <field name="name">Partis Politiques</field>
+            <field name="code">PARTI</field>
+            <field name="chambre">electorale</field>
+            <field name="sequence">20</field>
+            <field name="description">Statut et financement des partis politiques</field>
+        </record>
+
+    </data>
+</odoo>

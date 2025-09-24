@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Utilisateurs de démonstration -->
+        
+        <!-- Premier Président -->
+        <record id="user_premier_president" model="res.users">
+            <field name="name">Mamadou BADIANE</field>
+            <field name="login">premier.president</field>
+            <field name="email">premier.president@cour-supreme.sn</field>
+            <field name="grade">premier_president</field>
+            <field name="matricule">MAG-2020-0001</field>
+            <field name="date_nomination">2020-01-15</field>
+            <field name="date_installation">2020-02-01</field>
+            <field name="bureau">Bureau 001</field>
+            <field name="telephone_interne">1001</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_premier_president'), ref('base.group_user')])]"/>
+        </record>
+
+        <!-- Présidents de Chambre -->
+        <record id="user_president_chambre_civile" model="res.users">
+            <field name="name">Fatou DIOP</field>
+            <field name="login">president.civile</field>
+            <field name="email">president.civile@cour-supreme.sn</field>
+            <field name="grade">president_chambre</field>
+            <field name="matricule">MAG-2021-0002</field>
+            <field name="date_nomination">2021-03-10</field>
+            <field name="date_installation">2021-04-01</field>
+            <field name="bureau">Bureau 101</field>
+            <field name="telephone_interne">1101</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_president_chambre'), ref('base.group_user')])]"/>
+        </record>
+
+        <record id="user_president_chambre_penale" model="res.users">
+            <field name="name">Ousmane FALL</field>
+            <field name="login">president.penale</field>
+            <field name="email">president.penale@cour-supreme.sn</field>
+            <field name="grade">president_chambre</field>
+            <field name="matricule">MAG-2021-0003</field>
+            <field name="date_nomination">2021-03-10</field>
+            <field name="date_installation">2021-04-01</field>
+            <field name="bureau">Bureau 201</field>
+            <field name="telephone_interne">1201</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_president_chambre'), ref('base.group_user')])]"/>
+        </record>
+
+        <record id="user_president_chambre_administrative" model="res.users">
+            <field name="name">Aïssatou NDIAYE</field>
+            <field name="login">president.administrative</field>
+            <field name="email">president.administrative@cour-supreme.sn</field>
+            <field name="grade">president_chambre</field>
+            <field name="matricule">MAG-2021-0004</field>
+            <field name="date_nomination">2021-03-10</field>
+            <field name="date_installation">2021-04-01</field>
+            <field name="bureau">Bureau 301</field>
+            <field name="telephone_interne">1301</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_president_chambre'), ref('base.group_user')])]"/>
+        </record>
+
+        <!-- Conseillers -->
+        <record id="user_conseiller_1" model="res.users">
+            <field name="name">Abdoulaye SARR</field>
+            <field name="login">conseiller.sarr</field>
+            <field name="email">a.sarr@cour-supreme.sn</field>
+            <field name="grade">conseiller</field>
+            <field name="matricule">MAG-2022-0005</field>
+            <field name="date_nomination">2022-01-15</field>
+            <field name="date_installation">2022-02-01</field>
+            <field name="bureau">Bureau 102</field>
+            <field name="telephone_interne">1102</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_civil'), ref('specialite_droit_famille')])]"/>
+            <field name="groups_id" eval="[(6, 0, [ref('group_magistrat'), ref('base.group_user')])]"/>
+        </record>
+
+        <record id="user_conseiller_2" model="res.users">
+            <field name="name">Mariama KANE</field>
+            <field name="login">conseiller.kane</field>
+            <field name="email">m.kane@cour-supreme.sn</field>
+            <field name="grade">conseiller</field>
+            <field name="matricule">MAG-2022-0006</field>
+            <field name="date_nomination">2022-01-15</field>
+            <field name="date_installation">2022-02-01</field>
+            <field name="bureau">Bureau 103</field>
+            <field name="telephone_interne">1103</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_commercial'), ref('specialite_droit_immobilier')])]"/>
+            <field name="groups_id" eval="[(6, 0, [ref('group_magistrat'), ref('base.group_user')])]"/>
+        </record>
+
+        <record id="user_conseiller_3" model="res.users">
+            <field name="name">Ibrahima DIALLO</field>
+            <field name="login">conseiller.diallo</field>
+            <field name="email">i.diallo@cour-supreme.sn</field>
+            <field name="grade">conseiller</field>
+            <field name="matricule">MAG-2022-0007</field>
+            <field name="date_nomination">2022-01-15</field>
+            <field name="date_installation">2022-02-01</field>
+            <field name="bureau">Bureau 202</field>
+            <field name="telephone_interne">1202</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_penal_general'), ref('specialite_crimes_delits')])]"/>
+            <field name="groups_id" eval="[(6, 0, [ref('group_magistrat'), ref('base.group_user')])]"/>
+        </record>
+
+        <record id="user_conseiller_4" model="res.users">
+            <field name="name">Aminata SOW</field>
+            <field name="login">conseiller.sow</field>
+            <field name="email">a.sow@cour-supreme.sn</field>
+            <field name="grade">conseiller</field>
+            <field name="matricule">MAG-2022-0008</field>
+            <field name="date_nomination">2022-01-15</field>
+            <field name="date_installation">2022-02-01</field>
+            <field name="bureau">Bureau 302</field>
+            <field name="telephone_interne">1302</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_administratif'), ref('specialite_fonction_publique')])]"/>
+            <field name="groups_id" eval="[(6, 0, [ref('group_magistrat'), ref('base.group_user')])]"/>
+        </record>
+
+        <!-- Greffier en Chef -->
+        <record id="user_greffier_chef" model="res.users">
+            <field name="name">Moussa GUEYE</field>
+            <field name="login">greffier.chef</field>
+            <field name="email">greffier.chef@cour-supreme.sn</field>
+            <field name="grade">greffier_chef</field>
+            <field name="matricule">GRE-2020-0001</field>
+            <field name="date_nomination">2020-06-01</field>
+            <field name="date_installation">2020-07-01</field>
+            <field name="bureau">Bureau 010</field>
+            <field name="telephone_interne">1010</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_greffier_chef'), ref('base.group_user')])]"/>
+        </record>
+
+        <!-- Greffiers -->
+        <record id="user_greffier_1" model="res.users">
+            <field name="name">Khadija THIAM</field>
+            <field name="login">greffier.thiam</field>
+            <field name="email">k.thiam@cour-supreme.sn</field>
+            <field name="grade">greffier</field>
+            <field name="matricule">GRE-2021-0002</field>
+            <field name="date_nomination">2021-09-01</field>
+            <field name="date_installation">2021-10-01</field>
+            <field name="bureau">Bureau 011</field>
+            <field name="telephone_interne">1011</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_greffier'), ref('base.group_user')])]"/>
+        </record>
+
+        <record id="user_greffier_2" model="res.users">
+            <field name="name">Cheikh MBAYE</field>
+            <field name="login">greffier.mbaye</field>
+            <field name="email">c.mbaye@cour-supreme.sn</field>
+            <field name="grade">greffier</field>
+            <field name="matricule">GRE-2021-0003</field>
+            <field name="date_nomination">2021-09-01</field>
+            <field name="date_installation">2021-10-01</field>
+            <field name="bureau">Bureau 012</field>
+            <field name="telephone_interne">1012</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_greffier'), ref('base.group_user')])]"/>
+        </record>
+
+        <!-- Administrateur Système -->
+        <record id="user_admin_systeme" model="res.users">
+            <field name="name">Administrateur Système</field>
+            <field name="login">admin.systeme</field>
+            <field name="email">admin@cour-supreme.sn</field>
+            <field name="grade">administrateur</field>
+            <field name="matricule">ADM-2024-0001</field>
+            <field name="bureau">Bureau IT</field>
+            <field name="telephone_interne">9999</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_cour_supreme_admin'), ref('base.group_system')])]"/>
+        </record>
+
+        <!-- Attribution des présidents aux formations -->
+        <record id="formation_civile_1" model="cour.supreme.formation">
+            <field name="president_id" ref="user_president_chambre_civile"/>
+            <field name="magistrat_ids" eval="[(6, 0, [
+                ref('user_president_chambre_civile'),
+                ref('user_conseiller_1'),
+                ref('user_conseiller_2')
+            ])]"/>
+        </record>
+
+        <record id="formation_penale_1" model="cour.supreme.formation">
+            <field name="president_id" ref="user_president_chambre_penale"/>
+            <field name="magistrat_ids" eval="[(6, 0, [
+                ref('user_president_chambre_penale'),
+                ref('user_conseiller_3')
+            ])]"/>
+        </record>
+
+        <record id="formation_administrative_1" model="cour.supreme.formation">
+            <field name="president_id" ref="user_president_chambre_administrative"/>
+            <field name="magistrat_ids" eval="[(6, 0, [
+                ref('user_president_chambre_administrative'),
+                ref('user_conseiller_4')
+            ])]"/>
+        </record>
+
+        <!-- Entrées d'audit de démonstration -->
+        <record id="audit_demo_1" model="cour.supreme.audit.log">
+            <field name="action">Connexion utilisateur</field>
+            <field name="model">res.users</field>
+            <field name="res_id" ref="user_premier_president"/>
+            <field name="res_name">Mamadou BADIANE</field>
+            <field name="user_id" ref="user_premier_president"/>
+            <field name="operation_type">login</field>
+            <field name="category">security</field>
+            <field name="severity">low</field>
+            <field name="success">True</field>
+            <field name="ip_address">192.168.1.100</field>
+        </record>
+
+        <record id="audit_demo_2" model="cour.supreme.audit.log">
+            <field name="action">Création de formation</field>
+            <field name="model">cour.supreme.formation</field>
+            <field name="res_id" ref="formation_civile_1"/>
+            <field name="res_name">Première Formation Civile</field>
+            <field name="user_id" ref="user_greffier_chef"/>
+            <field name="operation_type">create</field>
+            <field name="category">data</field>
+            <field name="severity">medium</field>
+            <field name="success">True</field>
+            <field name="ip_address">192.168.1.101</field>
+        </record>
+
+    </data>
+</odoo>

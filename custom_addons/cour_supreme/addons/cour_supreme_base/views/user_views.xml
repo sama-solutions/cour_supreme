@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Extension de la vue formulaire utilisateur -->
+        <record id="view_users_form_cour_supreme" model="ir.ui.view">
+            <field name="name">res.users.form.cour.supreme</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='preferences']" position="after">
+                    <page string="Informations Magistrat" name="magistrat_info"
+                          attrs="{'invisible': [('grade', 'not in', ['conseiller', 'president_chambre', 'premier_president', 'procureur_general', 'avocat_general'])]}">
+                        <group>
+                            <group string="Informations Professionnelles">
+                                <field name="matricule" readonly="1"/>
+                                <field name="grade"/>
+                                <field name="date_nomination"/>
+                                <field name="date_installation"/>
+                                <field name="date_fin_mandat"/>
+                            </group>
+                            <group string="Informations Pratiques">
+                                <field name="bureau"/>
+                                <field name="telephone_interne"/>
+                                <field name="langue_preferee"/>
+                                <field name="timezone_preferee"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Spécialités et Formations">
+                            <field name="specialite_ids" widget="many2many_tags"/>
+                            <field name="formation_ids" widget="many2many_tags"/>
+                        </group>
+                        
+                        <group string="Signature Électronique">
+                            <field name="signature_electronique" widget="image" class="oe_avatar"/>
+                        </group>
+                        
+                        <group string="Statistiques" col="4">
+                            <field name="nb_dossiers_rapporteur"/>
+                            <field name="nb_deliberations"/>
+                            <field name="nb_arrets_rediges"/>
+                            <field name="derniere_connexion" readonly="1"/>
+                        </group>
+                    </page>
+                    
+                    <page string="Sécurité" name="security_info"
+                          groups="cour_supreme_base.group_cour_supreme_admin">
+                        <group>
+                            <group string="État du Compte">
+                                <field name="compte_verrouille"/>
+                                <field name="nb_tentatives_connexion" readonly="1"/>
+                                <field name="derniere_connexion" readonly="1"/>
+                            </group>
+                            <group string="Actions">
+                                <button name="toggle_compte_verrouille" type="object"
+                                        string="Basculer Verrouillage"
+                                        class="btn-warning"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                
+                <!-- Ajout du grade dans les informations de base -->
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="grade"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vue liste des utilisateurs Cour Suprême -->
+        <record id="view_users_tree_cour_supreme" model="ir.ui.view">
+            <field name="name">res.users.tree.cour.supreme</field>
+            <field name="model">res.users</field>
+            <field name="arch" type="xml">
+                <tree string="Utilisateurs Cour Suprême">
+                    <field name="name"/>
+                    <field name="login"/>
+                    <field name="grade"/>
+                    <field name="matricule"/>
+                    <field name="email"/>
+                    <field name="formation_ids" widget="many2many_tags"/>
+                    <field name="derniere_connexion"/>
+                    <field name="compte_verrouille"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue kanban des magistrats -->
+        <record id="view_users_kanban_magistrats" model="ir.ui.view">
+            <field name="name">res.users.kanban.magistrats</field>
+            <field name="model">res.users</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="grade"/>
+                    <field name="matricule"/>
+                    <field name="email"/>
+                    <field name="image_1920"/>
+                    <field name="formation_ids"/>
+                    <field name="specialite_ids"/>
+                    <field name="nb_dossiers_rapporteur"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <div class="o_kanban_image">
+                                            <img t-att-src="kanban_image('res.users', 'image_1920', record.id.raw_value)"
+                                                 alt="Avatar" class="o_image_64_cover"/>
+                                        </div>
+                                        <div class="o_kanban_record_title">
+                                            <strong><field name="name"/></strong>
+                                            <div class="text-muted">
+                                                <field name="grade"/>
+                                            </div>
+                                            <div class="text-muted" t-if="record.matricule.raw_value">
+                                                <i class="fa fa-id-card"/> <field name="matricule"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div t-if="record.email.raw_value">
+                                        <i class="fa fa-envelope"/> <field name="email"/>
+                                    </div>
+                                    <div t-if="record.formation_ids.raw_value.length">
+                                        <i class="fa fa-users"/> <field name="formation_ids" widget="many2many_tags"/>
+                                    </div>
+                                    <div t-if="record.specialite_ids.raw_value.length">
+                                        <i class="fa fa-graduation-cap"/> <field name="specialite_ids" widget="many2many_tags"/>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <span class="badge badge-pill badge-info" t-if="record.nb_dossiers_rapporteur.raw_value">
+                                            <field name="nb_dossiers_rapporteur"/> dossiers
+                                        </span>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="active" widget="boolean_button"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Vue recherche utilisateurs Cour Suprême -->
+        <record id="view_users_search_cour_supreme" model="ir.ui.view">
+            <field name="name">res.users.search.cour.supreme</field>
+            <field name="model">res.users</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Utilisateurs">
+                    <field name="name" string="Nom"/>
+                    <field name="login" string="Login"/>
+                    <field name="email" string="Email"/>
+                    <field name="matricule" string="Matricule"/>
+                    <field name="grade" string="Grade"/>
+                    <field name="formation_ids" string="Formations"/>
+                    <field name="specialite_ids" string="Spécialités"/>
+                    
+                    <filter name="active" string="Actif" domain="[('active', '=', True)]"/>
+                    <filter name="inactive" string="Inactif" domain="[('active', '=', False)]"/>
+                    <filter name="verrouille" string="Compte Verrouillé" domain="[('compte_verrouille', '=', True)]"/>
+                    
+                    <separator/>
+                    <filter name="magistrats" string="Magistrats" 
+                            domain="[('grade', 'in', ['conseiller', 'president_chambre', 'premier_president', 'procureur_general', 'avocat_general'])]"/>
+                    <filter name="greffiers" string="Greffiers" 
+                            domain="[('grade', 'in', ['greffier', 'greffier_chef'])]"/>
+                    <filter name="administrateurs" string="Administrateurs" 
+                            domain="[('grade', '=', 'administrateur')]"/>
+                    
+                    <separator/>
+                    <filter name="premier_president" string="Premier Président" domain="[('grade', '=', 'premier_president')]"/>
+                    <filter name="presidents_chambre" string="Présidents de Chambre" domain="[('grade', '=', 'president_chambre')]"/>
+                    <filter name="conseillers" string="Conseillers" domain="[('grade', '=', 'conseiller')]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_grade" string="Grade" context="{'group_by': 'grade'}"/>
+                        <filter name="group_formation" string="Formation" context="{'group_by': 'formation_ids'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Utilisateurs Cour Suprême -->
+        <record id="action_cour_supreme_users" model="ir.actions.act_window">
+            <field name="name">Utilisateurs Cour Suprême</field>
+            <field name="res_model">res.users</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="view_users_kanban_magistrats"/>
+            <field name="search_view_id" ref="view_users_search_cour_supreme"/>
+            <field name="domain">[('grade', '!=', False)]</field>
+            <field name="context">{'default_grade': 'conseiller'}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer un nouvel utilisateur
+                </p>
+                <p>
+                    Gérez ici les magistrats, greffiers et administrateurs
+                    de la Cour Suprême du Sénégal.
+                </p>
+            </field>
+        </record>
+
+        <!-- Actions rapides pour les utilisateurs -->
+        <record id="action_magistrats" model="ir.actions.act_window">
+            <field name="name">Magistrats</field>
+            <field name="res_model">res.users</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('grade', 'in', ['conseiller', 'president_chambre', 'premier_president', 'procureur_general', 'avocat_general'])]</field>
+            <field name="context">{'default_grade': 'conseiller'}</field>
+        </record>
+
+        <record id="action_greffiers" model="ir.actions.act_window">
+            <field name="name">Greffiers</field>
+            <field name="res_model">res.users</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('grade', 'in', ['greffier', 'greffier_chef'])]</field>
+            <field name="context">{'default_grade': 'greffier'}</field>
+        </record>
+
+    </data>
+</odoo>

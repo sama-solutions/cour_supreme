@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue Dashboard Principal -->
+        <record id="view_cour_supreme_dashboard" model="ir.ui.view">
+            <field name="name">cour.supreme.dashboard</field>
+            <field name="model">cour.supreme.config</field>
+            <field name="arch" type="xml">
+                <form string="Tableau de Bord Cour Suprême" create="false" edit="false">
+                    <sheet>
+                        <div class="o_dashboard">
+                            <!-- En-tête du dashboard -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card bg-primary text-white mb-3">
+                                        <div class="card-body text-center">
+                                            <h2 class="card-title">
+                                                <i class="fa fa-university"/> Cour Suprême du Sénégal
+                                            </h2>
+                                            <p class="card-text">Tableau de Bord Principal</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Statistiques principales -->
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="card text-white bg-info mb-3">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between">
+                                                <div>
+                                                    <h4 class="card-title">Formations</h4>
+                                                    <h2 id="nb_formations">-</h2>
+                                                </div>
+                                                <div class="align-self-center">
+                                                    <i class="fa fa-users fa-3x"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer">
+                                            <a href="#" class="text-white" onclick="openFormations()">
+                                                Voir les formations <i class="fa fa-arrow-right"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="card text-white bg-success mb-3">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between">
+                                                <div>
+                                                    <h4 class="card-title">Magistrats</h4>
+                                                    <h2 id="nb_magistrats">-</h2>
+                                                </div>
+                                                <div class="align-self-center">
+                                                    <i class="fa fa-user-tie fa-3x"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer">
+                                            <a href="#" class="text-white" onclick="openMagistrats()">
+                                                Voir les magistrats <i class="fa fa-arrow-right"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="card text-white bg-warning mb-3">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between">
+                                                <div>
+                                                    <h4 class="card-title">Spécialités</h4>
+                                                    <h2 id="nb_specialites">-</h2>
+                                                </div>
+                                                <div class="align-self-center">
+                                                    <i class="fa fa-graduation-cap fa-3x"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer">
+                                            <a href="#" class="text-white" onclick="openSpecialites()">
+                                                Voir les spécialités <i class="fa fa-arrow-right"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="card text-white bg-danger mb-3">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between">
+                                                <div>
+                                                    <h4 class="card-title">Utilisateurs</h4>
+                                                    <h2 id="nb_utilisateurs">-</h2>
+                                                </div>
+                                                <div class="align-self-center">
+                                                    <i class="fa fa-users fa-3x"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer">
+                                            <a href="#" class="text-white" onclick="openUtilisateurs()">
+                                                Voir les utilisateurs <i class="fa fa-arrow-right"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Actions rapides -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card mb-3">
+                                        <div class="card-header">
+                                            <h5><i class="fa fa-bolt"/> Actions Rapides</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <button type="button" class="btn btn-primary btn-lg btn-block mb-2"
+                                                            onclick="openFormations()">
+                                                        <i class="fa fa-users"/> Gérer les Formations
+                                                    </button>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <button type="button" class="btn btn-success btn-lg btn-block mb-2"
+                                                            onclick="openMagistrats()">
+                                                        <i class="fa fa-user-tie"/> Gérer les Magistrats
+                                                    </button>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <button type="button" class="btn btn-info btn-lg btn-block mb-2"
+                                                            onclick="openConfiguration()">
+                                                        <i class="fa fa-cog"/> Configuration
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Informations système -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card mb-3">
+                                        <div class="card-header">
+                                            <h5><i class="fa fa-info-circle"/> Informations Système</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <table class="table table-sm">
+                                                <tr>
+                                                    <td><strong>Version du système :</strong></td>
+                                                    <td id="system_version">1.0.0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Dernière mise à jour :</strong></td>
+                                                    <td id="last_update">-</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Fuseau horaire :</strong></td>
+                                                    <td>Africa/Dakar</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Langue :</strong></td>
+                                                    <td>Français (Sénégal)</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="card mb-3">
+                                        <div class="card-header">
+                                            <h5><i class="fa fa-shield-alt"/> Sécurité</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="alert alert-success" role="alert">
+                                                <i class="fa fa-check-circle"/> Système sécurisé
+                                            </div>
+                                            <p><strong>Audit activé :</strong> <span class="text-success">Oui</span></p>
+                                            <p><strong>Chiffrement :</strong> <span class="text-success">Activé</span></p>
+                                            <p><strong>Dernière connexion :</strong> <span id="last_login">-</span></p>
+                                            <button type="button" class="btn btn-sm btn-outline-primary"
+                                                    onclick="openAuditLog()">
+                                                Voir le journal d'audit
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Liens utiles -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h5><i class="fa fa-link"/> Liens Utiles</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <a href="#" class="btn btn-outline-primary btn-block"
+                                                       onclick="openDocumentation()">
+                                                        <i class="fa fa-book"/> Documentation
+                                                    </a>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <a href="#" class="btn btn-outline-success btn-block"
+                                                       onclick="openSupport()">
+                                                        <i class="fa fa-life-ring"/> Support
+                                                    </a>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <a href="https://cour-supreme.sn" target="_blank" 
+                                                       class="btn btn-outline-info btn-block">
+                                                        <i class="fa fa-external-link-alt"/> Site Web
+                                                    </a>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <a href="#" class="btn btn-outline-warning btn-block"
+                                                       onclick="openConfiguration()">
+                                                        <i class="fa fa-cog"/> Paramètres
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action Dashboard -->
+        <record id="action_cour_supreme_dashboard" model="ir.actions.act_window">
+            <field name="name">Tableau de Bord</field>
+            <field name="res_model">cour.supreme.config</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_cour_supreme_dashboard"/>
+            <field name="target">current</field>
+            <field name="context">{}</field>
+        </record>
+
+    </data>
+</odoo>

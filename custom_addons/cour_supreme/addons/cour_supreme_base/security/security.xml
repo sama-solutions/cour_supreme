@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Catégories de sécurité -->
+        <record id="module_category_cour_supreme" model="ir.module.category">
+            <field name="name">Cour Suprême</field>
+            <field name="description">Gestion de la Cour Suprême du Sénégal</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- Groupes de sécurité -->
+        
+        <!-- Groupe Administrateur Système -->
+        <record id="group_cour_supreme_admin" model="res.groups">
+            <field name="name">Administrateur Système Cour Suprême</field>
+            <field name="category_id" ref="module_category_cour_supreme"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_system'))]"/>
+            <field name="comment">Accès complet à tous les modules de la Cour Suprême</field>
+        </record>
+
+        <!-- Groupe Premier Président -->
+        <record id="group_premier_president" model="res.groups">
+            <field name="name">Premier Président</field>
+            <field name="category_id" ref="module_category_cour_supreme"/>
+            <field name="comment">Accès complet aux fonctionnalités judiciaires et de supervision</field>
+        </record>
+
+        <!-- Groupe Président de Chambre -->
+        <record id="group_president_chambre" model="res.groups">
+            <field name="name">Président de Chambre</field>
+            <field name="category_id" ref="module_category_cour_supreme"/>
+            <field name="comment">Accès aux fonctionnalités de gestion de chambre</field>
+        </record>
+
+        <!-- Groupe Magistrat -->
+        <record id="group_magistrat" model="res.groups">
+            <field name="name">Magistrat</field>
+            <field name="category_id" ref="module_category_cour_supreme"/>
+            <field name="comment">Accès aux fonctionnalités judiciaires de base</field>
+        </record>
+
+        <!-- Groupe Greffier en Chef -->
+        <record id="group_greffier_chef" model="res.groups">
+            <field name="name">Greffier en Chef</field>
+            <field name="category_id" ref="module_category_cour_supreme"/>
+            <field name="comment">Accès aux fonctionnalités de gestion administrative</field>
+        </record>
+
+        <!-- Groupe Greffier -->
+        <record id="group_greffier" model="res.groups">
+            <field name="name">Greffier</field>
+            <field name="category_id" ref="module_category_cour_supreme"/>
+            <field name="comment">Accès aux fonctionnalités de greffe</field>
+        </record>
+
+        <!-- Groupe Consultation Publique -->
+        <record id="group_consultation_publique" model="res.groups">
+            <field name="name">Consultation Publique</field>
+            <field name="category_id" ref="module_category_cour_supreme"/>
+            <field name="comment">Accès en lecture seule aux arrêts publics</field>
+        </record>
+
+        <!-- Règles de sécurité par enregistrement -->
+        
+        <!-- Configuration : Seuls les administrateurs peuvent modifier -->
+        <record id="rule_config_admin" model="ir.rule">
+            <field name="name">Configuration - Administrateurs seulement</field>
+            <field name="model_id" ref="model_cour_supreme_config"/>
+            <field name="groups" eval="[(4, ref('group_cour_supreme_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Configuration : Lecture pour tous les utilisateurs authentifiés -->
+        <record id="rule_config_read_all" model="ir.rule">
+            <field name="name">Configuration - Lecture pour tous</field>
+            <field name="model_id" ref="model_cour_supreme_config"/>
+            <field name="groups" eval="[(4, ref('group_magistrat')), (4, ref('group_greffier')), (4, ref('group_greffier_chef')), (4, ref('group_president_chambre')), (4, ref('group_premier_president'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Spécialités : Gestion par administrateurs et greffiers en chef -->
+        <record id="rule_specialite_admin_greffier_chef" model="ir.rule">
+            <field name="name">Spécialités - Admin et Greffier Chef</field>
+            <field name="model_id" ref="model_cour_supreme_specialite"/>
+            <field name="groups" eval="[(4, ref('group_cour_supreme_admin')), (4, ref('group_greffier_chef'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Spécialités : Lecture pour tous les magistrats -->
+        <record id="rule_specialite_read_magistrats" model="ir.rule">
+            <field name="name">Spécialités - Lecture magistrats</field>
+            <field name="model_id" ref="model_cour_supreme_specialite"/>
+            <field name="groups" eval="[(4, ref('group_magistrat')), (4, ref('group_president_chambre')), (4, ref('group_premier_president')), (4, ref('group_greffier'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Formations : Gestion par Premier Président et administrateurs -->
+        <record id="rule_formation_premier_president" model="ir.rule">
+            <field name="name">Formations - Premier Président et Admin</field>
+            <field name="model_id" ref="model_cour_supreme_formation"/>
+            <field name="groups" eval="[(4, ref('group_premier_president')), (4, ref('group_cour_supreme_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Formations : Lecture pour tous les magistrats -->
+        <record id="rule_formation_read_magistrats" model="ir.rule">
+            <field name="name">Formations - Lecture magistrats</field>
+            <field name="model_id" ref="model_cour_supreme_formation"/>
+            <field name="groups" eval="[(4, ref('group_magistrat')), (4, ref('group_president_chambre')), (4, ref('group_greffier')), (4, ref('group_greffier_chef'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Audit Log : Lecture seule pour administrateurs -->
+        <record id="rule_audit_log_admin" model="ir.rule">
+            <field name="name">Audit Log - Administrateurs</field>
+            <field name="model_id" ref="model_cour_supreme_audit_log"/>
+            <field name="groups" eval="[(4, ref('group_cour_supreme_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Audit Log : Lecture limitée pour Premier Président -->
+        <record id="rule_audit_log_premier_president" model="ir.rule">
+            <field name="name">Audit Log - Premier Président</field>
+            <field name="model_id" ref="model_cour_supreme_audit_log"/>
+            <field name="groups" eval="[(4, ref('group_premier_president'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[('category', 'in', ['judicial', 'security'])]</field>
+        </record>
+
+        <!-- Utilisateurs : Chaque utilisateur peut voir ses propres données -->
+        <record id="rule_users_own_data" model="ir.rule">
+            <field name="name">Utilisateurs - Données personnelles</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="groups" eval="[(4, ref('group_magistrat')), (4, ref('group_greffier'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[('id', '=', user.id)]</field>
+        </record>
+
+        <!-- Utilisateurs : Gestion complète pour administrateurs et greffiers en chef -->
+        <record id="rule_users_admin_greffier_chef" model="ir.rule">
+            <field name="name">Utilisateurs - Admin et Greffier Chef</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="groups" eval="[(4, ref('group_cour_supreme_admin')), (4, ref('group_greffier_chef'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Actions serveur pour la sécurité -->
+        
+        <!-- Action de verrouillage de compte -->
+        <record id="action_lock_user_account" model="ir.actions.server">
+            <field name="name">Verrouiller le compte utilisateur</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="binding_model_id" ref="base.model_res_users"/>
+            <field name="state">code</field>
+            <field name="code">
+                for record in records:
+                    record.compte_verrouille = True
+                    record.active = False
+                    # Log de sécurité
+                    env['cour.supreme.audit.log'].log_security_event(
+                        f"Compte verrouillé: {record.name}",
+                        severity='high'
+                    )
+            </field>
+            <field name="groups_id" eval="[(4, ref('group_cour_supreme_admin'))]"/>
+        </record>
+
+        <!-- Action de déverrouillage de compte -->
+        <record id="action_unlock_user_account" model="ir.actions.server">
+            <field name="name">Déverrouiller le compte utilisateur</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="binding_model_id" ref="base.model_res_users"/>
+            <field name="state">code</field>
+            <field name="code">
+                for record in records:
+                    record.compte_verrouille = False
+                    record.active = True
+                    record.nb_tentatives_connexion = 0
+                    # Log de sécurité
+                    env['cour.supreme.audit.log'].log_security_event(
+                        f"Compte déverrouillé: {record.name}",
+                        severity='medium'
+                    )
+            </field>
+            <field name="groups_id" eval="[(4, ref('group_cour_supreme_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

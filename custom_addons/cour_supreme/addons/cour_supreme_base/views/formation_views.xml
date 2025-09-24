@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue liste Formations -->
+        <record id="view_cour_supreme_formation_tree" model="ir.ui.view">
+            <field name="name">cour.supreme.formation.tree</field>
+            <field name="model">cour.supreme.formation</field>
+            <field name="arch" type="xml">
+                <tree string="Formations de Jugement" create="true" edit="true" delete="true">
+                    <field name="sequence" widget="handle"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="chambre"/>
+                    <field name="president_id"/>
+                    <field name="nb_magistrats_total"/>
+                    <field name="nb_dossiers_en_cours"/>
+                    <field name="charge_travail" widget="progressbar"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue kanban Formations -->
+        <record id="view_cour_supreme_formation_kanban" model="ir.ui.view">
+            <field name="name">cour.supreme.formation.kanban</field>
+            <field name="model">cour.supreme.formation</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="chambre"/>
+                    <field name="president_id"/>
+                    <field name="nb_magistrats_total"/>
+                    <field name="nb_dossiers_en_cours"/>
+                    <field name="charge_travail"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top mb16">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                        <div class="text-muted">
+                                            <i class="fa fa-code"/> <field name="code"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <div class="text-muted">
+                                            <i class="fa fa-university"/> <field name="chambre"/>
+                                        </div>
+                                        <div class="text-muted" t-if="record.president_id.raw_value">
+                                            <i class="fa fa-user"/> <field name="president_id"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <span class="badge badge-pill badge-info">
+                                            <field name="nb_magistrats_total"/> magistrats
+                                        </span>
+                                        <span class="badge badge-pill badge-warning">
+                                            <field name="nb_dossiers_en_cours"/> dossiers
+                                        </span>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <div class="progress" style="width: 50px; height: 10px;">
+                                            <div class="progress-bar" 
+                                                 t-attf-style="width: #{record.charge_travail.raw_value}%"
+                                                 t-attf-class="progress-bar-#{record.charge_travail.raw_value &lt; 50 ? 'success' : (record.charge_travail.raw_value &lt; 80 ? 'warning' : 'danger')}"/>
+                                        </div>
+                                        <field name="active" widget="boolean_button"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Vue formulaire Formations -->
+        <record id="view_cour_supreme_formation_form" model="ir.ui.view">
+            <field name="name">cour.supreme.formation.form</field>
+            <field name="model">cour.supreme.formation</field>
+            <field name="arch" type="xml">
+                <form string="Formation de Jugement">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_magistrats" type="object"
+                                    class="oe_stat_button" icon="fa-users"
+                                    attrs="{'invisible': [('nb_magistrats_total', '=', 0)]}">
+                                <field name="nb_magistrats_total" widget="statinfo" string="Magistrats"/>
+                            </button>
+                            <button name="action_view_dossiers" type="object"
+                                    class="oe_stat_button" icon="fa-folder"
+                                    attrs="{'invisible': [('nb_dossiers_total', '=', 0)]}">
+                                <field name="nb_dossiers_total" widget="statinfo" string="Dossiers"/>
+                            </button>
+                            <button name="action_planifier_seance" type="object"
+                                    class="oe_stat_button" icon="fa-calendar"
+                                    string="Planifier Séance"/>
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="name" required="1"/>
+                                <field name="code" required="1"/>
+                                <field name="chambre" required="1"/>
+                                <field name="sequence"/>
+                            </group>
+                            <group>
+                                <field name="president_id" options="{'no_create': True}"/>
+                                <field name="nb_magistrats_requis"/>
+                                <field name="nb_magistrats_quorum" readonly="1"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Statistiques" col="4">
+                            <field name="nb_magistrats_total"/>
+                            <field name="nb_dossiers_en_cours"/>
+                            <field name="charge_travail" widget="progressbar"/>
+                            <field name="date_derniere_seance"/>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Magistrats" name="magistrats">
+                                <field name="magistrat_ids" nolabel="1">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="grade"/>
+                                        <field name="matricule"/>
+                                        <field name="specialite_ids" widget="many2many_tags"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Spécialités" name="specialites">
+                                <field name="specialite_ids" nolabel="1">
+                                    <tree>
+                                        <field name="code"/>
+                                        <field name="name"/>
+                                        <field name="chambre"/>
+                                        <field name="nb_magistrats"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue recherche Formations -->
+        <record id="view_cour_supreme_formation_search" model="ir.ui.view">
+            <field name="name">cour.supreme.formation.search</field>
+            <field name="model">cour.supreme.formation</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Formations">
+                    <field name="name" string="Nom"/>
+                    <field name="code" string="Code"/>
+                    <field name="chambre" string="Chambre"/>
+                    <field name="president_id" string="Président"/>
+                    <field name="magistrat_ids" string="Magistrats"/>
+                    
+                    <filter name="active" string="Actif" domain="[('active', '=', True)]"/>
+                    <filter name="inactive" string="Inactif" domain="[('active', '=', False)]"/>
+                    
+                    <separator/>
+                    <filter name="chambre_civile" string="Chambre Civile" domain="[('chambre', '=', 'civile')]"/>
+                    <filter name="chambre_penale" string="Chambre Pénale" domain="[('chambre', '=', 'penale')]"/>
+                    <filter name="chambre_administrative" string="Chambre Administrative" domain="[('chambre', '=', 'administrative')]"/>
+                    <filter name="assemblee_pleniere" string="Assemblée Plénière" domain="[('chambre', '=', 'pleniere')]"/>
+                    
+                    <separator/>
+                    <filter name="charge_faible" string="Charge Faible (&lt; 50%)" domain="[('charge_travail', '&lt;', 50)]"/>
+                    <filter name="charge_moyenne" string="Charge Moyenne (50-80%)" domain="[('charge_travail', '&gt;=', 50), ('charge_travail', '&lt;', 80)]"/>
+                    <filter name="charge_elevee" string="Charge Élevée (&gt;= 80%)" domain="[('charge_travail', '&gt;=', 80)]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_chambre" string="Chambre" context="{'group_by': 'chambre'}"/>
+                        <filter name="group_president" string="Président" context="{'group_by': 'president_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Formations -->
+        <record id="action_cour_supreme_formation" model="ir.actions.act_window">
+            <field name="name">Formations de Jugement</field>
+            <field name="res_model">cour.supreme.formation</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="view_cour_supreme_formation_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle formation de jugement
+                </p>
+                <p>
+                    Les formations de jugement sont les équipes de magistrats
+                    qui délibèrent sur les affaires de la Cour Suprême.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

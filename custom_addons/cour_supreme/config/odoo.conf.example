@@ -1,0 +1,68 @@
+[options]
+# Configuration Odoo 18 CE pour la Cour Suprême du Sénégal
+
+# Base de données
+db_host = localhost
+db_port = 5432
+db_user = odoo
+db_password = odoo_password_secure
+db_name = cour_supreme_dev
+db_template = template0
+
+# Serveur
+http_port = 8069
+http_interface = 0.0.0.0
+workers = 4
+max_cron_threads = 2
+
+# Addons
+addons_path = /opt/odoo/addons,/opt/odoo/custom_addons/cour_supreme/addons
+auto_reload = True
+
+# Logs
+log_level = info
+log_handler = :INFO
+logfile = /var/log/odoo/odoo.log
+log_db = False
+
+# Sécurité
+admin_passwd = $pbkdf2-sha512$25000$...  # Hash sécurisé
+list_db = False
+proxy_mode = True
+
+# Performance
+limit_memory_hard = 2684354560
+limit_memory_soft = 2147483648
+limit_request = 8192
+limit_time_cpu = 600
+limit_time_real = 1200
+limit_time_real_cron = 300
+
+# Cache
+enable_redis = True
+redis_host = localhost
+redis_port = 6379
+redis_dbindex = 1
+redis_pass = redis_password_secure
+
+# Développement (à désactiver en production)
+dev_mode = reload,qweb,werkzeug,xml
+
+# Modules spécifiques Cour Suprême
+server_wide_modules = base,web,cour_supreme_base
+
+# Internationalisation
+translate_modules = ['all']
+language = fr_FR
+timezone = Africa/Dakar
+
+# Email
+email_from = noreply@cour-supreme.sn
+smtp_server = smtp.cour-supreme.sn
+smtp_port = 587
+smtp_user = odoo@cour-supreme.sn
+smtp_password = smtp_password_secure
+smtp_ssl = True
+
+# Stockage des fichiers
+data_dir = /opt/odoo/data

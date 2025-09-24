@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue liste des dossiers -->
+        <record id="view_dossier_tree" model="ir.ui.view">
+            <field name="name">cour.supreme.dossier.tree</field>
+            <field name="model">cour.supreme.dossier</field>
+            <field name="arch" type="xml">
+                <tree string="Dossiers Judiciaires" decoration-danger="en_retard" decoration-warning="delai_restant &lt; 15">
+                    <field name="numero"/>
+                    <field name="objet"/>
+                    <field name="chambre"/>
+                    <field name="type_dossier"/>
+                    <field name="statut" widget="badge" 
+                           decoration-success="statut in ['juge', 'notifie']"
+                           decoration-info="statut in ['en_instruction', 'en_delibere']"
+                           decoration-warning="statut in ['nouveau', 'enregistre']"/>
+                    <field name="priorite" widget="badge"
+                           decoration-danger="priorite == 'tres_urgente'"
+                           decoration-warning="priorite == 'urgente'"/>
+                    <field name="formation_id"/>
+                    <field name="magistrat_rapporteur_id"/>
+                    <field name="date_creation"/>
+                    <field name="date_echeance"/>
+                    <field name="delai_restant"/>
+                    <field name="en_retard" invisible="1"/>
+                    <field name="nb_parties"/>
+                    <field name="nb_pieces"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue kanban des dossiers -->
+        <record id="view_dossier_kanban" model="ir.ui.view">
+            <field name="name">cour.supreme.dossier.kanban</field>
+            <field name="model">cour.supreme.dossier</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="statut" class="o_kanban_small_column">
+                    <field name="id"/>
+                    <field name="numero"/>
+                    <field name="objet"/>
+                    <field name="chambre"/>
+                    <field name="type_dossier"/>
+                    <field name="statut"/>
+                    <field name="priorite"/>
+                    <field name="formation_id"/>
+                    <field name="magistrat_rapporteur_id"/>
+                    <field name="date_creation"/>
+                    <field name="date_echeance"/>
+                    <field name="delai_restant"/>
+                    <field name="en_retard"/>
+                    <field name="nb_parties"/>
+                    <field name="nb_pieces"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.en_retard.raw_value ? 'oe_kanban_color_2' : ''}">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="numero"/>
+                                        </strong>
+                                        <div class="o_kanban_record_subtitle text-muted">
+                                            <field name="chambre"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_manage_button_section">
+                                        <a class="o_kanban_manage_toggle_button" href="#">
+                                            <i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div class="o_kanban_record_title">
+                                        <field name="objet"/>
+                                    </div>
+                                    <div class="text-muted">
+                                        <i class="fa fa-user"/> <field name="magistrat_rapporteur_id"/>
+                                    </div>
+                                    <div class="text-muted">
+                                        <i class="fa fa-users"/> <field name="formation_id"/>
+                                    </div>
+                                    <div t-if="record.date_echeance.raw_value" class="text-muted">
+                                        <i class="fa fa-calendar"/> Échéance: <field name="date_echeance"/>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <span class="badge badge-pill badge-info" t-if="record.nb_parties.raw_value">
+                                            <field name="nb_parties"/> parties
+                                        </span>
+                                        <span class="badge badge-pill badge-secondary" t-if="record.nb_pieces.raw_value">
+                                            <field name="nb_pieces"/> pièces
+                                        </span>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="priorite" widget="priority"/>
+                                        <span t-if="record.en_retard.raw_value" class="badge badge-danger">
+                                            En retard
+                                        </span>
+                                        <span t-elif="record.delai_restant.raw_value &lt; 15" class="badge badge-warning">
+                                            Urgent
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_manage_button_section o_kanban_manage_view">
+                                    <a type="edit" class="btn btn-primary btn-sm">Modifier</a>
+                                    <a name="action_view_timeline" type="object" class="btn btn-secondary btn-sm">Timeline</a>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Vue formulaire des dossiers -->
+        <record id="view_dossier_form" model="ir.ui.view">
+            <field name="name">cour.supreme.dossier.form</field>
+            <field name="model">cour.supreme.dossier</field>
+            <field name="arch" type="xml">
+                <form string="Dossier Judiciaire">
+                    <header>
+                        <!-- Boutons d'action selon le statut -->
+                        <button name="action_enregistrer" type="object" string="Enregistrer"
+                                class="btn-primary" attrs="{'invisible': [('statut', '!=', 'nouveau')]}"/>
+                        <button name="action_verifier_recevabilite" type="object" string="Vérifier Recevabilité"
+                                class="btn-primary" attrs="{'invisible': [('statut', '!=', 'enregistre')]}"/>
+                        <button name="action_declarer_recevable" type="object" string="Déclarer Recevable"
+                                class="btn-success" attrs="{'invisible': [('statut', '!=', 'en_verification')]}"/>
+                        <button name="action_declarer_irrecevable" type="object" string="Déclarer Irrecevable"
+                                class="btn-danger" attrs="{'invisible': [('statut', '!=', 'en_verification')]}"/>
+                        <button name="action_assigner_formation" type="object" string="Assigner Formation"
+                                class="btn-primary" attrs="{'invisible': [('statut', 'not in', ['recevable', 'assigne'])]}"/>
+                        <button name="action_commencer_instruction" type="object" string="Commencer Instruction"
+                                class="btn-primary" attrs="{'invisible': [('statut', 'not in', ['recevable', 'assigne'])]}"/>
+                        <button name="action_mettre_en_delibere" type="object" string="Mettre en Délibéré"
+                                class="btn-warning" attrs="{'invisible': [('statut', '!=', 'en_instruction')]}"/>
+                        <button name="action_rendre_decision" type="object" string="Rendre Décision"
+                                class="btn-success" attrs="{'invisible': [('statut', '!=', 'en_delibere')]}"/>
+                        <button name="action_notifier" type="object" string="Notifier"
+                                class="btn-info" attrs="{'invisible': [('statut', '!=', 'juge')]}"/>
+                        <button name="action_archiver" type="object" string="Archiver"
+                                class="btn-secondary" attrs="{'invisible': [('statut', '!=', 'notifie')]}"/>
+                        
+                        <field name="statut" widget="statusbar" 
+                               statusbar_visible="nouveau,enregistre,en_verification,recevable,assigne,en_instruction,en_delibere,juge,notifie"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_parties" type="object" class="oe_stat_button" icon="fa-users">
+                                <field name="nb_parties" widget="statinfo" string="Parties"/>
+                            </button>
+                            <button name="action_view_pieces" type="object" class="oe_stat_button" icon="fa-files-o">
+                                <field name="nb_pieces" widget="statinfo" string="Pièces"/>
+                            </button>
+                            <button name="action_view_actions" type="object" class="oe_stat_button" icon="fa-history">
+                                <field name="nb_actions" widget="statinfo" string="Actions"/>
+                            </button>
+                        </div>
+                        
+                        <!-- Alerte si en retard -->
+                        <div class="alert alert-danger" role="alert" attrs="{'invisible': [('en_retard', '=', False)]}">
+                            <strong>Attention !</strong> Ce dossier est en retard de <field name="delai_restant" readonly="1"/> jours.
+                        </div>
+                        
+                        <!-- Alerte si urgent -->
+                        <div class="alert alert-warning" role="alert" 
+                             attrs="{'invisible': ['|', ('en_retard', '=', True), ('delai_restant', '>', 15)]}">
+                            <strong>Urgent !</strong> Échéance dans <field name="delai_restant" readonly="1"/> jours.
+                        </div>
+                        
+                        <group>
+                            <group string="Identification">
+                                <field name="numero" readonly="1"/>
+                                <field name="numero_rg"/>
+                                <field name="numero_precedent"/>
+                                <field name="chambre" attrs="{'readonly': [('statut', '!=', 'nouveau')]}"/>
+                                <field name="type_dossier" attrs="{'readonly': [('statut', '!=', 'nouveau')]}"/>
+                                <field name="sous_type"/>
+                            </group>
+                            <group string="Statut et Priorité">
+                                <field name="priorite"/>
+                                <field name="date_creation" readonly="1"/>
+                                <field name="date_enregistrement" readonly="1"/>
+                                <field name="date_echeance" readonly="1"/>
+                                <field name="delai_ecoule" readonly="1"/>
+                                <field name="delai_restant" readonly="1"/>
+                                <field name="en_retard" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Objet du Dossier">
+                            <field name="objet" nolabel="1"/>
+                        </group>
+                        
+                        <group string="Résumé">
+                            <field name="resume" nolabel="1"/>
+                        </group>
+                        
+                        <group>
+                            <group string="Assignation">
+                                <field name="formation_id" 
+                                       domain="[('chambre', '=', chambre), ('active', '=', True)]"
+                                       context="{'default_chambre': chambre}"/>
+                                <field name="magistrat_rapporteur_id"/>
+                                <field name="greffier_id"/>
+                            </group>
+                            <group string="Dates Importantes">
+                                <field name="date_assignation" readonly="1"/>
+                                <field name="date_audience"/>
+                                <field name="date_delibere" readonly="1"/>
+                                <field name="date_decision" readonly="1"/>
+                                <field name="date_notification" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group string="Juridiction d'Origine">
+                                <field name="juridiction_origine"/>
+                                <field name="numero_decision_origine"/>
+                                <field name="date_decision_origine"/>
+                            </group>
+                            <group string="Représentation">
+                                <field name="avocat_demandeur"/>
+                                <field name="avocat_defendeur"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Parties" name="parties">
+                                <field name="partie_ids" nolabel="1">
+                                    <tree editable="bottom">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="type_partie"/>
+                                        <field name="nom"/>
+                                        <field name="prenoms"/>
+                                        <field name="type_personne"/>
+                                        <field name="avocat_nom"/>
+                                        <field name="telephone"/>
+                                        <field name="email"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Pièces du Dossier" name="pieces">
+                                <field name="piece_ids" nolabel="1">
+                                    <tree>
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="nom"/>
+                                        <field name="type_piece"/>
+                                        <field name="date_depot"/>
+                                        <field name="nb_pages"/>
+                                        <field name="confidentiel"/>
+                                        <field name="valide"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Historique" name="actions">
+                                <field name="action_ids" nolabel="1" readonly="1">
+                                    <tree>
+                                        <field name="date_action"/>
+                                        <field name="type_action"/>
+                                        <field name="description"/>
+                                        <field name="user_id"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <!-- Chatter pour les messages et activités -->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue recherche des dossiers -->
+        <record id="view_dossier_search" model="ir.ui.view">
+            <field name="name">cour.supreme.dossier.search</field>
+            <field name="model">cour.supreme.dossier</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Dossiers">
+                    <field name="numero" string="Numéro"/>
+                    <field name="objet" string="Objet"/>
+                    <field name="partie_ids" string="Parties" filter_domain="[('partie_ids.nom', 'ilike', self)]"/>
+                    <field name="magistrat_rapporteur_id" string="Rapporteur"/>
+                    <field name="formation_id" string="Formation"/>
+                    
+                    <!-- Filtres prédéfinis -->
+                    <filter name="mes_dossiers" string="Mes Dossiers" 
+                            domain="[('magistrat_rapporteur_id', '=', uid)]"/>
+                    <filter name="en_cours" string="En Cours" 
+                            domain="[('statut', 'not in', ['archive', 'radie', 'irrecevable'])]"/>
+                    <filter name="en_retard" string="En Retard" 
+                            domain="[('en_retard', '=', True)]"/>
+                    <filter name="urgent" string="Urgent" 
+                            domain="[('delai_restant', '&lt;', 15)]"/>
+                    <filter name="priorite_haute" string="Priorité Haute" 
+                            domain="[('priorite', 'in', ['urgente', 'tres_urgente'])]"/>
+                    
+                    <separator/>
+                    <!-- Filtres par chambre -->
+                    <filter name="chambre_civile" string="Chambre Civile" 
+                            domain="[('chambre', '=', 'civile')]"/>
+                    <filter name="chambre_penale" string="Chambre Pénale" 
+                            domain="[('chambre', '=', 'penale')]"/>
+                    <filter name="chambre_administrative" string="Chambre Administrative" 
+                            domain="[('chambre', '=', 'administrative')]"/>
+                    <filter name="chambre_constitutionnelle" string="Chambre Constitutionnelle" 
+                            domain="[('chambre', '=', 'constitutionnelle')]"/>
+                    <filter name="chambre_electorale" string="Chambre Électorale" 
+                            domain="[('chambre', '=', 'electorale')]"/>
+                    
+                    <separator/>
+                    <!-- Filtres par statut -->
+                    <filter name="nouveau" string="Nouveau" 
+                            domain="[('statut', '=', 'nouveau')]"/>
+                    <filter name="en_instruction" string="En Instruction" 
+                            domain="[('statut', '=', 'en_instruction')]"/>
+                    <filter name="en_delibere" string="En Délibéré" 
+                            domain="[('statut', '=', 'en_delibere')]"/>
+                    <filter name="juge" string="Jugé" 
+                            domain="[('statut', '=', 'juge')]"/>
+                    
+                    <separator/>
+                    <!-- Filtres par date -->
+                    <filter name="cette_semaine" string="Cette Semaine" 
+                            domain="[('date_creation', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter name="ce_mois" string="Ce Mois" 
+                            domain="[('date_creation', '&gt;=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter name="cette_annee" string="Cette Année" 
+                            domain="[('date_creation', '&gt;=', (context_today().replace(month=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_chambre" string="Chambre" context="{'group_by': 'chambre'}"/>
+                        <filter name="group_statut" string="Statut" context="{'group_by': 'statut'}"/>
+                        <filter name="group_formation" string="Formation" context="{'group_by': 'formation_id'}"/>
+                        <filter name="group_rapporteur" string="Rapporteur" context="{'group_by': 'magistrat_rapporteur_id'}"/>
+                        <filter name="group_type" string="Type" context="{'group_by': 'type_dossier'}"/>
+                        <filter name="group_date_creation" string="Date de Création" context="{'group_by': 'date_creation:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Actions pour les dossiers -->
+        <record id="action_dossier_all" model="ir.actions.act_window">
+            <field name="name">Tous les Dossiers</field>
+            <field name="res_model">cour.supreme.dossier</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="view_dossier_search"/>
+            <field name="context">{'search_default_en_cours': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer un nouveau dossier judiciaire
+                </p>
+                <p>
+                    Gérez ici tous les dossiers de la Cour Suprême du Sénégal.
+                    Vous pouvez créer, modifier et suivre l'évolution des dossiers
+                    à travers leur cycle de vie judiciaire.
+                </p>
+            </field>
+        </record>
+
+        <!-- Actions par chambre -->
+        <record id="action_dossier_civil" model="ir.actions.act_window">
+            <field name="name">Dossiers Chambre Civile</field>
+            <field name="res_model">cour.supreme.dossier</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('chambre', '=', 'civile')]</field>
+            <field name="context">{'default_chambre': 'civile', 'search_default_en_cours': 1}</field>
+        </record>
+
+        <record id="action_dossier_penal" model="ir.actions.act_window">
+            <field name="name">Dossiers Chambre Pénale</field>
+            <field name="res_model">cour.supreme.dossier</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('chambre', '=', 'penale')]</field>
+            <field name="context">{'default_chambre': 'penale', 'search_default_en_cours': 1}</field>
+        </record>
+
+        <record id="action_dossier_administratif" model="ir.actions.act_window">
+            <field name="name">Dossiers Chambre Administrative</field>
+            <field name="res_model">cour.supreme.dossier</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('chambre', '=', 'administrative')]</field>
+            <field name="context">{'default_chambre': 'administrative', 'search_default_en_cours': 1}</field>
+        </record>
+
+        <record id="action_dossier_constitutionnel" model="ir.actions.act_window">
+            <field name="name">Dossiers Chambre Constitutionnelle</field>
+            <field name="res_model">cour.supreme.dossier</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('chambre', '=', 'constitutionnelle')]</field>
+            <field name="context">{'default_chambre': 'constitutionnelle', 'search_default_en_cours': 1}</field>
+        </record>
+
+        <record id="action_dossier_electoral" model="ir.actions.act_window">
+            <field name="name">Dossiers Chambre Électorale</field>
+            <field name="res_model">cour.supreme.dossier</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('chambre', '=', 'electorale')]</field>
+            <field name="context">{'default_chambre': 'electorale', 'search_default_en_cours': 1}</field>
+        </record>
+
+        <!-- Menus -->
+        <menuitem id="menu_dossier_all"
+                  name="Tous les Dossiers"
+                  parent="menu_cour_supreme_dossiers"
+                  action="action_dossier_all"
+                  sequence="5"/>
+
+        <menuitem id="menu_dossier_civil_action"
+                  name="Dossiers Civils"
+                  parent="menu_dossiers_civil"
+                  action="action_dossier_civil"
+                  sequence="10"/>
+
+        <menuitem id="menu_dossier_penal_action"
+                  name="Dossiers Pénaux"
+                  parent="menu_dossiers_penal"
+                  action="action_dossier_penal"
+                  sequence="10"/>
+
+        <menuitem id="menu_dossier_administratif_action"
+                  name="Dossiers Administratifs"
+                  parent="menu_dossiers_administratif"
+                  action="action_dossier_administratif"
+                  sequence="10"/>
+
+        <menuitem id="menu_dossier_constitutionnel_action"
+                  name="Dossiers Constitutionnels"
+                  parent="menu_dossiers_constitutionnel"
+                  action="action_dossier_constitutionnel"
+                  sequence="10"/>
+
+        <menuitem id="menu_dossier_electoral_action"
+                  name="Dossiers Électoraux"
+                  parent="menu_dossiers_electoral"
+                  action="action_dossier_electoral"
+                  sequence="10"/>
+
+    </data>
+</odoo>

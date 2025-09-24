@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue liste Spécialités -->
+        <record id="view_cour_supreme_specialite_tree" model="ir.ui.view">
+            <field name="name">cour.supreme.specialite.tree</field>
+            <field name="model">cour.supreme.specialite</field>
+            <field name="arch" type="xml">
+                <tree string="Spécialités Juridiques" create="true" edit="true" delete="true">
+                    <field name="sequence" widget="handle"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="chambre"/>
+                    <field name="nb_formations"/>
+                    <field name="nb_magistrats"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue kanban Spécialités -->
+        <record id="view_cour_supreme_specialite_kanban" model="ir.ui.view">
+            <field name="name">cour.supreme.specialite.kanban</field>
+            <field name="model">cour.supreme.specialite</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="chambre"/>
+                    <field name="nb_formations"/>
+                    <field name="nb_magistrats"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top mb16">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <div class="text-muted">
+                                            <i class="fa fa-code"/> <field name="code"/>
+                                        </div>
+                                        <div class="text-muted">
+                                            <i class="fa fa-university"/> <field name="chambre"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <span class="badge badge-pill badge-info">
+                                            <field name="nb_formations"/> formations
+                                        </span>
+                                        <span class="badge badge-pill badge-success">
+                                            <field name="nb_magistrats"/> magistrats
+                                        </span>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="active" widget="boolean_button"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Vue formulaire Spécialités -->
+        <record id="view_cour_supreme_specialite_form" model="ir.ui.view">
+            <field name="name">cour.supreme.specialite.form</field>
+            <field name="model">cour.supreme.specialite</field>
+            <field name="arch" type="xml">
+                <form string="Spécialité Juridique">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_formations" type="object"
+                                    class="oe_stat_button" icon="fa-users"
+                                    attrs="{'invisible': [('nb_formations', '=', 0)]}">
+                                <field name="nb_formations" widget="statinfo" string="Formations"/>
+                            </button>
+                            <button name="action_view_magistrats" type="object"
+                                    class="oe_stat_button" icon="fa-user"
+                                    attrs="{'invisible': [('nb_magistrats', '=', 0)]}">
+                                <field name="nb_magistrats" widget="statinfo" string="Magistrats"/>
+                            </button>
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="name" required="1"/>
+                                <field name="code" required="1"/>
+                                <field name="chambre" required="1"/>
+                            </group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Description">
+                            <field name="description" nolabel="1"/>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Formations" name="formations">
+                                <field name="formation_ids" nolabel="1">
+                                    <tree>
+                                        <field name="code"/>
+                                        <field name="name"/>
+                                        <field name="chambre"/>
+                                        <field name="nb_magistrats_total"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Magistrats" name="magistrats">
+                                <field name="magistrat_ids" nolabel="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="grade"/>
+                                        <field name="matricule"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue recherche Spécialités -->
+        <record id="view_cour_supreme_specialite_search" model="ir.ui.view">
+            <field name="name">cour.supreme.specialite.search</field>
+            <field name="model">cour.supreme.specialite</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Spécialités">
+                    <field name="name" string="Nom"/>
+                    <field name="code" string="Code"/>
+                    <field name="chambre" string="Chambre"/>
+                    
+                    <filter name="active" string="Actif" domain="[('active', '=', True)]"/>
+                    <filter name="inactive" string="Inactif" domain="[('active', '=', False)]"/>
+                    
+                    <separator/>
+                    <filter name="chambre_civile" string="Chambre Civile" domain="[('chambre', '=', 'civile')]"/>
+                    <filter name="chambre_penale" string="Chambre Pénale" domain="[('chambre', '=', 'penale')]"/>
+                    <filter name="chambre_administrative" string="Chambre Administrative" domain="[('chambre', '=', 'administrative')]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_chambre" string="Chambre" context="{'group_by': 'chambre'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Spécialités -->
+        <record id="action_cour_supreme_specialite" model="ir.actions.act_window">
+            <field name="name">Spécialités Juridiques</field>
+            <field name="res_model">cour.supreme.specialite</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="view_cour_supreme_specialite_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle spécialité juridique
+                </p>
+                <p>
+                    Les spécialités juridiques définissent les domaines de compétence
+                    des formations de jugement et des magistrats.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

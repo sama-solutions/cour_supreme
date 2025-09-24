@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Formations Chambre Civile -->
+        <record id="formation_civile_1" model="cour.supreme.formation">
+            <field name="name">Première Formation Civile</field>
+            <field name="code">CIV1</field>
+            <field name="chambre">civile</field>
+            <field name="sequence">10</field>
+            <field name="nb_magistrats_requis">5</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_civil'), ref('specialite_droit_famille')])]"/>
+        </record>
+
+        <record id="formation_civile_2" model="cour.supreme.formation">
+            <field name="name">Deuxième Formation Civile</field>
+            <field name="code">CIV2</field>
+            <field name="chambre">civile</field>
+            <field name="sequence">20</field>
+            <field name="nb_magistrats_requis">5</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_commercial'), ref('specialite_droit_immobilier')])]"/>
+        </record>
+
+        <record id="formation_sociale" model="cour.supreme.formation">
+            <field name="name">Formation Sociale</field>
+            <field name="code">SOC</field>
+            <field name="chambre">civile</field>
+            <field name="sequence">30</field>
+            <field name="nb_magistrats_requis">5</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_travail')])]"/>
+        </record>
+
+        <!-- Formations Chambre Pénale -->
+        <record id="formation_penale_1" model="cour.supreme.formation">
+            <field name="name">Première Formation Pénale</field>
+            <field name="code">PEN1</field>
+            <field name="chambre">penale</field>
+            <field name="sequence">10</field>
+            <field name="nb_magistrats_requis">5</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_penal_general'), ref('specialite_crimes_delits')])]"/>
+        </record>
+
+        <record id="formation_penale_2" model="cour.supreme.formation">
+            <field name="name">Deuxième Formation Pénale</field>
+            <field name="code">PEN2</field>
+            <field name="chambre">penale</field>
+            <field name="sequence">20</field>
+            <field name="nb_magistrats_requis">5</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_penal_economique'), ref('specialite_terrorisme')])]"/>
+        </record>
+
+        <!-- Formations Chambre Administrative -->
+        <record id="formation_administrative_1" model="cour.supreme.formation">
+            <field name="name">Première Formation Administrative</field>
+            <field name="code">ADM1</field>
+            <field name="chambre">administrative</field>
+            <field name="sequence">10</field>
+            <field name="nb_magistrats_requis">5</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_droit_administratif'), ref('specialite_fonction_publique')])]"/>
+        </record>
+
+        <record id="formation_administrative_2" model="cour.supreme.formation">
+            <field name="name">Deuxième Formation Administrative</field>
+            <field name="code">ADM2</field>
+            <field name="chambre">administrative</field>
+            <field name="sequence">20</field>
+            <field name="nb_magistrats_requis">5</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_marches_publics'), ref('specialite_fiscalite'), ref('specialite_urbanisme')])]"/>
+        </record>
+
+        <!-- Formation Constitutionnelle -->
+        <record id="formation_constitutionnelle" model="cour.supreme.formation">
+            <field name="name">Formation Constitutionnelle</field>
+            <field name="code">CONST</field>
+            <field name="chambre">constitutionnelle</field>
+            <field name="sequence">10</field>
+            <field name="nb_magistrats_requis">7</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_controle_constitutionnalite'), ref('specialite_droits_fondamentaux')])]"/>
+        </record>
+
+        <!-- Formation Électorale -->
+        <record id="formation_electorale" model="cour.supreme.formation">
+            <field name="name">Formation Électorale</field>
+            <field name="code">ELECT</field>
+            <field name="chambre">electorale</field>
+            <field name="sequence">10</field>
+            <field name="nb_magistrats_requis">7</field>
+            <field name="specialite_ids" eval="[(6, 0, [ref('specialite_contentieux_electoral'), ref('specialite_partis_politiques')])]"/>
+        </record>
+
+        <!-- Assemblée Plénière -->
+        <record id="formation_pleniere" model="cour.supreme.formation">
+            <field name="name">Assemblée Plénière</field>
+            <field name="code">PLEN</field>
+            <field name="chambre">pleniere</field>
+            <field name="sequence">10</field>
+            <field name="nb_magistrats_requis">15</field>
+            <field name="specialite_ids" eval="[(6, 0, [
+                ref('specialite_droit_civil'), 
+                ref('specialite_droit_penal_general'), 
+                ref('specialite_droit_administratif'),
+                ref('specialite_controle_constitutionnalite')
+            ])]"/>
+        </record>
+
+    </data>
+</odoo>

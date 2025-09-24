@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Menu racine de la Cour Suprême -->
+        <menuitem id="menu_cour_supreme_root"
+                  name="Cour Suprême"
+                  sequence="1"
+                  web_icon="cour_supreme_base,static/description/icon.png"/>
+
+        <!-- Menu Configuration -->
+        <menuitem id="menu_cour_supreme_configuration"
+                  name="Configuration"
+                  parent="menu_cour_supreme_root"
+                  sequence="100"
+                  groups="group_cour_supreme_admin,group_greffier_chef"/>
+
+        <!-- Sous-menus Configuration -->
+        <menuitem id="menu_cour_supreme_config_general"
+                  name="Configuration Générale"
+                  parent="menu_cour_supreme_configuration"
+                  action="action_cour_supreme_config"
+                  sequence="10"/>
+
+        <menuitem id="menu_cour_supreme_specialites"
+                  name="Spécialités Juridiques"
+                  parent="menu_cour_supreme_configuration"
+                  action="action_cour_supreme_specialite"
+                  sequence="20"/>
+
+        <menuitem id="menu_cour_supreme_formations"
+                  name="Formations de Jugement"
+                  parent="menu_cour_supreme_configuration"
+                  action="action_cour_supreme_formation"
+                  sequence="30"/>
+
+        <menuitem id="menu_cour_supreme_utilisateurs"
+                  name="Utilisateurs"
+                  parent="menu_cour_supreme_configuration"
+                  action="action_cour_supreme_users"
+                  sequence="40"/>
+
+        <!-- Menu Administration -->
+        <menuitem id="menu_cour_supreme_administration"
+                  name="Administration"
+                  parent="menu_cour_supreme_root"
+                  sequence="90"
+                  groups="group_cour_supreme_admin,group_premier_president"/>
+
+        <!-- Sous-menus Administration -->
+        <menuitem id="menu_cour_supreme_audit"
+                  name="Journal d'Audit"
+                  parent="menu_cour_supreme_administration"
+                  action="action_cour_supreme_audit_log"
+                  sequence="10"/>
+
+        <menuitem id="menu_cour_supreme_dashboard"
+                  name="Tableau de Bord"
+                  parent="menu_cour_supreme_root"
+                  action="action_cour_supreme_dashboard"
+                  sequence="1"/>
+
+        <!-- Menu Aide -->
+        <menuitem id="menu_cour_supreme_aide"
+                  name="Aide"
+                  parent="menu_cour_supreme_root"
+                  sequence="110"/>
+
+        <menuitem id="menu_cour_supreme_documentation"
+                  name="Documentation"
+                  parent="menu_cour_supreme_aide"
+                  sequence="10"/>
+
+        <menuitem id="menu_cour_supreme_support"
+                  name="Support Technique"
+                  parent="menu_cour_supreme_aide"
+                  sequence="20"/>
+
+    </data>
+</odoo>

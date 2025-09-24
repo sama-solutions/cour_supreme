@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue liste Politiques de Sécurité -->
+        <record id="view_security_policy_tree" model="ir.ui.view">
+            <field name="name">cour.supreme.security.policy.tree</field>
+            <field name="model">cour.supreme.security.policy</field>
+            <field name="arch" type="xml">
+                <tree string="Politiques de Sécurité" create="true" edit="true" delete="true">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="type"/>
+                    <field name="description"/>
+                    <field name="last_applied"/>
+                    <field name="violations_count"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue formulaire Politiques de Sécurité -->
+        <record id="view_security_policy_form" model="ir.ui.view">
+            <field name="name">cour.supreme.security.policy.form</field>
+            <field name="model">cour.supreme.security.policy</field>
+            <field name="arch" type="xml">
+                <form string="Politique de Sécurité">
+                    <header>
+                        <button name="apply_policy" type="object" string="Appliquer" class="btn-primary"/>
+                        <button name="action_apply_all_policies" type="object" string="Appliquer Toutes" class="btn-secondary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="name" required="1"/>
+                                <field name="type" required="1"/>
+                                <field name="sequence"/>
+                            </group>
+                            <group>
+                                <field name="last_applied" readonly="1"/>
+                                <field name="violations_count" readonly="1"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Description">
+                            <field name="description" nolabel="1"/>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Règles" name="rules">
+                                <group>
+                                    <field name="rules" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                                </group>
+                            </page>
+                            <page string="Règles Formatées" name="rules_display">
+                                <field name="rules_display" readonly="1" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue recherche Politiques de Sécurité -->
+        <record id="view_security_policy_search" model="ir.ui.view">
+            <field name="name">cour.supreme.security.policy.search</field>
+            <field name="model">cour.supreme.security.policy</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Politiques">
+                    <field name="name" string="Nom"/>
+                    <field name="type" string="Type"/>
+                    <field name="description" string="Description"/>
+                    
+                    <filter name="active" string="Actif" domain="[('active', '=', True)]"/>
+                    <filter name="inactive" string="Inactif" domain="[('active', '=', False)]"/>
+                    
+                    <separator/>
+                    <filter name="password" string="Mot de passe" domain="[('type', '=', 'password')]"/>
+                    <filter name="session" string="Session" domain="[('type', '=', 'session')]"/>
+                    <filter name="api" string="API" domain="[('type', '=', 'api')]"/>
+                    <filter name="monitoring" string="Surveillance" domain="[('type', '=', 'monitoring')]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_type" string="Type" context="{'group_by': 'type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Politiques de Sécurité -->
+        <record id="action_security_policy" model="ir.actions.act_window">
+            <field name="name">Politiques de Sécurité</field>
+            <field name="res_model">cour.supreme.security.policy</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_security_policy_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle politique de sécurité
+                </p>
+                <p>
+                    Les politiques de sécurité définissent les règles de sécurité
+                    appliquées dans le système.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Sécurité -->
+        <menuitem id="menu_cour_supreme_security"
+                  name="Sécurité Avancée"
+                  parent="cour_supreme_base.menu_cour_supreme_administration"
+                  sequence="20"/>
+
+        <menuitem id="menu_security_policies"
+                  name="Politiques de Sécurité"
+                  parent="menu_cour_supreme_security"
+                  action="action_security_policy"
+                  sequence="10"/>
+
+    </data>
+</odoo>

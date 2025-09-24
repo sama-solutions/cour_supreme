@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue liste Configuration -->
+        <record id="view_cour_supreme_config_tree" model="ir.ui.view">
+            <field name="name">cour.supreme.config.tree</field>
+            <field name="model">cour.supreme.config</field>
+            <field name="arch" type="xml">
+                <tree string="Configuration Cour Suprême" create="true" edit="true" delete="true">
+                    <field name="key"/>
+                    <field name="display_value"/>
+                    <field name="type"/>
+                    <field name="module"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue formulaire Configuration -->
+        <record id="view_cour_supreme_config_form" model="ir.ui.view">
+            <field name="name">cour.supreme.config.form</field>
+            <field name="model">cour.supreme.config</field>
+            <field name="arch" type="xml">
+                <form string="Configuration">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="key" required="1"/>
+                                <field name="type" required="1"/>
+                                <field name="module" required="1"/>
+                            </group>
+                            <group>
+                                <field name="display_value" readonly="1"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Valeur">
+                            <field name="value" widget="text" nolabel="1"/>
+                        </group>
+                        
+                        <group string="Description">
+                            <field name="description" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue recherche Configuration -->
+        <record id="view_cour_supreme_config_search" model="ir.ui.view">
+            <field name="name">cour.supreme.config.search</field>
+            <field name="model">cour.supreme.config</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Configuration">
+                    <field name="key" string="Clé"/>
+                    <field name="value" string="Valeur"/>
+                    <field name="module" string="Module"/>
+                    <field name="description" string="Description"/>
+                    
+                    <filter name="active" string="Actif" domain="[('active', '=', True)]"/>
+                    <filter name="inactive" string="Inactif" domain="[('active', '=', False)]"/>
+                    
+                    <separator/>
+                    <filter name="type_string" string="Texte" domain="[('type', '=', 'string')]"/>
+                    <filter name="type_boolean" string="Booléen" domain="[('type', '=', 'boolean')]"/>
+                    <filter name="type_integer" string="Entier" domain="[('type', '=', 'integer')]"/>
+                    <filter name="type_json" string="JSON" domain="[('type', '=', 'json')]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_module" string="Module" context="{'group_by': 'module'}"/>
+                        <filter name="group_type" string="Type" context="{'group_by': 'type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Configuration -->
+        <record id="action_cour_supreme_config" model="ir.actions.act_window">
+            <field name="name">Configuration Générale</field>
+            <field name="res_model">cour.supreme.config</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cour_supreme_config_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle configuration
+                </p>
+                <p>
+                    Gérez ici les paramètres de configuration du système Cour Suprême.
+                    Ces paramètres contrôlent le comportement de l'application.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

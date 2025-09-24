@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu principal Arrêts -->
+    <menuitem id="menu_cour_supreme_arrets_root"
+              name="Arrêts"
+              parent="cour_supreme_base.menu_cour_supreme_root"
+              sequence="30"
+              groups="cour_supreme_base.group_magistrat,cour_supreme_base.group_greffier"/>
+
+    <!-- Sous-menus Arrêts -->
+    <menuitem id="menu_arrets_gestion"
+              name="Gestion des Arrêts"
+              parent="menu_cour_supreme_arrets_root"
+              sequence="10"/>
+
+    <menuitem id="menu_arrets_redaction"
+              name="Rédaction"
+              parent="menu_arrets_gestion"
+              action="action_cour_supreme_arret_redaction"
+              sequence="10"
+              groups="cour_supreme_base.group_magistrat"/>
+
+    <menuitem id="menu_arrets_tous"
+              name="Tous les Arrêts"
+              parent="menu_arrets_gestion"
+              action="action_cour_supreme_arret_tous"
+              sequence="20"/>
+
+    <menuitem id="menu_arrets_en_cours"
+              name="En Cours de Rédaction"
+              parent="menu_arrets_gestion"
+              action="action_cour_supreme_arret_en_cours"
+              sequence="30"/>
+
+    <menuitem id="menu_arrets_signature"
+              name="En Attente de Signature"
+              parent="menu_arrets_gestion"
+              action="action_cour_supreme_arret_signature"
+              sequence="40"/>
+
+    <menuitem id="menu_arrets_publies"
+              name="Arrêts Publiés"
+              parent="menu_arrets_gestion"
+              action="action_cour_supreme_arret_publies"
+              sequence="50"/>
+
+    <!-- Menu Templates -->
+    <menuitem id="menu_arrets_templates"
+              name="Templates et Modèles"
+              parent="menu_cour_supreme_arrets_root"
+              sequence="20"/>
+
+    <menuitem id="menu_templates_arrets"
+              name="Templates d'Arrêts"
+              parent="menu_arrets_templates"
+              action="action_cour_supreme_arret_template"
+              sequence="10"
+              groups="cour_supreme_base.group_greffier_chef,cour_supreme_base.group_administrateur"/>
+
+    <menuitem id="menu_clauses_predefinies"
+              name="Clauses Prédéfinies"
+              parent="menu_arrets_templates"
+              action="action_cour_supreme_arret_template_clause"
+              sequence="20"
+              groups="cour_supreme_base.group_greffier_chef,cour_supreme_base.group_administrateur"/>
+
+    <!-- Menu Publication -->
+    <menuitem id="menu_arrets_publication"
+              name="Publication et Diffusion"
+              parent="menu_cour_supreme_arrets_root"
+              sequence="30"/>
+
+    <menuitem id="menu_publications_programmees"
+              name="Publications Programmées"
+              parent="menu_arrets_publication"
+              action="action_cour_supreme_arret_publication_programmees"
+              sequence="10"
+              groups="cour_supreme_base.group_greffier"/>
+
+    <menuitem id="menu_publications_bulletin"
+              name="Bulletin Officiel"
+              parent="menu_arrets_publication"
+              action="action_cour_supreme_arret_publication_bulletin"
+              sequence="20"
+              groups="cour_supreme_base.group_greffier"/>
+
+    <menuitem id="menu_publications_web"
+              name="Publications Web"
+              parent="menu_arrets_publication"
+              action="action_cour_supreme_arret_publication_web"
+              sequence="30"/>
+
+    <!-- Menu Recherche -->
+    <menuitem id="menu_arrets_recherche"
+              name="Recherche Jurisprudentielle"
+              parent="menu_cour_supreme_arrets_root"
+              sequence="40"/>
+
+    <menuitem id="menu_recherche_simple"
+              name="Recherche Simple"
+              parent="menu_arrets_recherche"
+              action="action_cour_supreme_recherche_simple"
+              sequence="10"/>
+
+    <menuitem id="menu_recherche_avancee"
+              name="Recherche Avancée"
+              parent="menu_arrets_recherche"
+              action="action_cour_supreme_recherche_avancee"
+              sequence="20"/>
+
+    <menuitem id="menu_recherches_sauvegardees"
+              name="Recherches Sauvegardées"
+              parent="menu_arrets_recherche"
+              action="action_cour_supreme_recherche_sauvegardees"
+              sequence="30"/>
+
+    <menuitem id="menu_historique_recherches"
+              name="Historique"
+              parent="menu_arrets_recherche"
+              action="action_cour_supreme_recherche_historique"
+              sequence="40"/>
+
+    <!-- Menu Signatures -->
+    <menuitem id="menu_arrets_signatures"
+              name="Signatures Électroniques"
+              parent="menu_cour_supreme_arrets_root"
+              sequence="50"
+              groups="cour_supreme_base.group_magistrat"/>
+
+    <menuitem id="menu_signatures_en_attente"
+              name="Mes Signatures en Attente"
+              parent="menu_arrets_signatures"
+              action="action_cour_supreme_signature_en_attente"
+              sequence="10"/>
+
+    <menuitem id="menu_signatures_signees"
+              name="Signatures Effectuées"
+              parent="menu_arrets_signatures"
+              action="action_cour_supreme_signature_signees"
+              sequence="20"/>
+
+    <menuitem id="menu_signatures_toutes"
+              name="Toutes les Signatures"
+              parent="menu_arrets_signatures"
+              action="action_cour_supreme_signature_toutes"
+              sequence="30"
+              groups="cour_supreme_base.group_greffier_chef"/>
+
+    <!-- Menu Rapports et Statistiques -->
+    <menuitem id="menu_arrets_rapports"
+              name="Rapports et Statistiques"
+              parent="menu_cour_supreme_arrets_root"
+              sequence="60"
+              groups="cour_supreme_base.group_president_chambre,cour_supreme_base.group_greffier_chef"/>
+
+    <menuitem id="menu_dashboard_arrets"
+              name="Tableau de Bord"
+              parent="menu_arrets_rapports"
+              action="action_cour_supreme_arret_dashboard"
+              sequence="10"/>
+
+    <menuitem id="menu_statistiques_redaction"
+              name="Statistiques de Rédaction"
+              parent="menu_arrets_rapports"
+              action="action_cour_supreme_arret_stats_redaction"
+              sequence="20"/>
+
+    <menuitem id="menu_statistiques_publication"
+              name="Statistiques de Publication"
+              parent="menu_arrets_rapports"
+              action="action_cour_supreme_arret_stats_publication"
+              sequence="30"/>
+
+    <menuitem id="menu_rapport_activite"
+              name="Rapport d'Activité"
+              parent="menu_arrets_rapports"
+              action="action_cour_supreme_arret_rapport_activite"
+              sequence="40"/>
+
+    <!-- Menu Configuration -->
+    <menuitem id="menu_arrets_configuration"
+              name="Configuration"
+              parent="menu_cour_supreme_arrets_root"
+              sequence="70"
+              groups="cour_supreme_base.group_administrateur"/>
+
+    <menuitem id="menu_config_publication"
+              name="Paramètres de Publication"
+              parent="menu_arrets_configuration"
+              action="action_cour_supreme_config_publication"
+              sequence="10"/>
+
+    <menuitem id="menu_config_signature"
+              name="Paramètres de Signature"
+              parent="menu_arrets_configuration"
+              action="action_cour_supreme_config_signature"
+              sequence="20"/>
+
+    <menuitem id="menu_config_recherche"
+              name="Paramètres de Recherche"
+              parent="menu_arrets_configuration"
+              action="action_cour_supreme_config_recherche"
+              sequence="30"/>
+
+</odoo>

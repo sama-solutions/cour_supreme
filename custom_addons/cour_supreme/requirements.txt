@@ -1,0 +1,62 @@
+# Requirements pour le module Cour Suprême du Sénégal
+# Odoo 18 CE et dépendances
+
+# Odoo core (sera installé via Docker)
+# odoo==18.0
+
+# Dépendances de sécurité
+cryptography>=41.0.0
+bcrypt>=4.0.0
+passlib>=1.7.4
+
+# Dépendances pour l'audit et logging
+python-json-logger>=2.0.0
+structlog>=23.0.0
+
+# Dépendances pour les PDF
+reportlab>=4.0.0
+weasyprint>=60.0.0
+pypdf>=3.0.0
+
+# Dépendances pour les emails
+email-validator>=2.0.0
+
+# Dépendances pour les tests
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-mock>=3.10.0
+factory-boy>=3.2.0
+
+# Dépendances pour le développement
+black>=23.0.0
+flake8>=6.0.0
+pylint>=2.17.0
+pre-commit>=3.0.0
+
+# Dépendances pour la documentation
+sphinx>=7.0.0
+sphinx-rtd-theme>=1.3.0
+
+# Dépendances pour les performances
+redis>=4.5.0
+psycopg2-binary>=2.9.0
+
+# Dépendances pour l'intégration
+requests>=2.31.0
+python-ldap>=3.4.0
+
+# Dépendances pour les dates et heures
+python-dateutil>=2.8.0
+pytz>=2023.3
+
+# Dépendances pour la validation
+cerberus>=1.3.0
+marshmallow>=3.19.0
+
+# Dépendances pour les fichiers
+python-magic>=0.4.27
+pillow>=10.0.0
+
+# Dépendances pour l'internationalisation
+babel>=2.12.0
+polib>=1.2.0

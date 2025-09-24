@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue liste Audit Log -->
+        <record id="view_cour_supreme_audit_log_tree" model="ir.ui.view">
+            <field name="name">cour.supreme.audit.log.tree</field>
+            <field name="model">cour.supreme.audit.log</field>
+            <field name="arch" type="xml">
+                <tree string="Journal d'Audit" create="false" edit="false" delete="false">
+                    <field name="date"/>
+                    <field name="user_id"/>
+                    <field name="action"/>
+                    <field name="model"/>
+                    <field name="operation_type"/>
+                    <field name="category"/>
+                    <field name="severity"/>
+                    <field name="success"/>
+                    <field name="ip_address"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue formulaire Audit Log -->
+        <record id="view_cour_supreme_audit_log_form" model="ir.ui.view">
+            <field name="name">cour.supreme.audit.log.form</field>
+            <field name="model">cour.supreme.audit.log</field>
+            <field name="arch" type="xml">
+                <form string="Entrée d'Audit" create="false" edit="false" delete="false">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_related_record" type="object"
+                                    class="oe_stat_button" icon="fa-external-link"
+                                    attrs="{'invisible': ['|', ('model', '=', False), ('res_id', '=', False)]}"
+                                    string="Voir Enregistrement"/>
+                        </div>
+                        
+                        <group>
+                            <group string="Informations de Base">
+                                <field name="date" readonly="1"/>
+                                <field name="user_id" readonly="1"/>
+                                <field name="action" readonly="1"/>
+                                <field name="operation_type" readonly="1"/>
+                            </group>
+                            <group string="Classification">
+                                <field name="category" readonly="1"/>
+                                <field name="severity" readonly="1"/>
+                                <field name="success" readonly="1"/>
+                                <field name="duration" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Objet Concerné">
+                            <group>
+                                <field name="model" readonly="1"/>
+                                <field name="res_id" readonly="1"/>
+                                <field name="res_name" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Informations Session">
+                            <group>
+                                <field name="session_id" readonly="1"/>
+                                <field name="ip_address" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Modifications" name="changes"
+                                  attrs="{'invisible': ['|', ('old_values', '=', False), ('new_values', '=', False)]}">
+                                <group>
+                                    <field name="changed_fields" readonly="1"/>
+                                </group>
+                                <group string="Anciennes Valeurs">
+                                    <field name="old_values" readonly="1" widget="text"/>
+                                </group>
+                                <group string="Nouvelles Valeurs">
+                                    <field name="new_values" readonly="1" widget="text"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Erreur" name="error"
+                                  attrs="{'invisible': [('error_message', '=', False)]}">
+                                <field name="error_message" readonly="1" widget="text"/>
+                            </page>
+                            
+                            <page string="User Agent" name="user_agent"
+                                  attrs="{'invisible': [('user_agent', '=', False)]}">
+                                <field name="user_agent" readonly="1" widget="text"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue recherche Audit Log -->
+        <record id="view_cour_supreme_audit_log_search" model="ir.ui.view">
+            <field name="name">cour.supreme.audit.log.search</field>
+            <field name="model">cour.supreme.audit.log</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher dans l'Audit">
+                    <field name="action" string="Action"/>
+                    <field name="user_id" string="Utilisateur"/>
+                    <field name="model" string="Modèle"/>
+                    <field name="ip_address" string="Adresse IP"/>
+                    
+                    <filter name="today" string="Aujourd'hui" 
+                            domain="[('date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                    <filter name="this_week" string="Cette Semaine" 
+                            domain="[('date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter name="this_month" string="Ce Mois" 
+                            domain="[('date', '&gt;=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                    
+                    <separator/>
+                    <filter name="success" string="Succès" domain="[('success', '=', True)]"/>
+                    <filter name="errors" string="Erreurs" domain="[('success', '=', False)]"/>
+                    
+                    <separator/>
+                    <filter name="security" string="Sécurité" domain="[('category', '=', 'security')]"/>
+                    <filter name="judicial" string="Judiciaire" domain="[('category', '=', 'judicial')]"/>
+                    <filter name="data" string="Données" domain="[('category', '=', 'data')]"/>
+                    <filter name="system" string="Système" domain="[('category', '=', 'system')]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_user" string="Utilisateur" context="{'group_by': 'user_id'}"/>
+                        <filter name="group_operation" string="Opération" context="{'group_by': 'operation_type'}"/>
+                        <filter name="group_category" string="Catégorie" context="{'group_by': 'category'}"/>
+                        <filter name="group_date" string="Date" context="{'group_by': 'date:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Audit Log -->
+        <record id="action_cour_supreme_audit_log" model="ir.actions.act_window">
+            <field name="name">Journal d'Audit</field>
+            <field name="res_model">cour.supreme.audit.log</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_cour_supreme_audit_log_search"/>
+            <field name="context">{'search_default_today': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_empty_folder">
+                    Aucune entrée d'audit trouvée
+                </p>
+                <p>
+                    Le journal d'audit enregistre automatiquement toutes les actions
+                    effectuées dans le système pour assurer la traçabilité.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

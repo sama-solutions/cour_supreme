@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Menu principal Dossiers -->
+        <menuitem id="menu_cour_supreme_dossiers"
+                  name="Dossiers Judiciaires"
+                  parent="cour_supreme_base.menu_cour_supreme_root"
+                  sequence="20"
+                  web_icon="cour_supreme_dossiers,static/description/icon.png"/>
+
+        <!-- Sous-menus par chambre -->
+        <menuitem id="menu_dossiers_civil"
+                  name="Chambre Civile"
+                  parent="menu_cour_supreme_dossiers"
+                  sequence="10"/>
+
+        <menuitem id="menu_dossiers_penal"
+                  name="Chambre Pénale"
+                  parent="menu_cour_supreme_dossiers"
+                  sequence="20"/>
+
+        <menuitem id="menu_dossiers_administratif"
+                  name="Chambre Administrative"
+                  parent="menu_cour_supreme_dossiers"
+                  sequence="30"/>
+
+        <menuitem id="menu_dossiers_constitutionnel"
+                  name="Chambre Constitutionnelle"
+                  parent="menu_cour_supreme_dossiers"
+                  sequence="40"/>
+
+        <menuitem id="menu_dossiers_electoral"
+                  name="Chambre Électorale"
+                  parent="menu_cour_supreme_dossiers"
+                  sequence="50"/>
+
+        <!-- Menu Gestion -->
+        <menuitem id="menu_dossiers_gestion"
+                  name="Gestion"
+                  parent="menu_cour_supreme_dossiers"
+                  sequence="90"/>
+
+        <!-- Menu Rapports -->
+        <menuitem id="menu_dossiers_rapports"
+                  name="Rapports et Statistiques"
+                  parent="menu_cour_supreme_dossiers"
+                  sequence="95"/>
+
+    </data>
+</odoo>

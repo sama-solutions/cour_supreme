@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Configuration générale -->
+        <record id="config_system_version" model="cour.supreme.config">
+            <field name="key">cour_supreme.version</field>
+            <field name="value">1.0.0</field>
+            <field name="type">string</field>
+            <field name="description">Version du système Cour Suprême</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_timezone" model="cour.supreme.config">
+            <field name="key">cour_supreme.timezone</field>
+            <field name="value">Africa/Dakar</field>
+            <field name="type">string</field>
+            <field name="description">Fuseau horaire de la Cour Suprême</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_language" model="cour.supreme.config">
+            <field name="key">cour_supreme.language</field>
+            <field name="value">fr_FR</field>
+            <field name="type">string</field>
+            <field name="description">Langue par défaut du système</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <!-- Configuration de sécurité -->
+        <record id="config_audit_enabled" model="cour.supreme.config">
+            <field name="key">cour_supreme.audit_enabled</field>
+            <field name="value">true</field>
+            <field name="type">boolean</field>
+            <field name="description">Activation de l'audit trail</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_encryption_enabled" model="cour.supreme.config">
+            <field name="key">cour_supreme.encryption_enabled</field>
+            <field name="value">true</field>
+            <field name="type">boolean</field>
+            <field name="description">Activation du chiffrement des données sensibles</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_session_timeout" model="cour.supreme.config">
+            <field name="key">cour_supreme.session_timeout</field>
+            <field name="value">28800</field>
+            <field name="type">integer</field>
+            <field name="description">Timeout de session en secondes (8 heures)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_max_login_attempts" model="cour.supreme.config">
+            <field name="key">cour_supreme.max_login_attempts</field>
+            <field name="value">5</field>
+            <field name="type">integer</field>
+            <field name="description">Nombre maximum de tentatives de connexion</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <!-- Configuration des délais légaux -->
+        <record id="config_delai_civil" model="cour.supreme.config">
+            <field name="key">cour_supreme.delai_civil_jours</field>
+            <field name="value">365</field>
+            <field name="type">integer</field>
+            <field name="description">Délai de traitement en matière civile (jours)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_delai_penal" model="cour.supreme.config">
+            <field name="key">cour_supreme.delai_penal_jours</field>
+            <field name="value">180</field>
+            <field name="type">integer</field>
+            <field name="description">Délai de traitement en matière pénale (jours)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_delai_administratif" model="cour.supreme.config">
+            <field name="key">cour_supreme.delai_administratif_jours</field>
+            <field name="value">365</field>
+            <field name="type">integer</field>
+            <field name="description">Délai de traitement en matière administrative (jours)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_delai_constitutionnel" model="cour.supreme.config">
+            <field name="key">cour_supreme.delai_constitutionnel_jours</field>
+            <field name="value">90</field>
+            <field name="type">integer</field>
+            <field name="description">Délai de traitement en matière constitutionnelle (jours)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_delai_electoral" model="cour.supreme.config">
+            <field name="key">cour_supreme.delai_electoral_jours</field>
+            <field name="value">30</field>
+            <field name="type">integer</field>
+            <field name="description">Délai de traitement en matière électorale (jours)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <!-- Configuration des notifications -->
+        <record id="config_notifications_enabled" model="cour.supreme.config">
+            <field name="key">cour_supreme.notifications_enabled</field>
+            <field name="value">true</field>
+            <field name="type">boolean</field>
+            <field name="description">Activation des notifications automatiques</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_email_notifications" model="cour.supreme.config">
+            <field name="key">cour_supreme.email_notifications</field>
+            <field name="value">true</field>
+            <field name="type">boolean</field>
+            <field name="description">Activation des notifications par email</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <!-- Configuration de l'archivage -->
+        <record id="config_archivage_automatique" model="cour.supreme.config">
+            <field name="key">cour_supreme.archivage_automatique</field>
+            <field name="value">true</field>
+            <field name="type">boolean</field>
+            <field name="description">Activation de l'archivage automatique</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_duree_conservation_logs" model="cour.supreme.config">
+            <field name="key">cour_supreme.duree_conservation_logs_jours</field>
+            <field name="value">2555</field>
+            <field name="type">integer</field>
+            <field name="description">Durée de conservation des logs d'audit (7 ans)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <!-- Configuration de performance -->
+        <record id="config_cache_enabled" model="cour.supreme.config">
+            <field name="key">cour_supreme.cache_enabled</field>
+            <field name="value">true</field>
+            <field name="type">boolean</field>
+            <field name="description">Activation du cache Redis</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_cache_timeout" model="cour.supreme.config">
+            <field name="key">cour_supreme.cache_timeout_seconds</field>
+            <field name="value">3600</field>
+            <field name="type">integer</field>
+            <field name="description">Timeout du cache en secondes (1 heure)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <!-- Configuration de l'interface -->
+        <record id="config_items_per_page" model="cour.supreme.config">
+            <field name="key">cour_supreme.items_per_page</field>
+            <field name="value">50</field>
+            <field name="type">integer</field>
+            <field name="description">Nombre d'éléments par page dans les listes</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_auto_refresh_dashboard" model="cour.supreme.config">
+            <field name="key">cour_supreme.auto_refresh_dashboard_seconds</field>
+            <field name="value">300</field>
+            <field name="type">integer</field>
+            <field name="description">Rafraîchissement automatique du dashboard (5 minutes)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <!-- Configuration des rapports -->
+        <record id="config_rapports_automatiques" model="cour.supreme.config">
+            <field name="key">cour_supreme.rapports_automatiques</field>
+            <field name="value">true</field>
+            <field name="type">boolean</field>
+            <field name="description">Génération automatique des rapports</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_rapport_mensuel_jour" model="cour.supreme.config">
+            <field name="key">cour_supreme.rapport_mensuel_jour</field>
+            <field name="value">1</field>
+            <field name="type">integer</field>
+            <field name="description">Jour du mois pour génération du rapport mensuel</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <!-- Configuration de sauvegarde -->
+        <record id="config_backup_enabled" model="cour.supreme.config">
+            <field name="key">cour_supreme.backup_enabled</field>
+            <field name="value">true</field>
+            <field name="type">boolean</field>
+            <field name="description">Activation des sauvegardes automatiques</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+        <record id="config_backup_retention_days" model="cour.supreme.config">
+            <field name="key">cour_supreme.backup_retention_days</field>
+            <field name="value">30</field>
+            <field name="type">integer</field>
+            <field name="description">Durée de rétention des sauvegardes (jours)</field>
+            <field name="module">cour_supreme_base</field>
+        </record>
+
+    </data>
+</odoo>
